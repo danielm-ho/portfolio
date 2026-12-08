@@ -273,6 +273,339 @@ img {
   will-change: transform;
 }
 
+/* ---------- the trolley line: gets you around from anywhere ---------- */
+.lb {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  padding: 5px 11px 6px;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 0 0 2px var(--ink);
+  transition:
+    transform 0.2s,
+    background 0.15s;
+}
+.lb::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 14px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+.lb:hover,
+.lb.hot {
+  background: var(--yellow);
+  transform: translate(-50%, calc(-100% - 8px));
+}
+
+#line {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  height: calc(72px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #fff;
+  border-top: 4px solid var(--ink);
+  transform: translateY(110%);
+  visibility: hidden;
+  transition:
+    transform 0.3s,
+    visibility 0s 0.3s;
+}
+#line.on {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.3s;
+}
+.has-line {
+  padding-bottom: calc(68px + env(safe-area-inset-bottom));
+}
+#line > a,
+#line > button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  background: var(--yellow);
+  padding: 0 20px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+}
+#line > a:hover,
+#line > button:hover {
+  background: #ffe98a;
+}
+#line > a {
+  display: none;
+}
+#line svg {
+  display: block;
+}
+.track {
+  position: relative;
+  flex: 1;
+  background:
+    repeating-linear-gradient(90deg, #8e2f3c 0 10px, #0000 10px 26px) 0 36px/100% 6px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0 32px/100% 4px no-repeat,
+    repeating-linear-gradient(90deg, #ffe25c 0 18px, #ffdc46 18px 36px) 0 0/100% 32px no-repeat;
+}
+.track ol {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.track a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding-top: 39px;
+  font-weight: 600;
+  font-size: clamp(13.5px, 1.02vw, 15px);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.track a:hover {
+  text-decoration: underline;
+}
+.track a:focus-visible {
+  outline-offset: -4px;
+}
+.track a::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 27px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 4px var(--ink);
+}
+.track a[aria-current]::before {
+  background: var(--red);
+}
+.track a[aria-current] {
+  font-weight: 700;
+}
+.car {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 82px;
+  margin-left: -41px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+.car:active {
+  cursor: grabbing;
+}
+.car svg {
+  width: 100%;
+}
+.car.back svg {
+  transform: scaleX(-1);
+}
+.now {
+  display: none;
+}
+/* when the names don't fit: a track to slide along, the name of this stop, and the map */
+.short > a {
+  display: flex !important;
+}
+.short .track a {
+  font-size: 0;
+  pointer-events: none;
+}
+.short .track a::before {
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  top: 29px;
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+.short > a,
+.short > button {
+  padding: 0 15px !important;
+}
+.short > button {
+  order: 3;
+}
+.short .now {
+  position: absolute;
+  inset: 39px 4px 0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+.short .track {
+  touch-action: none;
+}
+
+/* the map */
+dialog.map {
+  border: 0;
+  padding: 0;
+  width: min(calc(100vw - 48px), max(102svh, 700px), 1180px);
+  max-width: none;
+  max-height: calc(100svh - 48px);
+  margin: auto;
+  background: #fff;
+  color: var(--ink);
+  box-shadow:
+    0 0 0 4px var(--ink),
+    0 0 0 18px var(--red),
+    0 0 0 22px var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+dialog.map::backdrop {
+  background: #16134ad9;
+}
+.map header {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 22px;
+  background: #fff;
+  border-bottom: 4px solid var(--ink);
+}
+.map h2 {
+  font-size: 46px;
+  line-height: 0.8;
+  padding-bottom: 8px;
+}
+.mview {
+  overflow-x: auto;
+  background: #dfe8fd;
+}
+.mtown {
+  position: relative;
+  min-width: 760px;
+}
+.mtown img {
+  width: 100%;
+}
+.lb.here {
+  background: var(--red);
+}
+.lb.here small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+.mlist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 22px;
+}
+.mlist a {
+  padding: 9px 15px 10px;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  font-weight: 600;
+  font-size: 17px;
+  text-decoration: none;
+}
+.mlist a:hover,
+.mlist a[aria-current] {
+  background: var(--yellow);
+}
+.hunt {
+  padding: 24px 22px 28px;
+  background: var(--wall-yellow);
+  border-top: 4px solid var(--ink);
+}
+.hunt p {
+  margin: 6px 0 16px;
+}
+.hunt ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+}
+.hunt li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 1.25;
+}
+.hunt li::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+.hunt .got {
+  font-weight: 700;
+}
+.hunt .got::before {
+  background: var(--red);
+}
+
+/* "found one" */
+#found {
+  position: fixed;
+  z-index: 21;
+  left: 16px;
+  right: 16px;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  width: fit-content;
+  margin: auto;
+  transform: translateY(20px);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 17px;
+  padding: 11px 18px 12px;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.25s;
+}
+#found.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+#found button {
+  background: none;
+  border: 0;
+  padding: 0 0 0 12px;
+  color: var(--yellow);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* videos and enlarged pictures */
 dialog.view {
   border: 0;

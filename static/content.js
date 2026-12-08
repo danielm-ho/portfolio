@@ -38,9 +38,39 @@ const HOME = {
 
   // ── THE LIVING ROOM ──────────────────────────────────────────────────
   hello:     `Hi, neighbor. I'm`,
-  statement: `I find places where a system falls short of its mission and build something to close the gap.`,
+  statement: `I find places where a system falls short of its mission and build solutions to close the gaps.`,
   sub:       `Information Systems at Carnegie Mellon, Class of 2029. I work in Python, JavaScript, SQL, Java and R.`,
   photo:     { src: 'static/files/portrait.webp', alt: 'Daniel smiling in a Carnegie Mellon hoodie' },
+
+  // ── THE TROLLEY LINE ─────────────────────────────────────────────────
+  // The bar along the bottom that gets people around. Every project in the list
+  // below becomes a stop by itself; add stop: 'A shorter name' to one if it's long.
+  line: {
+    map:   'Map',
+    title: 'Where to?',
+    here:  'you are here',
+    names: { top: 'Home', town: 'Neighborhood', why: 'Why I do this', experience: 'Experience', music: 'Off the clock', contact: 'Say hi' }
+  },
+
+  // ── EASTER EGGS ──────────────────────────────────────────────────────
+  // The list on the map. Each one shows its hint until someone finds it.
+  eggs: {
+    title: 'Hidden in the neighborhood',
+    lead:  'Some things around here do something when you click them.',
+    done:  `That's all of them. Tell me which one you liked.`,
+    list: {
+      bell:    { hint: 'Something red has a bell',             found: 'Rang the trolley' },
+      sweater: { hint: 'Get comfortable',                      found: 'Changed the sweater' },
+      shoes:   { hint: 'Get more comfortable',                 found: 'Changed the shoes' },
+      guitar:  { hint: 'Play something',                       found: 'Played the guitar' },
+      ball:    { hint: 'Go long',                              found: 'Threw the football' },
+      signal:  { hint: 'Give the trolley a green light',       found: 'Turned the light green' },
+      lamp:    { hint: 'Is it bedtime?',                       found: 'Turned off the lights' },
+      dots:    { hint: 'Shake up my picture',                  found: 'Shook up the picture' },
+      fish:    { hint: 'Somebody is hungry',                   found: 'Fed the fish' },
+      word:    { hint: 'Type what I called you at the door',   found: 'Said it back' }
+    }
+  },
 
   // ── THE NEIGHBORHOOD ─────────────────────────────────────────────────
   // Each line puts a sign on a building and says where a click goes.
@@ -205,7 +235,7 @@ FROM (
       color: 'yellow', title: 'Ottoman Empire',
       text:  'The band I founded at Carnegie Mellon. We were one of two acts selected for Rose Ball, and our Instagram has passed a million views.',
       buttons: [{ label: 'Watch on Instagram', url: 'https://instagram.com/ottomanempire502' }],
-      photos:  [{ src: 'static/art/cut-stage.webp', w: 950, h: 1250, alt: 'Daniel in a suit, looking down at his guitar' }]
+      photos:  [{ src: 'static/art/cut-stage.webp', w: 950, h: 1250, alt: 'Daniel in a suit, looking down at his guitar', egg: 'guitar' }]
     },
     {
       color: 'blue', title: '61 tracks',
@@ -215,14 +245,14 @@ FROM (
           video: 'https://drive.google.com/file/d/1Yu2p1ySjo1PeLFIz-QaUUhyA9fAjCsME/preview' },
         { label: 'More covers', url: 'https://drive.google.com/drive/folders/12GREpGJfUg_63VZoJOTi0-QHIM-7El9G?usp=sharing', look: 'outline' }
       ],
-      photos: [{ src: 'static/art/cut-guitar.webp', w: 1244, h: 1150, alt: 'Daniel laughing and playing an acoustic guitar' }]
+      photos: [{ src: 'static/art/cut-guitar.webp', w: 1244, h: 1150, alt: 'Daniel laughing and playing an acoustic guitar', egg: 'guitar' }]
     },
     {
       color: 'red', title: 'Off the clock',
       text:  'Flag football, tennis, pickleball, fantasy football and creative writing.',
       photos: [
-        { src: 'static/art/cut-flag1.webp', w: 658, h: 1250, alt: 'Daniel mid-yell with a football under his arm' },
-        { src: 'static/art/cut-flag2.webp', w: 578, h: 1000, alt: 'Daniel running with the ball' }
+        { src: 'static/art/cut-flag1.webp', w: 658, h: 1250, alt: 'Daniel mid-yell with a football under his arm', egg: 'ball' },
+        { src: 'static/art/cut-flag2.webp', w: 578, h: 1000, alt: 'Daniel running with the ball', egg: 'ball' }
       ]
     }
   ],
@@ -496,6 +526,7 @@ and a structured comparison of model performance across key metrics.`,
   },
 
   'dan_the.musicman': {
+    stop: 'music',   // which stop on the trolley line this page belongs to
     title:    'Music Portfolio',
     sub:      'Ottoman Empire and solo covers',
     labels:   { approach: 'What I do', result: 'Reach' },

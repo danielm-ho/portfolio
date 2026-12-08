@@ -355,6 +355,7 @@
   keep?.addEventListener('focusin', () => keep.classList.add('sharp')); // someone is tabbing through the town
   keep?.parentElement.addEventListener('scroll', () => { dirty = true; }, { passive: true });
   window.DOTS_OK = true;
+  window.shakeDots = () => { if (slot && isPhoto(cur) && !still) go(cur, slot); }; // throw the dots out and print again
   const start = () => {
     requestAnimationFrame(frame);
     (window.requestIdleCallback || setTimeout)(() => triggers.forEach(e => isPhoto(e.dataset.f) && fetchPhoto(e.dataset.f)));

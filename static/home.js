@@ -48,36 +48,6 @@
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
   ask();
-
-  // a bell, only when it's clicked
-  let audio;
-  trolley.addEventListener('click', () => {
-    try {
-      audio ||= new (window.AudioContext || window.webkitAudioContext)();
-      for (const d of [0, .16]) [1480, 2220, 3700].forEach((f, i) => {
-        const o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime + d;
-        o.frequency.value = f;
-        g.gain.setValueAtTime(.09 / (i + 1), at);
-        g.gain.exponentialRampToValueAtTime(.0001, at + .55);
-        o.connect(g).connect(audio.destination);
-        o.start(at); o.stop(at + .6);
-      });
-    } catch (_) { /* no sound, no problem */ }
-  });
-
-  // fish food
-  const tank = document.querySelector('.tank'), feed = tank?.querySelector('.feed');
-  tank?.addEventListener('click', () => {
-    for (let i = 0; i < 9; i++) {
-      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      c.setAttribute('cx', 40 + Math.random() * 140);
-      c.setAttribute('cy', 26);
-      c.setAttribute('r', 2.6);
-      c.setAttribute('fill', '#8e2f3c');
-      feed.append(c);
-      c.animate([{ transform: 'none', opacity: 1 }, { transform: `translateY(${50 + Math.random() * 30}px)`, opacity: 0 }], { duration: 1800 + Math.random() * 900, easing: 'ease-in' }).onfinish = () => c.remove();
-    }
-  });
 })();
 
 /* ---------- LivePGH: neighborhood names on hover ---------- */
