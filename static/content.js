@@ -1,335 +1,263 @@
 /* ─────────────────────────────────────────
-   DANIEL HO — PORTFOLIO
-   content.js — ✏️ EDIT EVERYTHING HERE
+   DANIEL HO, PORTFOLIO
+   content.js: EDIT EVERYTHING HERE
 
-   This file is the only one you should need to open to update text,
-   projects, or contact info. It's loaded before script.js (see the
-   <script> order in index.html), which reads these objects and renders
-   them — script.js itself has no content in it, only behavior.
+   Change the words in this file, save, and the site changes.
 
-   SITE     → name, email, links, resume path (nav, footer, contact)
-   CONTENT  → homepage copy (hero, about, experience, currently, skills,
-              contact) — hero.roles is the line that rotates under your name
-   PROJECTS → project detail pages + the grid cards
+     SITE      your name, email and links
+     HOME      the homepage, top to bottom
+     PROJECTS  the case study pages
+
+   Before you push, also run:
+       node tools/build-pages.mjs
+   That saves a copy for search engines, and gives a new case study its page.
 ───────────────────────────────────────── */
 
-
-/* ══════════════════════════════════════════
-   SITE IDENTITY
-   Single source of truth for name, contact info, and program details —
-   update here and it propagates to nav, footer, mobile menu, and contact
-   links automatically. (Static HTML keeps the same values as a fallback
-   for when JS doesn't run.)
-══════════════════════════════════════════ */
-
 const SITE = {
-  name:         'Daniel Ho',
-  email:        'dmho@andrew.cmu.edu',
-  university:   'Carnegie Mellon University',
-  program:      'Information Systems & Policy Management',
-  programShort: 'IS + Policy & Management',
-  gradYear:     '2029',
-  resumePath:   './static/files/resume.pdf',
-  linkedin:     'https://linkedin.com/in/danielmho',
-  github:       'https://github.com/danielm-ho',
-
-  // Public address of the live site, with trailing slash. Used for the
-  // canonical/share URLs that tools/build-pages.mjs writes into each
-  // project page.
-  url:          'https://danielm-ho.github.io/portfolio/',
-
-  // Visitor analytics (GoatCounter: free, no cookies, no consent banner).
-  // Off while empty. To turn on: sign up at goatcounter.com, pick a code
-  // (e.g. 'danielho' for danielho.goatcounter.com), and paste it here.
-  // Each project page counts as its own pageview, and clicks on the
-  // resume / email / LinkedIn / GitHub links are counted as events.
-  goatcounter:  'danielho'
+  name:        'Daniel Ho',
+  email:       'dmho@andrew.cmu.edu',
+  resume:      'static/files/resume.pdf',
+  linkedin:    'https://linkedin.com/in/danielmho',
+  github:      'https://github.com/danielm-ho',
+  url:         'https://danielm-ho.github.io/portfolio/',   // the live address, with the slash at the end
+  goatcounter: 'danielho'                                   // visitor counts; '' turns them off
 };
 
 
 /* ══════════════════════════════════════════
-   HOMEPAGE CONTENT
+   HOME
+
+   Buttons, anywhere on the page, look like this:
+     { label: 'Visit the site', url: 'https://...' }
+     { label: '...', url: '...', look: 'outline' }     'outline' or 'yellow'
+     { label: '...', url: '...', video: 'https://drive.google.com/file/d/.../preview' }
+                                                       plays on the page instead of leaving it
 ══════════════════════════════════════════ */
 
-const CONTENT = {
+const HOME = {
 
-  // ── HERO ──────────────────────────────────────────────────────────────
-  hero: {
-    desc: `Sophomore at Carnegie Mellon studying Information Systems & Policy Management,
-           exploring how technology shapes organizations, education, and everyday communities.`,
-    // roles: cycles under your name, in order, on a loop. Edit/add/remove
-    // freely — the first one here is also what shows before JS loads.
-    roles: ['Builder.', 'Researcher.', 'Musician.', 'Systems thinker.'],
+  // ── THE LIVING ROOM ──────────────────────────────────────────────────
+  hello:     `Hi, neighbor. I'm`,
+  statement: `I find places where a system falls short of its mission and build something to close the gap.`,
+  sub:       `Information Systems at Carnegie Mellon, Class of 2029. I work in Python, JavaScript, SQL, Java and R.`,
+  photo:     { src: 'static/files/portrait.webp', alt: 'Daniel smiling in a Carnegie Mellon hoodie' },
 
-    // proof: the four-up number strip pinned to the bottom of the hero.
-    // These are the facts a recruiter needs in the first five seconds, so
-    // they sit above the fold instead of being buried in About.
-    proof: [
-      { value: '4.0',   label: 'GPA at Carnegie Mellon' },
-      { value: '1M+', label: 'Views on music socials' },
-      { value: 'IS',    label: 'Double Major', suffix: ' + P&M' },
-      { value: '2029',  label: 'Expected graduation' }
+  // ── THE NEIGHBORHOOD ─────────────────────────────────────────────────
+  // Each line puts a sign on a building and says where a click goes.
+  // Buildings in use: library, lab, barbershop, tower, myhouse, museum, maphall, bandshell
+  // Empty houses waiting for a project: house1, house2, house3, house4, house5, house6
+  town: {
+    title: 'Welcome to the neighborhood',
+    lead:  'Every building is something I worked on. Pick one to visit.',
+    buildings: [
+      { at: 'library',    sign: 'Library',         goes: '#experience', about: 'Library: my experience' },
+      { at: 'lab',        sign: 'Research lab',    goes: '#research',   about: 'Research lab: how cybercriminal teams form' },
+      { at: 'barbershop', sign: 'Zab Hair Studio', goes: '#zab',        about: 'Zab Hair Studio, a website for a barber' },
+      { at: 'tower',      sign: 'SWE Life',        goes: '#swe',        about: 'SWE Life, a game I built' },
+      { at: 'myhouse',    sign: 'Why I do this',   goes: '#why',        about: 'My house: why I do this' },
+      { at: 'museum',     sign: 'Coursework',      goes: '#coursework', about: 'Museum: projects from class' },
+      { at: 'maphall',    sign: 'LivePGH',         goes: '#livepgh',    about: 'LivePGH, a neighborhood-matching map' },
+      { at: 'bandshell',  sign: 'Ottoman Empire',  goes: '#music',      about: 'Ottoman Empire, my band' }
     ]
   },
 
-  // ── ABOUT ─────────────────────────────────────────────────────────────
-  // bio: one string per paragraph — add or remove freely.
-  about: {
-    bio: [
-      `I'm a sophomore at Carnegie Mellon University studying Information Systems
-       and Policy & Management with the intention to learn not only about how technology
-       works, but also about how it can be effectively adopted and used by mission-driven organizations.`,
-      `This fall I'm taking coursework in data structures, database design, and human-centered
-       software, and working as an Undergraduate Research Assistant studying cybercriminal team
-       formation through agent-based simulation and game theory. This summer I was a Product
-       Manager Intern at Pittsburgh Tomorrow, where I built LivePGH. My background also spans
-       nonprofit media operations, literacy education, and community-focused design projects.
-       I'm especially interested in building tools and systems that help mission-driven
-       organizations do their work better.`,
-      `Outside of academics, I produce music and founded Ottoman Empire, a student band
-       that has performed at campus events and accumulated over 1 million views and 125k likes
-       on Instagram.`
-    ],
-    // facts: the compact definition list under the photo. Short labels,
-    // short values — this is reference material, not a headline (the
-    // headline numbers live in hero.proof).
-    facts: [
-      { label: 'Based in', value: 'Pittsburgh, PA' },
-      { label: 'Year',     value: 'Sophomore, Class of 2029' },
-      { label: 'Studying', value: 'Information Systems + Policy & Management' },
-      { label: 'Coursework', value: 'Data Structures · Database Design · Human-Centered Software · Fundamentals of Programming · Reasoning with Data · Statistics & Data Science' },
-      { label: 'Focus',    value: 'EdTech · Civic Tech · Product' }
-    ],
-
-    // interests: moved out of the Toolkit section so the skills grid reads
-    // as a clean technical inventory. These live here, next to the bio,
-    // where personality belongs.
-    interests: ['Music production & arrangement', 'Tennis & pickleball', 'Fantasy football', 'Creative writing']
-  },
-
-  // ── HONORS & AWARDS ───────────────────────────────────────────────────
-  // Folded into the About section (compact list next to stats) rather
-  // than a standalone section. Order here = order on page (most recent first).
-  honors: [
-    { name: 'Chadd S.J. Ciccarelli Student Award', year: 'June 2026' },
-    { name: 'Charpie Leadership Institute Scholar', year: 'April 2026' },
-    { name: 'National Merit Finalist', year: 'April 2025' },
-    { name: 'Presidential Service Award (Gold)', year: 'April 2023 & 2024' }
-  ],
-
-  // ── EXPERIENCE ────────────────────────────────────────────────────────
-  // To add a role: copy one object, fill in the fields, paste it in.
-  // Order here = order on page.
+  // ── PROJECTS ON THE HOMEPAGE, in order ───────────────────────────────
   //
-  // current: true  → adds a pulsing "Now" marker to the row, so a recruiter
-  //                  can see what you're actively doing without parsing dates.
-  // tags:          → 2–4 short keywords per role. These are what a skim
-  //                  actually catches; the paragraph is for the second pass.
-  experience: [
+  // TO ADD ONE: copy this block, paste it into the list below, fill it in.
+  // Then give it a house in town.buildings above.
+  //
+  //   {
+  //     id:    'study-lab',                    the part after the # in its link
+  //     kind:  'framed',                       a picture in a frame, with words beside it
+  //     title: 'Study Lab',
+  //     lead:  'One sentence on what it is.',
+  //     meta:  'Your role, and when.',
+  //     tech:  ['JavaScript'],
+  //     text:  ['A paragraph.', 'Another, if you want one.'],
+  //     image: 'static/files/study-lab.webp',  its dots print this, then it turns sharp
+  //     alt:   'What the picture shows',
+  //     frame: 'red',                          red, blue or yellow
+  //     wall:  'white',                        white or yellow
+  //     street: true,                          a street with the trolley after it
+  //     buttons: [{ label: 'Try it', url: 'https://...' }]
+  //   },
+  //
+  // The other kinds (pipeline, editor, game, sketch, notebook) are one-off
+  // interactive pieces. Their words are here; how they work is in static/.
+  projects: [
     {
-      current: true,
-      tags: ['Python', 'Game Theory', 'Simulation'],
-      role: 'Undergraduate Research Assistant',
-      org:  'CMU, Security Economics Research',
-      desc: `Analyzing an agent-based simulation modeling cybercriminal team formation
-             through game theory. Revamping core utility functions to improve pipeline
-             reliability and reduce technical debt across the simulation codebase.`,
-      year: 'June 2026–Present'
+      id: 'livepgh', kind: 'pipeline', icon: 'maphall', frame: 'red', wall: 'yellow', street: true,
+      title: 'LivePGH',
+      lead:  'A map that matches people to the Pittsburgh neighborhoods that fit how they want to live.',
+      meta:  'Product Manager Intern, Pittsburgh Tomorrow. June to August 2026.',
+      tech:  ['JavaScript', 'Leaflet.js', 'data pipeline', 'product'],
+      steps: [
+        { picture: 'sources', title: 'Six civic data sources',  text: 'Cost, walkability, schools, transit. Each one is published in a different format, on a different schedule.' },
+        { picture: 'norm',    title: 'Fetch, normalize, cache', text: 'My pipeline makes all six comparable across 156 neighborhoods and suburbs. Each block is one of them.' },
+        { picture: 'rank',    title: 'Score and rank',          text: 'Six quiz questions say how you want to live. The scoring algorithm ranks all 156 against your answers.' },
+        { picture: 'map',     title: 'Show the match',          text: 'One real run of the quiz:',
+          list: [['Squirrel Hill South', '76% fit'], ['Squirrel Hill North', '75% fit'], ['Friendship', '74% fit'], ['Regent Square', '73% fit']] }
+      ],
+      after: {
+        image: 'static/files/livepgh-matches.webp', width: 1400, height: 788,
+        alt:   'LivePGH quiz results: a map of Pittsburgh beside a ranked list of neighborhoods',
+        title: 'What I decided',
+        text:  [`Give people three ways in: match from the city they live in now, take the quiz, or just browse. Forcing everyone through one funnel loses the ones who only want to look around.`,
+                `It's finished and handed off, and not public yet.`],
+        buttons: [{ label: 'Read the case study', url: 'projects/livepgh/' }]
+      }
     },
     {
-      current: true,
-      tags: ['Civic Leadership', 'Civic Data', 'Funded Project'],
-      role: 'Scholar',
-      org:  'Charpie Leadership Institute, CMU',
-      desc: `Selected for a two-semester civic leadership cohort with a funded project
-             component. Scoping a community project built on Pittsburgh civic data.`,
-      year: 'Aug 2026–Present'
+      id: 'zab', kind: 'editor', icon: 'barbershop', frame: 'blue', wall: 'white',
+      title: 'Zab Hair Studio',
+      lead:  'A website for a Newtown Square barber, who is still my client.',
+      text:  [`I built it around one file so he can edit it himself. He changes a line, and the page changes. Anything he leaves blank disappears. Try it.`],
+      buttons: [
+        { label: 'Visit the live site', url: 'https://danielm-ho.github.io/Zab-Barber/' },
+        { label: 'Read the case study', url: 'projects/zab-hair-studio/', look: 'outline' },
+        { label: 'Read the code',       url: 'https://github.com/danielm-ho/Zab-Barber', look: 'outline' }
+      ]
     },
     {
-      tags: ['Product', 'Data Pipelines', 'Leaflet.js'],
-      role: 'Product Manager Intern',
-      org:  'Pittsburgh Tomorrow',
-      desc: `Developed LivePGH, an interactive Leaflet-map web app matching Pittsburgh
-             residents to neighborhoods that fit their needs. Engineered a data pipeline
-             that fetches, normalizes, and caches six civic data sources, and designed a
-             six-question matching quiz and weighted scoring algorithm alongside a tool for
-             comparing neighborhoods on cost, walkability, schools, and transit access.`,
-      year: 'June–Aug 2026'
+      id: 'swe', kind: 'game',
+      title: 'SWE Life',
+      lead:  'A 1,300-line Python game about a software engineer climbing the corporate ladder. My 15-112 final, graded 99 out of 100.',
+      note:  'The messier you are, the harder the climb. Move a slider and these lines of my code change how the game plays.',
+      buttons: [
+        { label: 'Play the whole game', url: 'https://academy.cs.cmu.edu/sharing/oldLaceFish369828', look: 'yellow' },
+        { label: 'Read the case study', url: 'projects/swe-life/', look: 'outline' },
+        { label: 'Read the code',       url: 'https://github.com/danielm-ho/SWE-Life', look: 'outline' }
+      ]
     },
     {
-      tags: ['HTML & CSS', 'JavaScript', 'Client Discovery'],
-      role: 'Freelance Web Developer',
-      org:  'Zab Hair Studio',
-      desc: `Translated client brand and business preferences into technical requirements
-             through a series of interviews, then designed and built the site from scratch,
-             including a centralized content architecture and platform-detecting video embeds.`,
-      year: 'June 2026–Present'
+      id: 'research', kind: 'sketch', icon: 'lab', picture: 'agents', frame: 'yellow', wall: 'white',
+      title: 'In the lab',
+      lead:  `I'm analyzing a simulation of how cybercriminal teams form, using game theory.`,
+      meta:  'Undergraduate Research Assistant, CMU Security Economics. June 2026 to now.',
+      text:  ['In an agent-based simulation, every dot makes its own choice about who to work with. This one is only a sketch of the idea, not the real model.'],
+      alt:   'Dots gathering into teams'
     },
     {
-      tags: ['Human-Centered Design', 'User Research', 'Usability Testing'],
-      role: 'Project Team Member',
-      org:  'Design for America, CMU',
-      desc: `Devised three interventions (critique cards, a physical art yearbook template,
-             and a redesigned mailing system) to boost attendance in MCG Youth's afterschool
-             arts programs across four studios. Informed design decisions through expert
-             interviews, student surveys, and think-aloud usability testing.`,
-      year: 'Sept 2025–May 2026'
-    },
-    {
-      tags: ['EdTech', 'Data-Informed Instruction', '+13% growth'],
-      role: 'Literacy Instructor',
-      org:  'AmeriCorps LitCorps',
-      desc: `Delivered 1:1 enrichment literacy instruction to 20 remedial elementary and
-             middle-school students over 6-week periods, driving 13% average educational
-             growth via the BookNook platform. Differentiated instruction across diverse
-             reading levels using real-time BookNook data to pilot and modify strategies.`,
-      year: 'Summers 2024 & 2025'
-    },
-    {
-      tags: ['Founded', '$7.5K AUM', '+12% TTM'],
-      role: 'Founding Managing Director',
-      org:  'Firm Foundation Fund',
-      desc: `Founded and managed the school's first student-run investment fund overseeing
-             $7,500 in assets, directing equity research, portfolio decisions, and analyst
-             operations across a team of student members. Generated a 12% trailing-twelve-month
-             return.`,
-      year: '2023–2025'
-    },
-    {
-      tags: ['Training', 'Workflow Design', '15+ staff'],
-      role: 'Media Operations Intern',
-      org:  'Pamoza International',
-      desc: `Trained 15+ staff members on video software and equipment, enabling
-             independent in-house content production. Built a centralized media workflow
-             designed for staff-led maintenance, removing dependence on continued outside
-             support.`,
-      year: '2023–2024'
-    }
-  ],
-
-  // ── CURRENTLY ─────────────────────────────────────────────────────────
-  // These change the most often — update freely.
-  currently: {
-    lead: `Sophomore at CMU, doing security economics research, and scoping a civic data
-           project with the Charpie Leadership Institute.`,
-    items: [
-      'Coursework in Data Structures (Java), Database Design, and Designing Human-Centered Software',
-      'Researching agent-based simulations of cybercriminal team formation',
-      'Scoping a Charpie Leadership Institute project built on Pittsburgh civic data',
-      'Performing with Ottoman Empire and producing independent covers'
-    ]
-  },
-
-  // ── SKILLS ────────────────────────────────────────────────────────────
-  // Technical inventory only — hobbies now live in about.interests so this
-  // section reads as a clean keyword block for recruiters (and for the
-  // keyword scanners many of them run first).
-  // To add a category: add an object. To add a skill: add a string to items.
-  skills: [
-    {
-      category: 'Languages',
-      items: ['Python', 'JavaScript', 'SQL', 'Java', 'R / RMarkdown', 'HTML & CSS']
-    },
-    {
-      category: 'Tools & Frameworks',
-      items: ['Git & GitHub', 'Leaflet.js', 'Figma', 'RStudio', 'Excel', 'Google Workspace', 'Claude Code']
-    },
-    {
-      category: 'Domains',
+      id: 'coursework', kind: 'notebook', icon: 'museum', wall: 'white', street: true,
+      title: 'In class',
       items: [
-        'EdTech & Civic Tech', 'Database Design', 'Data Analysis',
-        'Human-Centered Design', 'Nonprofit Operations', 'Systems & Policy'
+        {
+          title: 'Does browsing more lead to buying?',
+          intro: 'For MonoMuse, a museum site I redesigned in class, I wrote the SQL to check.',
+          lang:  'sql',
+          code: `SELECT AVG(steps),
+  AVG(CASE WHEN reached_overview = 1 THEN steps END),
+  AVG(CASE WHEN reached_checkout = 1 THEN steps END)
+FROM (
+  SELECT pv.session_id, COUNT(pv.page_id) AS steps,
+    MAX(CASE WHEN p.name = 'tickets_overview' THEN 1 ELSE 0 END) AS reached_overview,
+    MAX(CASE WHEN p.name = 'tickets_checkout' THEN 1 ELSE 0 END) AS reached_checkout
+  FROM PAGEVISIT pv JOIN PAGE p ON pv.page_id = p.page_id
+  GROUP BY pv.session_id ) AS session_steps`,
+          table: [['Pages visited, all sessions', '10.09'], ['Sessions that reached tickets', '10.17'], ['Sessions that reached checkout', '10.07']],
+          outro: 'No. People who reached checkout looked at about as many pages as everyone else.',
+          buttons: [{ label: 'See the redesign', url: 'projects/monomuse/', look: 'outline' }]
+        },
+        {
+          title: 'Who survived the Titanic?',
+          intro: 'For 36-202, I predicted it four ways in R and compared them on accuracy, precision and how easy each one is to explain.',
+          lang:  'r',
+          code: `titanic_tree <- rpart(
+  factor(Survived) ~ Pclass + SibSp + Parch
+    + Fare + Gender + Embarked,
+  data = titanic_train)`,
+          tree:  ['Gender = male', 'Pclass >= 3', 'Fare >= 25', 'Embarked = S'],
+          outro: 'The tree splits on gender first, then class, fare and port. The other three models were LDA, QDA and logistic regression.',
+          buttons: [{ label: 'See the analysis', url: 'projects/titanic-classifier/', look: 'outline' }]
+        }
       ]
     }
   ],
 
-  // ── CONTACT ───────────────────────────────────────────────────────────
-  contact: {
-    sub: `Seeking Summer 2027 internships in product, technology consulting, and civic or
-          education technology.`
-  }
+  // ── WHY I DO THIS ────────────────────────────────────────────────────
+  why: {
+    title: 'Why I do this',
+    lead:  'At Pamoza International in Malawi I built a simple Google Drive organization flow, and I wished I could have done much more.',
+    text:  ['That work showed me how much good accessible tools could do, and how limited my technical skills still were. It is why I chose Information Systems.']
+  },
 
+  // ── EXPERIENCE, newest first ─────────────────────────────────────────
+  experience: [
+    { role: 'Undergraduate Research Assistant',              when: 'June 2026 to now',           text: 'CMU Security Economics. An agent-based simulation of cybercriminal team formation.' },
+    { role: 'Scholar, Charpie Leadership Institute',         when: 'August 2026 to now',         text: 'A two-semester civic leadership cohort at Carnegie Mellon, with a funded project.' },
+    { role: 'Freelance Web Developer, Zab Hair Studio',      when: 'June 2026 to now',           text: `Designed and built the studio's site after interviewing the owner.` },
+    { role: 'Product Manager Intern, Pittsburgh Tomorrow',   when: 'June to August 2026',        text: 'Built LivePGH.' },
+    { role: 'Project Team Member, Design for America',       when: 'September 2025 to May 2026', text: `Made critique cards, an art yearbook template and a new mailing system to get more students to MCG Youth's afterschool arts programs.` },
+    { role: 'Literacy Instructor, AmeriCorps LitCorps',      when: 'Summers 2024 and 2025',      text: 'Taught 20 elementary and middle school students one on one. They grew 13% on average.' },
+    { role: 'Founding Managing Director, Firm Foundation Fund', when: '2023 to 2025',            text: `Started my school's first student-run investment fund: $7,500 in assets, a 12% trailing-twelve-month return.` },
+    { role: 'Media Operations Intern, Pamoza International', when: '2023 to 2024',               text: 'Trained 15+ staff on video software and equipment in Malawi.' }
+  ],
+  facts: [
+    ['Languages', 'Python, JavaScript, SQL, Java, R, HTML and CSS'],
+    ['Tools',     'Git, Leaflet.js, Figma, RStudio, Excel, Claude Code'],
+    ['Honors',    '4.0 GPA, Chadd S.J. Ciccarelli Student Award, Charpie Scholar, National Merit Finalist, Presidential Service Award (Gold)']
+  ],
+
+  // ── OFF THE CLOCK: the three colored panels ──────────────────────────
+  // photos are cutouts, with the background already removed.
+  panels: [
+    {
+      color: 'yellow', title: 'Ottoman Empire',
+      text:  'The band I founded at Carnegie Mellon. We were one of two acts selected for Rose Ball, and our Instagram has passed a million views.',
+      buttons: [{ label: 'Watch on Instagram', url: 'https://instagram.com/ottomanempire502' }],
+      photos:  [{ src: 'static/art/cut-stage.webp', w: 950, h: 1250, alt: 'Daniel in a suit, looking down at his guitar' }]
+    },
+    {
+      color: 'blue', title: '61 tracks',
+      text:  `That's how many are in my latest cover. I arrange, record, mix and master them myself, and I sing and play guitar, piano, percussion, saxophone, viola and oboe.`,
+      buttons: [
+        { label: 'Watch the cover', url: 'https://drive.google.com/file/d/1Yu2p1ySjo1PeLFIz-QaUUhyA9fAjCsME/view', look: 'yellow',
+          video: 'https://drive.google.com/file/d/1Yu2p1ySjo1PeLFIz-QaUUhyA9fAjCsME/preview' },
+        { label: 'More covers', url: 'https://drive.google.com/drive/folders/12GREpGJfUg_63VZoJOTi0-QHIM-7El9G?usp=sharing', look: 'outline' }
+      ],
+      photos: [{ src: 'static/art/cut-guitar.webp', w: 1244, h: 1150, alt: 'Daniel laughing and playing an acoustic guitar' }]
+    },
+    {
+      color: 'red', title: 'Off the clock',
+      text:  'Flag football, tennis, pickleball, fantasy football and creative writing.',
+      photos: [
+        { src: 'static/art/cut-flag1.webp', w: 658, h: 1250, alt: 'Daniel mid-yell with a football under his arm' },
+        { src: 'static/art/cut-flag2.webp', w: 578, h: 1000, alt: 'Daniel running with the ball' }
+      ]
+    }
+  ],
+
+  // ── THE END ──────────────────────────────────────────────────────────
+  contact: { title: `Won't you write?`, button: 'Email me' }
 };
 
 
 /* ══════════════════════════════════════════
-   PROJECT GROUPS
-   Selected Work is split into labelled tiers rather than one flat grid.
+   PROJECTS: the case study pages
 
-   The four original projects were two pieces of CMU coursework, one
-   freelance client site and a music reel, all shown as identical tiles.
-   A uniform grid implies "these are comparable", which quietly drags the
-   paid client work down to assignment level and invites a reader to judge
-   the whole set by whichever item is weakest. Labelling the tiers fixes
-   that in both directions: coursework presented as coursework is entirely
-   normal for a sophomore, and the applied work gets to stand on its own.
+   Each entry is one page at projects/<its name>/.
+   Every field is optional except title, sub, year, role, summary and stack.
 
-   Order here = order on the page. A group with exactly one project renders
-   that card full-width in a horizontal layout, so a lone tile never sits
-   next to an empty half-row.
+     challenge, approach, decision, result   the written part
+     labels       rename a heading: { challenge: 'The assignment' }
+     pipeline     { label, steps: [{ t, d }] }, a short numbered flow
+     resultStat   { value, label }, one big number
+     links        buttons under the title
+     media.main   embedImage(...), embedYouTube(...) or embedIframe(...)
+     media.secondary + media.captions   more pictures, in the same order
+     media.live   { url, label }, a button that loads the real site in the frame
+     media.callouts   [{ x, y, text }], numbered pins on the main picture
 ══════════════════════════════════════════ */
 
-const PROJECT_GROUPS = [
-  { id: 'applied',  label: 'Applied & Client Work', note: 'Built for real users and paying clients.' },
-  { id: 'academic', label: 'Academic Projects',     note: 'Coursework at Carnegie Mellon.' },
-  { id: 'creative', label: 'Creative Practice',     note: '' }
-];
-
-
-/* ══════════════════════════════════════════
-   PROJECTS
-   Each entry powers both the homepage grid card AND the detail page.
-
-   group               → which PROJECT_GROUPS tier the card sits in
-   cardDesc            → short blurb shown on the grid card
-   cardTags            → tags on the grid card (keep to 3–4)
-   thumb               → image shown at the top of the grid card (optional —
-                         projects without one get a generated monogram tile,
-                         so a missing thumb never leaves a hole in the grid)
-   summary             → ONE sentence, shown directly under the title on the
-                         detail page and above the media. Without it a reader
-                         hits a video or screenshot before they know what
-                         they're looking at.
-   challenge/approach/decision/result → the case-study blocks.
-   decision            → OPTIONAL, and the highest-signal block on the page:
-                         one choice you made and what you gave up to make it.
-                         "I chose X over Y because Z." Leave it out entirely
-                         and the block simply doesn't render — an empty or
-                         vague one is worse than none.
-   resultStat          → the big pulled-out number. Appears BOTH on the grid
-                         card and in the detail-page sidebar, so the headline
-                         outcome is visible before the click.
-   stack               → full tech list on the detail page sidebar
-   links               → surfaced in the detail-page hero, not buried in the
-                         sidebar. Recruiters click through; a shipped thing
-                         with no link to it is a claim rather than evidence.
-
-   To add a project:
-   1. Add an entry here (copy an existing one as a template)
-   2. Give it a `group`
-   3. That's it — the grid card is generated automatically
-
-   ── MEDIA GUIDE ──────────────────────────────────────────────────────
-   YouTube video (main slot):     media.main = embedYouTube('VIDEO_ID', 'Title')
-   Google Drive/Docs (main slot): media.main = embedIframe('https://...', 'Title')
-     — pass 'gdoc' as a third argument for a taller 4:3 embed (docs/reports)
-   Image (main slot):
-     media.main = `<img src="./static/files/img.png"
-                      style="width:100%;border-radius:6px;border:1px solid var(--b2)" alt="...">`
-
-   secondary: array of image paths shown in a 2-col grid below main
-   captions:  array of captions aligned by index to secondary images
-─────────────────────────────────────────────────────────────────────── */
-
-/* embedYouTube()/embedIframe() build a small descriptor that script.js
-   turns into a click-to-load facade at render time — see buildEmbedFacade()
-   in script.js. They live here (not script.js) because PROJECTS below
-   calls them right at definition time. */
+/* Helpers for the case studies below: a YouTube video, an image, or anything else in a frame. */
 function embedYouTube(videoId, title) {
   return { kind: 'youtube', videoId, title, poster: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` };
 }
-function embedIframe(src, title, ratio = '16x9') {
-  return { kind: 'iframe', src, title, ratio };
+function embedImage(src, alt) {
+  return { kind: 'image', src, alt };
+}
+function embedIframe(src, title, ratio = '16x9', opts = {}) {
+  return { kind: 'iframe', src, title, ratio, poster: opts.poster, label: opts.label };
 }
 
 const PROJECTS = {
@@ -337,61 +265,70 @@ const PROJECTS = {
   /* ────────────────────────────────────────────────────────────────────
      LivePGH
 
-     ⚠️  DRAFTED FROM YOUR EXPERIENCE COPY — READ BEFORE PUBLISHING.
-     Everything below is rephrased from the Pittsburgh Tomorrow entry in
-     CONTENT.experience. Nothing here is invented, but nothing here has
-     been checked by you either.
+     STATUS (Nov 2026)
+     Confirmed by you: the build is finished and handed off, not public yet.
+     Still drafted from the Pittsburgh Tomorrow entry in your resume
+     and not checked by you line by line: challenge, approach, result.
 
-     Screenshots are in from the local build (Aug 2026) — thumb + five
-     images below. Two things are still open:
-
-       links      → the build is local-only, so there's no URL yet. Add
-                    { label: 'Live site', url: '...' } the day it ships.
-       decision   → the trade-off block. See the note on it below.
+     decision   → yours (you confirmed it Nov 2026). It appears once, on this
+                  page only.
+                  TODO(Daniel): add one sentence on what leaving these out
+                  cost you, or replace it with a decision you think is
+                  stronger.
+     links      → no public URL yet. Add { label: 'Live site', url: '...' }
+                  the day it launches.
   ──────────────────────────────────────────────────────────────────── */
   'livepgh': {
-    num:      '01',
-    group:    'applied',
     title:    'LivePGH',
     sub:      'Neighborhood Matching for Pittsburgh Residents',
     year:     '2026',
     role:     'Product Manager Intern, Pittsburgh Tomorrow',
     stack:    ['JavaScript', 'Leaflet.js', 'Data Pipeline Design', 'Civic Data', 'Product Management'],
-    cardDesc: `An interactive map that matches Pittsburgh residents to neighborhoods that fit
-               their needs, built on a pipeline that fetches, normalizes and caches six civic
-               data sources.`,
-    cardTags: ['Leaflet.js', 'Data Pipeline', 'Product'],
-    thumb:    './static/files/livepgh-matches.jpg',
+    // the system in four steps. Each one restates the Approach copy.
+    pipeline: {
+      label: 'How it works',
+      steps: [
+        { t: 'Six civic data sources',   d: 'Cost, walkability, schools and transit, each published in a different format.' },
+        { t: 'Fetch, normalize, cache',  d: 'One pipeline makes them comparable.' },
+        { t: 'Scoring algorithm',        d: 'Ranks all 156 places against what a person wants.' },
+        { t: 'Quiz, map, comparison',    d: 'Six questions in, ranked neighborhoods out.' }
+      ]
+    },
     summary:  `An interactive neighborhood-matching map for Pittsburgh, built at Pittsburgh
                Tomorrow on top of six normalized civic data sources.`,
     challenge: `Choosing where to live in a city you don't already know means reconciling
-several incompatible public datasets — cost, walkability, schools, transit — that are
+several incompatible public datasets (cost, walkability, schools, transit) that are
 published in different formats, on different schedules, at different geographic granularities.
 To sort through this data, prospective residents need an intuitive, interactive tool that can act as a "first step" in their decision-making process.`,
     approach: `I engineered a data pipeline that fetches, normalizes and caches six civic data
 sources into a Pittsburgh neighborhood ranking/scoring algorithm, then used these results to build an interactive
 Leaflet map, a six-question matching quiz with a scoring algorithm behind it, and a comparison
 tool that puts neighborhoods side by side on cost, walkability, schools and transit access.
-The front door gives users three ways in — match from the city they live in now, take the fit
-quiz, or just browse all 156 places — because people arrive at this decision at very different
-stages, and forcing everyone through the same funnel loses the ones who only want to look around.
-Every price and rent is labeled an <em>informed estimate</em>, and the product publishes no
-neighborhood "safety score" and uses no demographic identity as a matching input.`,
-    // decision: ← THE MOST VALUABLE BLOCK ON THIS PAGE, and I can't write it
-    //   for you. One choice, and what you gave up for it. Candidates from
-    //   this project: why cache rather than fetch live; why six sources and
-    //   not more; why a quiz instead of filters; how you picked the scoring
-    //   weights. Two or three sentences. Uncomment and fill in.
+The front door gives users three ways in: match from the city they live in now, take the fit
+quiz, or just browse all 156 places. People arrive at this decision at very different stages,
+and forcing everyone through the same funnel loses the ones who only want to look around.
+Every price and rent is labeled an <em>informed estimate</em>.`,
+    decision: `I decided LivePGH would publish no neighborhood "safety score" and use no
+demographic identity as a matching input. Steering people by demographics would be
+discriminatory, so it matches on how you want to live.`,
+    // TODO(Daniel): other decisions worth a sentence each, if you want more
+    //   than one: why cache rather than fetch live; why six sources and not
+    //   more; why a quiz instead of filters; how you picked the scoring weights.
     result: `Over a summer internship I delivered the pipeline, the matching quiz, the
-comparison tool and the neighborhood pages — 156 places in all, covering every City of
+comparison tool and the neighborhood pages: 156 places in all, covering every City of
 Pittsburgh neighborhood plus 67 Allegheny County suburbs, each with cost, commute, walkability
-and lifestyle detail. The build is running locally and in review ahead of launch; screenshots
-below are from the current build.`,
+and lifestyle detail. I ran a 30-item QA audit before the handoff. The build is finished and
+handed off. It has not launched publicly yet,
+so the screenshots on this page are from the handed-off build.`,
     resultStat: { value: '156', label: 'Neighborhoods & suburbs covered' },
     media: {
-      main: `<img src="./static/files/livepgh-home.jpg"
-               style="width:100%;border-radius:6px;border:1px solid var(--b2)"
-               alt="LivePGH landing page: three ways to start finding a neighborhood">`,
+      frame: 'browser',
+      main: embedImage('./static/files/livepgh-home.jpg',
+                       'LivePGH landing page: three ways to start finding a neighborhood'),
+      callouts: [
+        { x: 17.5, y: 67, text: `Three ways in: match from the city you live in now, take the fit quiz, or browse every neighborhood.` },
+        { x: 17.5, y: 95, text: `The note on the numbers: every price and rent is an informed estimate for planning, not an authoritative figure.` }
+      ],
       secondary: [
         './static/files/livepgh-matches.jpg',
         './static/files/livepgh-neighborhood.webp',
@@ -399,93 +336,79 @@ below are from the current build.`,
         './static/files/livepgh-browse.jpg'
       ],
       captions: [
-        'Quiz results — ranked matches with fit scores, drawn on the Leaflet map',
-        'Neighborhood page — cost, commute, transit and terrain, every figure labeled an estimate',
-        'Match from where you live now — three curated Pittsburgh neighborhoods and an honest cost comparison',
-        'Browse — all 156 city neighborhoods and Allegheny County suburbs, filterable and sortable'
+        'Quiz results: ranked matches with fit scores, drawn on the Leaflet map',
+        'Neighborhood page: cost, commute, transit and terrain, every figure labeled an estimate',
+        'Match from where you live now: three curated Pittsburgh neighborhoods and an honest cost comparison',
+        'Browse: all 156 city neighborhoods and Allegheny County suburbs, filterable and sortable'
       ]
     },
-    links: [] // ← local build only for now; add { label: 'Live site', url: '...' } at launch
+    links: [] // ← handed off, not public yet; add { label: 'Live site', url: '...' } at launch
   },
 
   'zab-hair-studio': {
-    num:      '02',
-    group:    'applied',
     title:    'Zab Hair Studio',
     sub:      'Freelance Client Website',
     year:     '2026',
     role:     'Freelance Web Developer',
     stack:    ['HTML', 'CSS', 'JavaScript', 'Content Architecture', 'Client Discovery'],
-    cardDesc: `Designed and built a small business website from scratch for a local hair
-               studio, including a centralized content architecture and platform-detecting
-               video embeds, after interviewing the client to translate brand and business
-               preferences into technical requirements.`,
-    cardTags: ['HTML + CSS', 'JS', 'Freelance'],
-    thumb:    './static/files/zab-hero.jpg',
     summary: `A small business website built from scratch for a Newtown Square hair studio,
               designed so the owner can maintain it without touching markup.`,
     challenge: `A Newtown Square hair studio needed a website built from the ground up, with
 no existing technical requirements.`,
-    approach: `I Interviewed the client to translate those preferences into concrete technical
-requirements, then designed and built the site from scratch, including a centralized content
-architecture (so future edits don't require touching markup) and platform-detecting video
-embeds.`,
-    /* ⚠️  DRAFTED, NOT VERIFIED. This is my reading of the reasoning already
-       implied by your own copy ("so future edits don't require touching
-       markup", "the client can update independently"). Check that it's
-       actually how you thought about it, and rewrite freely. */
-//     decision: `Rather than hard-coding copy into the markup, I separated all editable content
-// into a single file the owner could open on her own. That cost more time up front and added a
-// layer of indirection to the codebase, but it meant routine changes — prices, hours, a new
-// photo — never require a developer.`,
-    result: `Delivered a working, maintainable site the client can update independently, and
-continue to maintain the engagement as an ongoing freelance client.`,
-    resultStat: { value: 'Live', label: 'Shipped & maintained' },
-    /* Screenshots from the live site (Aug 2026).
-       Note on the secondary grid: .m-figure img is locked to 16/9 with
-       object-fit:cover, so any shot that isn't already 16:9 gets
-       center-cropped. These four are pre-letterboxed to 16:9 on the page's
-       own background colour, which is why the phone view and the services
-       page read whole instead of losing their headers. Letterbox anything
-       you add here the same way. */
+    approach: `I interviewed the client to turn his brand and business preferences into concrete
+technical requirements, then designed and built the site from scratch. That includes video
+embeds that render YouTube, Instagram or TikTok from a single pasted link.`,
+    /* decision: built from your own sentence (Nov 2026): "I built a custom
+       content.js page so he could edit it himself." The second sentence is
+       from your Services caption.
+       TODO(Daniel): what did this cost you, or what did you choose it over?
+       One sentence turns this from a feature into a trade-off. */
+    decision: `I built the site around a custom content.js file so the owner could edit it
+himself. Every card, price and photo is read from that one file, so he can change an offering
+without touching markup.`,
+    result: `Delivered a working, maintainable site the client can update independently. I continue
+to work with the studio as an ongoing freelance client.`,
+    /* Screenshots from the live site (Aug 2026). The phone view is cropped
+       to the phone's own width and shown in a phone frame. */
     media: {
-      main: `<img src="./static/files/zab-hero.jpg"
-               style="width:100%;border-radius:6px;border:1px solid var(--b2)"
-               alt="Zab Hair Studio homepage: 'Sharp Every Time' headline, booking call-to-action, and a stat bar reading 7 years cutting and 15,000+ clients">`,
+      frame: 'browser',
+      // live: lets a visitor load the real site inside the frame and use it.
+      live: { url: 'https://danielm-ho.github.io/Zab-Barber/', label: 'Use the live site here' },
+      main: embedImage('./static/files/zab-hero.jpg',
+                       `Zab Hair Studio homepage: 'Sharp Every Time' headline, booking call-to-action, and a stat bar reading 7 years cutting and 15,000+ clients`),
       secondary: [
         './static/files/zab-cuts.jpg',
         './static/files/zab-menu.jpg',
-        './static/files/zab-mobile.jpg',
+        { src: './static/files/zab-mobile-phone.webp', frame: 'phone' },
         './static/files/zab-media.jpg'
       ],
       captions: [
-        'The work — a gallery of cuts shot in the shop, captioned by service so a visitor can point at the one they want',
-        'Services — every card, price and photo is read from the shared content file, so the shop can change an offering without touching markup',
-        'Mobile — where nearly all barbershop traffic actually arrives, with book, call and directions pinned to the bottom of the screen',
-        'Media — platform-detecting embeds that render YouTube, Instagram or TikTok from a single pasted link'
+        'The work: a gallery of cuts shot in the shop, captioned by service so a visitor can point at the one they want',
+        'Services: every card, price and photo is read from the shared content file, so the shop can change an offering without touching markup',
+        'Mobile: where nearly all barbershop traffic actually arrives, with book, call and directions pinned to the bottom of the screen',
+        'Media: platform-detecting embeds that render YouTube, Instagram or TikTok from a single pasted link'
       ]
     },
-    links: [ { label: 'View Live Site', url: 'https://danielm-ho.github.io/Zab-Barber/' } ]
+    links: [
+      { label: 'View Live Site', url: 'https://danielm-ho.github.io/Zab-Barber/' },
+      { label: 'Source on GitHub', url: 'https://github.com/danielm-ho/Zab-Barber' }
+    ]
   },
 
   'monomuse': {
-    num:      '03',
-    group:    'academic',
     title:    'MonoMuse',
     sub:      'Museum Website Redesign & Funnel Analysis',
+    labels:   { challenge: 'The brief' },
     year:     '2026',
     role:     'Designer & Analyst',
     stack:    ['SQL', 'Funnel Analysis', 'Figma', 'Usability Evaluation', 'Information Architecture'],
-    cardDesc: `Redesigned a museum website across home, explore, exhibitions, and ticketing
-               pages, then queried visitor session data in SQL to measure how browsing
-               behavior relates to reaching checkout.`,
-    cardTags: ['SQL', 'UX Design', 'Analytics'],
-    thumb: './static/files/monomuse-2.webp',
     summary: `A CMU coursework project pairing a four-page museum website redesign with a SQL
               funnel analysis, a usability memo, and a design summary.`,
-    // ⚠️ DRAFTED from the two screenshots and a one-line description. Check the
-    //   course name, what the funnel analysis concluded, and what the usability
-    //   memo recommended, then fill in decision: (what you changed and why).
+    // NOT VERIFIED (Nov 2026): this copy was drafted from the two screenshots
+    //   and a one-line description, and you haven't checked it.
+    // TODO(Daniel): confirm the course, what the funnel analysis concluded and
+    //   what the usability memo recommended, then add decision: (what you
+    //   changed and why).
     challenge: `MonoMuse, a fictional contemporary museum of art and technology, needed a
 website that moves visitors from learning about the museum to buying tickets.`,
     approach: `I designed four pages (Home, Explore, Exhibitions, and Buy Tickets) with a
@@ -495,11 +418,9 @@ sessions that reached the ticket overview and checkout pages.`,
     result: `Findings were written up in a usability memo and a design summary alongside the
 query results. Sessions that reached checkout visited about the same number of pages as all
 sessions (roughly 10), suggesting page count alone doesn't predict conversion.`,
-    resultStat: { value: '4', label: 'Pages redesigned' },
     media: {
-      main: `<img src="./static/files/monomuse-2.webp"
-               style="width:100%;border-radius:6px;border:1px solid var(--b2)"
-               alt="MonoMuse wireframes: Home, Explore, Exhibitions, and Buy Tickets pages">`,
+      main: embedImage('./static/files/monomuse-2.webp',
+                       'MonoMuse wireframes: Home, Explore, Exhibitions, and Buy Tickets pages'),
       secondary: ['./static/files/monomuse-1.webp'],
       captions:  ['SQL funnel query comparing average pages visited across all sessions, sessions reaching the ticket overview, and sessions reaching checkout']
     },
@@ -507,23 +428,24 @@ sessions (roughly 10), suggesting page count alone doesn't predict conversion.`,
   },
 
   'swe-life': {
-    num:      '04',
-    group:    'academic',
     title:    'SWE Life',
     sub:      'CMU 15-112 Final Project',
+    labels:   { challenge: 'The project', approach: 'What I built' },
     year:     '2026',
     role:     'Solo Developer',
     stack:    ['Python', 'CMU Graphics Library', 'Game Design', 'Object-Oriented Programming'],
-    cardDesc: `A Python minigame collection for CMU 15-112 featuring stat systems, upgrade
-               mechanics, a shop, cross-stat debuffs, and minigames including a vertically
-               scrolling platformer and projectile physics.`,
-    cardTags: ['Python', 'CMU Graphics', 'Game Design'],
-    thumb: './static/files/swe-life-2.webp',
     summary: `A 1,300-line Python minigame collection with a progression system, an in-game
               shop and two original minigames, built solo for CMU 15-112.`,
-    // decision: ← what did you cut, or choose the harder path on? The
-    //   scrolling platformer and the slingshot physics were both optional;
-    //   why build them instead of more minigames? Two or three sentences.
+    /* decision: NOT from an interview. It is read out of your own README in
+       the SWE-Life repo (the debuffs and "impossible at first") and out of
+       swe-life.py (FallingItem and BarberShop are commented as used by both a
+       minigame and the climb). Check it says what you meant.
+       TODO(Daniel): add what you cut, or what went wrong, in your own words. */
+    decision: `I made the three minigames feed the final climb instead of standing alone. Low
+hygiene puts a stink cloud over the screen, excess hair weighs down your jump, and a messy
+room makes the map harder and you slower, so the climb is impossible until you have played
+the others. In the code, the falling items and barbershops from the minigames are the same
+classes the climb reuses.`,
     challenge: `A minigame collection built as the final project for CMU 15-112 (Fundamentals
 of Programming and Computer Science). The game follows a Software Engineer attempting to climb
 the corporate ladder by improving hygiene, grooming, and room cleanliness stats through a
@@ -531,71 +453,59 @@ series of minigames.`,
     approach: `The project grew into a complex, 1300-line system featuring a progression
 system, an in-game shop with persistent upgrades, cross-stat debuffs, a slingshot minigame,
 and a vertically scrolling platformer. Built entirely in Python with the cmu_graphics library.`,
-    result: `This project received a 99/100 grade and a feature on CMU's Spring '26 15-112
-course website.`,
+    result: `This project received a 99/100 grade and is listed in the project gallery on
+CMU's Spring '26 15-112 course website.`,
     resultStat: { value: '99/100', label: 'Final grade' },
     media: {
       main: embedYouTube('i-ZC2HGeB9w', 'SWE Life demo'),
       secondary: ['./static/files/swe-life-1.webp', './static/files/swe-life-2.webp'],
       captions:  ['Sample of code', '"THE CLIMB" vertically scrolling platformer minigame']
     },
-    links: [{ label: 'Play Project', url: 'https://academy.cs.cmu.edu/sharing/oldLaceFish369828' }]
+    links: [
+      { label: 'Play Project', url: 'https://academy.cs.cmu.edu/sharing/oldLaceFish369828' },
+      { label: 'Listed in the 15-112 Spring 2026 gallery', url: 'https://www.cs.cmu.edu/~112-s26/gallery.html' },
+      { label: 'Source on GitHub', url: 'https://github.com/danielm-ho/SWE-Life' }
+    ]
   },
 
   'titanic-classifier': {
-    num:      '05',
-    group:    'academic',
     title:    'Titanic Survival Classifier',
     sub:      'Binary Classification Analysis',
+    labels:   { challenge: 'The assignment' },
     year:     '2026',
     role:     'Data Analyst',
     stack:    ['R', 'RMarkdown', 'LDA', 'QDA', 'Logistic Regression', 'Classification Trees', 'ggplot2'],
-    cardDesc: `Binary classification analysis using LDA, QDA, logistic regression, and
-               classification trees. Model comparison presented in a full RMarkdown report.`,
-    cardTags: ['R', 'RMarkdown', 'Statistics'],
-    thumb: './static/files/titanic-main.webp',
     summary: `A four-way comparison of classification methods on the Titanic dataset, written
               up as a full RMarkdown report for CMU 36-202.`,
-    // decision: ← your own copy says you evaluated on "accuracy, precision
-    //   AND interpretability", which is a trade-off hiding in plain sight.
-    //   Which model did you land on, and what did you give up to pick it?
-    //   That one paragraph turns a common assignment into a judgement call.
+    // TODO(Daniel) decision: your own copy says you evaluated on "accuracy,
+    //   precision AND interpretability", which is a trade-off. Which model did
+    //   you land on, and what did you give up to pick it? The result block
+    //   below also says nothing about what you found.
     challenge: `A binary classification analysis on the Titanic dataset for CMU 36-202:
 Methods for Statistics and Data Science.`,
-    approach: `Applied and compared four classification methods — Linear Discriminant
+    approach: `Applied and compared four classification methods: Linear Discriminant
 Analysis (LDA), Quadratic Discriminant Analysis (QDA), logistic regression, and
-classification trees, evaluating each on accuracy, precision, and interpretability.`,
+classification trees. Each was evaluated on accuracy, precision, and interpretability.`,
     result: `Findings were communicated in a full RMarkdown report with clear visualizations
 and a structured comparison of model performance across key metrics.`,
-    resultStat: { value: '4', label: 'Methods compared' },
     media: {
-      main: `<img src="./static/files/titanic-main.webp"
-               style="width:100%;border-radius:6px;border:1px solid var(--b2)"
-               alt="Titanic classifier results">`
+      main: embedImage('./static/files/titanic-main.webp',
+                       'RStudio showing the classification tree fitted to the Titanic data, with splits on gender, passenger class, fare and port of embarkation')
     },
     links: [{ label: 'Full Analysis', url: 'https://drive.google.com/file/d/1Oqy27mSg0_LD5_mos973FJ4k9BlSCbNZ/view?usp=sharing' }]
   },
 
   'dan_the.musicman': {
-    num:      '06',
-    group:    'creative',
     title:    'Music Portfolio',
-    sub:      'Production, Performance & Audience Growth',
-    year:     '2024 – Present',
+    sub:      'Ottoman Empire and solo covers',
+    labels:   { approach: 'What I do', result: 'Reach' },
+    year:     '2024 to now',
     role:     'Producer, Arranger & Performing Musician',
-    stack:    ['Audio Production', 'Mixing & Mastering', 'Content Strategy', 'Ensemble Performance', 'Project Management'],
-    cardDesc: `Solo producer and performing musician. 60+-track arrangements recorded, mixed,
-               and mastered independently. Founder of Ottoman Empire, selected for CMU's Rose
-               Ball; 1M+ Instagram views and 125k+ likes across both projects.`,
-    cardTags: ['Production', 'Performance', 'Project Management'],
-    thumb: './static/files/music-2.webp',
-    summary: `Solo production and live performance — 60+ self-recorded arrangements, and a
-              student band I founded that has performed at CMU's Rose Ball.`,
-    // decision: ← optional here, but there is one worth telling: founding and
-    //   running a band is a coordination problem, not a musical one. What did
-    //   you decide about how the group works?
-    challenge: `A body of work spanning solo production and live performance, built around
-iteration, technical execution, and creative direction under real constraints.`,
+    stack:    ['Arranging', 'Recording', 'Mixing & Mastering', 'Ensemble Performance'],
+    summary: `Solo covers I arrange, record, mix and master myself, the most recent with 61
+              tracks, and a student band I founded that has performed at CMU's Rose Ball.`,
+    // TODO(Daniel) decision: optional here, but there is one worth telling.
+    //   What did you decide about how the band works?
     approach: `I founded Ottoman Empire, a student band at CMU that has performed at multiple
 campus events, including CMU's Rose Ball as one of two selected acts. I coordinate rehearsals,
 arrangements, and live execution across the group. Separately, I arrange, record, mix, and
@@ -606,7 +516,8 @@ saxophone, viola, and oboe.`,
 likes.`,
     resultStat: { value: '1M+', label: 'Instagram views' },
     media: {
-      main: embedIframe('https://drive.google.com/file/d/1Yu2p1ySjo1PeLFIz-QaUUhyA9fAjCsME/preview', 'Music portfolio reel'),
+      main: embedIframe('https://drive.google.com/file/d/1Yu2p1ySjo1PeLFIz-QaUUhyA9fAjCsME/preview', 'Crooked the Road, a cover with 61 tracks', 'square',
+                        { poster: './static/files/music-reel-poster.webp', label: 'Watch the cover' }),
       secondary: ['./static/files/music-1.webp', './static/files/music-2.webp'],
       captions:  ['Recording and production setup', 'Ottoman Empire performing at Rose Ball']
     },
