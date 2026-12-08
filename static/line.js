@@ -155,15 +155,82 @@
   const found = id => {
     if (!E.list[id] || got.includes(id)) return;
     got.push(id);
-    try { localStorage.setItem(KEY, JSON.stringify(got)); } catch (_) { /* private window */ }
+    save();
     window.goatcounter?.count?.({ path: 'egg: ' + id, title: 'egg: ' + id, event: true });
-    const all = count() === list.length;
-    toast.innerHTML = `${all ? E.done : `${E.list[id].found}. ${count()} of ${list.length}`}<button type="button">See the list</button>`;
-    toast.querySelector('button').onclick = () => { toast.classList.remove('on'); openMap(true); };
+    const have = count(), all = have === list.length;
+    // a sign comes down from the ceiling, with a light for every one found
+    toast.innerHTML = `<div class="sign"><b>${all ? E.all : E.cheer}</b><p>${E.list[id].found}</p><div class="lights" role="img" aria-label="${have} of ${list.length}">${list.map(k => `<i class="${got.includes(k) ? 'lit' : ''}${k === id ? ' new' : ''}"></i>`).join('')}</div><button type="button">${E.see}</button></div>`;
+    toast.querySelector('button').onclick = () => { clearTimeout(timer); toast.classList.remove('on'); openMap(true); };
+    (document.querySelector('dialog[open]') || document.body).append(toast); // the map covers everything else
+    toast.classList.remove('on');
+    void toast.offsetWidth;
     toast.classList.add('on');
     clearTimeout(timer);
-    timer = setTimeout(() => toast.classList.remove('on'), all ? 12000 : 4500);
+    timer = setTimeout(lift, all ? 12000 : 5500);
+    if (!['guitar', 'bell', 'signal', 'word'].includes(id)) chime(); // those already made a sound
+    confetti(all);
     if (all) parade();
+  };
+  const lift = () => {
+    if (toast.matches(':hover, :focus-within')) return void (timer = setTimeout(lift, 1500)); // still reading
+    toast.classList.remove('on');
+  };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(got)); } catch (_) { /* private window */ } };
+  const chime = () => sound(a => [784, 988, 1175, 1568].forEach((f, i) => {
+    const o = a.createOscillator(), g = a.createGain(), at = a.currentTime + .04 + i * .075;
+    o.type = 'triangle';
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0, at);
+    g.gain.linearRampToValueAtTime(.07, at + .008);
+    g.gain.exponentialRampToValueAtTime(.0001, at + (i === 3 ? .9 : .4));
+    o.connect(g).connect(a.destination);
+    o.start(at); o.stop(at + 1);
+  }));
+
+  // the dots, thrown like confetti from wherever the click was
+  let hit = null;
+  addEventListener('pointerdown', e => { hit = { x: e.clientX, y: e.clientY, t: performance.now() }; }, true);
+  const confetti = all => {
+    if (still) return;
+    const c = document.createElement('canvas'), g = c.getContext('2d'), D = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+    c.className = 'confetti';
+    c.width = W * D;
+    c.height = H * D;
+    (document.querySelector('dialog[open]') || document.body).append(c);
+    const r = document.activeElement?.getBoundingClientRect?.(), focus = r && r.width < W * .5 && r.bottom > 0 && r.top < H;
+    const from = hit && performance.now() - hit.t < 1500 ? hit : focus ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : { x: W / 2, y: H * .6 };
+    const INKS = ['#ffd41e', '#ff424e', '#184cd6', '#16134a', '#ffffff', '#ff8a1c'], dots = [];
+    const throwFrom = (x, y, n, aim, wide, power) => {
+      for (let i = 0; i < n; i++) {
+        const a = aim + (Math.random() - .5) * wide, v = power * (.35 + Math.random() * .65);
+        dots.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 3 + Math.random() * 7, ink: INKS[i % INKS.length] });
+      }
+    };
+    throwFrom(from.x, from.y, 110, -Math.PI / 2, 2.5, Math.min(1250, H * 1.35));
+    if (all) for (const s of [0, 1]) throwFrom(s * W, H, 160, s ? -2.2 : -.95, .8, H * 1.9);
+    let last = 0;
+    const tick = t => {
+      const dt = Math.min(.033, (t - (last || t)) / 1000);
+      last = t;
+      g.setTransform(D, 0, 0, D, 0, 0);
+      g.clearRect(0, 0, W, H);
+      let alive = 0;
+      for (const d of dots) {
+        d.vx *= 1 - 1.5 * dt;
+        d.vy += (1500 - d.vy * 1.3) * dt;
+        d.x += d.vx * dt;
+        d.y += d.vy * dt;
+        if (d.y > H + 20) continue;
+        alive++;
+        g.beginPath();
+        g.arc(d.x, d.y, d.r, 0, 6.3);
+        g.fillStyle = d.ink;
+        g.fill();
+      }
+      if (alive) requestAnimationFrame(tick);
+      else c.remove();
+    };
+    requestAnimationFrame(tick);
   };
 
   // a line of trolleys, for saying the word and for finding everything
@@ -187,6 +254,7 @@
 
   /* ---------- the map ---------- */
   const openMap = eggs => {
+    document.querySelectorAll('dialog.map').forEach(old => { old.close(); old.remove(); });
     const id = STOPS[here][0], d = document.createElement('dialog');
     d.className = 'map';
     d.setAttribute('aria-label', L.title);
@@ -197,7 +265,8 @@
         return `<a class="lb${at ? ' here' : ''}" style="${Render.hangs(b.at)}" href="${b.goes.startsWith('#') ? base + b.goes : b.goes}">${b.sign}${at ? `<small>${L.here}</small>` : ''}</a>`;
       }).join('')}</div></div>
       <nav class="mlist" aria-label="All stops">${STOPS.map(([k, name], i) => `<a href="${base}#${k}"${i === here ? ' aria-current="location"' : ''}>${name}</a>`).join('')}</nav>
-      <section class="hunt"><h3>${E.title}</h3><p>${count() === list.length ? `${E.done} <a href="mailto:${SITE.email}">${SITE.email}</a>` : `${E.lead} You've found ${count()} of ${list.length}.`}</p><ul>${list.map(k => `<li${got.includes(k) ? ' class="got"' : ''}>${E.list[k][got.includes(k) ? 'found' : 'hint']}</li>`).join('')}</ul></section>`;
+      <section class="hunt"><h3>${E.title}</h3><p>${count() === list.length ? `${E.done} <a href="mailto:${SITE.email}">${SITE.email}</a>` : `${E.lead} You've found ${count()} of ${list.length}.`}</p><ul>${list.map(k => `<li${got.includes(k) ? ' class="got"' : ''}>${E.list[k][got.includes(k) ? 'found' : 'hint']}</li>`).join('')}</ul>${got.length ? `<button type="button" class="again">${E.again}</button>` : ''}</section>`;
+    d.querySelector('.again')?.addEventListener('click', () => { got = []; save(); openMap(true); });
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('header button') || e.target.closest('a[href*="#"]')) d.close(); });
     d.addEventListener('close', () => d.remove());
     document.body.append(d);

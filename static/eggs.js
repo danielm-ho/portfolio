@@ -83,20 +83,23 @@
     ball.animate([{ opacity: 0, transform: `translateX(-${back}px)` }, { opacity: 0, transform: `translateX(-${back}px) rotate(0deg)`, offset: .52 }, { opacity: 1, transform: `translateX(-${back}px) rotate(0deg)`, offset: .521, easing: 'cubic-bezier(.2,.6,.4,1)' }, { opacity: 1, transform: 'translateX(0) rotate(720deg)' }], { duration: 4200 }).onfinish = () => { gone = false; };
   });
 
-  /* flag football: he runs it all the way around and scores */
+  /* flag football: a cloud of dust, and a celebration */
   const trip = $('.trip'), [yell, runner] = document.querySelectorAll('[data-egg="run"]');
   // where a photo is actually drawn inside its box, measured from the panels' corner
   const drawn = (im, right) => {
     const r = im.getBoundingClientRect(), o = trip.getBoundingClientRect(), k = Math.min(r.width / im.naturalWidth, r.height / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
     return { x: (right ? r.right - w : r.left) - o.left, y: r.bottom - h - o.top, w, h };
   };
-  const puff = (x, y) => {
-    const p = document.createElement('i');
-    p.className = 'puff';
-    p.style.left = x + 'px';
-    p.style.top = y + 'px';
-    trip.append(p);
-    p.animate([{ transform: 'scale(.3)', opacity: .9 }, { transform: 'translate(-26px,-12px) scale(1.5)', opacity: 0 }], { duration: 520, easing: 'ease-out' }).onfinish = () => p.remove();
+  const dust = () => {
+    if (!runner?.naturalWidth) return;
+    const q = drawn(runner, true), x = q.x + q.w * .68, y = q.y + q.h * .955;
+    for (let i = 0; i < 26; i++) {
+      const p = document.createElement('i'), size = q.w * (.1 + Math.random() * .17), away = q.w * (.15 + Math.random() * .95) * (i % 4 ? -1 : .4), up = q.h * Math.random() * .2;
+      p.className = 'puff';
+      p.style.cssText = `width:${size}px;height:${size}px;left:${x - size / 2}px;top:${y - size / 2}px`;
+      trip.append(p);
+      p.animate([{ transform: 'scale(.2)', opacity: 0 }, { transform: `translate(${away * .6}px,${-up * .5}px) scale(1)`, opacity: .95, offset: .25 }, { transform: `translate(${away}px,${-up}px) scale(1.5)`, opacity: 0 }], { duration: 800 + Math.random() * 600, delay: i * 14, easing: 'ease-out', fill: 'backwards' }).onfinish = () => p.remove();
+    }
   };
   const cheer = () => {
     yell.animate([0, -1, 1, -1, 1, -1, 1, 0].map((d, i) => ({ transform: `translateX(${d * 5}px) rotate(${d}deg) scale(${i && i < 7 ? 1.05 : 1})` })), { duration: 760 });
@@ -106,34 +109,14 @@
     trip.append(s);
     s.animate([{ transform: 'scale(.5)', opacity: 0 }, { transform: 'scale(1)', opacity: 1, offset: .2 }, { transform: 'scale(.92)', opacity: 1, offset: .4 }, { transform: 'scale(1.06)', opacity: 1, offset: .7 }, { transform: 'scale(1.15)', opacity: 0 }], { duration: 1300 }).onfinish = () => s.remove();
   };
-  let running = false;
-  const run = () => {
+  const score = () => {
     found('run');
-    if (still || running || !runner?.naturalWidth) return;
-    running = true;
-    const q = drawn(runner, true), W = trip.clientWidth, out = document.createElement('div'), man = document.createElement('div');
-    out.className = 'runner';
-    out.style.cssText = `left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;
-    man.style.backgroundImage = `url("${runner.currentSrc}")`;
-    out.append(man);
-    trip.append(out);
-    runner.style.visibility = 'hidden';
-    const steps = man.animate([{ transform: 'translateY(0) rotate(-3deg)' }, { transform: 'translateY(-7%) rotate(2deg)' }, { transform: 'translateY(0) rotate(-3deg)' }], { duration: 300, iterations: Infinity, easing: 'ease-in-out' });
-    const dust = setInterval(() => { const r = man.getBoundingClientRect(), o = trip.getBoundingClientRect(); puff(r.left - o.left + r.width * .3, r.bottom - o.top - 16); }, 150);
-    const away = W - q.x + 30, start = -(q.x + q.w + 30), time = 900 + W * 1.25;
-    out.animate([{ transform: 'none' }, { transform: `translateX(${away}px)` }], { duration: 520, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' }).onfinish = () => {
-      out.animate([{ transform: `translateX(${start}px)` }, { transform: 'none' }], { duration: time, easing: 'cubic-bezier(.3,.3,.45,1)', fill: 'forwards' }).onfinish = () => {
-        clearInterval(dust);
-        steps.cancel();
-        out.remove();
-        runner.style.visibility = '';
-        running = false;
-        cheer();
-      };
-    };
+    if (still || $('.shout')) return;
+    dust();
+    cheer();
   };
   document.querySelectorAll('[data-egg]').forEach(im => on(im, e => {
-    if (im.dataset.egg === 'run') return run();
+    if (im.dataset.egg === 'run') return score();
     strum(e.clientX, e.clientY);
     if (!still) im.animate([{ transform: 'none' }, { transform: 'rotate(-1.4deg)' }, { transform: 'rotate(1.2deg)' }, { transform: 'none' }], { duration: 900, easing: 'ease-in-out' });
   }));

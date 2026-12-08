@@ -57,6 +57,10 @@ const HOME = {
   eggs: {
     title: 'Hidden in the neighborhood',
     lead:  'Some things around here do something when you click them.',
+    cheer: 'You found one!',
+    all:   'You found them all!',
+    see:   'See the list',
+    again: 'Start over',
     done:  `That's all of them. Tell me which one you liked.`,
     list: {
       bell:    { hint: 'Something red has a bell',             found: 'Rang the trolley' },

@@ -420,22 +420,9 @@ html:not(.night) .win .dusk,
 .trip img[data-egg] {
   transform-origin: 50% 100%;
 }
-.runner {
-  position: absolute;
-  z-index: 3;
-  pointer-events: none;
-}
-.runner div {
-  width: 100%;
-  height: 100%;
-  background: 50% 100%/100% 100% no-repeat;
-  transform-origin: 50% 100%;
-}
 .puff {
   position: absolute;
   z-index: 2;
-  width: 22px;
-  height: 22px;
   border-radius: 50%;
   background: #fff;
   pointer-events: none;
