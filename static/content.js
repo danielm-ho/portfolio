@@ -64,8 +64,9 @@ const HOME = {
       shoes:   { hint: 'Get more comfortable',                 found: 'Changed the shoes' },
       guitar:  { hint: 'Play something',                       found: 'Played the guitar' },
       ball:    { hint: 'Go long',                              found: 'Threw the football' },
+      run:     { hint: 'Take it to the house',                 found: 'Scored a touchdown' },
       signal:  { hint: 'Give the trolley a green light',       found: 'Turned the light green' },
-      lamp:    { hint: 'Is it bedtime?',                       found: 'Turned off the lights' },
+      lamp:    { hint: 'Is it bedtime?',                       found: 'Made it night' },
       dots:    { hint: 'Shake up my picture',                  found: 'Shook up the picture' },
       fish:    { hint: 'Somebody is hungry',                   found: 'Fed the fish' },
       word:    { hint: 'Type what I called you at the door',   found: 'Said it back' }
@@ -251,8 +252,8 @@ FROM (
       color: 'red', title: 'Off the clock',
       text:  'Flag football, tennis, pickleball, fantasy football and creative writing.',
       photos: [
-        { src: 'static/art/cut-flag1.webp', w: 658, h: 1250, alt: 'Daniel mid-yell with a football under his arm', egg: 'ball' },
-        { src: 'static/art/cut-flag2.webp', w: 578, h: 1000, alt: 'Daniel running with the ball', egg: 'ball' }
+        { src: 'static/art/cut-flag1.webp', w: 658, h: 1250, alt: 'Daniel mid-yell with a football under his arm', egg: 'run' },
+        { src: 'static/art/cut-flag2.webp', w: 578, h: 1000, alt: 'Daniel running with the ball', egg: 'run' }
       ]
     }
   ],

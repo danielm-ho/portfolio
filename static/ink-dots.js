@@ -320,6 +320,7 @@
       const e = pick();
       let name = e.dataset.f;
       const el = (e.dataset.slot ? $(e.dataset.slot) : e.querySelector('.slot')) || e;
+      if (el === keep && root.classList.contains('night')) { name = 'gone'; keep.classList.add('sharp'); } // ink doesn't show in the dark
       if (!ready(name)) name = 'gone';
       if (name !== cur || (slot && el !== slot)) go(name, el);
     }

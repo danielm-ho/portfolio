@@ -172,6 +172,7 @@ html:not(.js) .fr:has(> .slot:not(:has(img))) {
 }
 button.prop,
 .switch,
+.sun,
 .poke {
   background: none;
   border: 0;
@@ -334,25 +335,28 @@ button.ball svg {
 }
 .switch {
   position: absolute;
-  right: calc(100% + 1vw);
-  bottom: 6%;
-  width: clamp(26px, 2.2vw, 34px);
-  aspect-ratio: 34/54;
-  background: #fff;
-  box-shadow: 0 0 0 3px var(--ink);
-  border-radius: 4px;
+  right: calc(100% + 0.9vw);
+  bottom: 4%;
+  width: clamp(38px, 3.5vw, 60px);
 }
-.switch i {
-  position: absolute;
-  left: 32%;
-  right: 32%;
-  top: 22%;
-  height: 32%;
-  background: var(--ink);
-  border-radius: 2px;
+.switch svg {
+  display: block;
+  width: 100%;
 }
-.dark .switch i {
-  top: 46%;
+.lever {
+  transform-origin: 40px 64px;
+  transition: transform 0.12s;
+}
+.dark .lever {
+  transform: scaleY(-1);
+}
+@media (hover: hover) {
+  .switch:hover .lever {
+    transform: scaleY(0.82);
+  }
+  .dark .switch:hover .lever {
+    transform: scaleY(-0.82);
+  }
 }
 .ballfly,
 .parade {
@@ -371,28 +375,76 @@ button.ball svg {
   cursor: pointer;
 }
 
-/* in the evening the window shows the neighborhood at night */
-.win::before {
-  content: "";
+/* in the evening, or with the lights off, it's night outside */
+.win img {
   position: absolute;
-  z-index: 1;
   inset: 0;
-  opacity: 0;
-  background:
-    radial-gradient(circle at 70% 13%, #fff3b0 0 20px, #0000 21px), radial-gradient(circle at 42% 7%, #fff 0 1.5px, #0000 2.5px),
-    radial-gradient(circle at 50% 17%, #fff 0 1.5px, #0000 2.5px), radial-gradient(circle at 60% 24%, #fff 0 1.5px, #0000 2.5px),
-    radial-gradient(circle at 33% 20%, #fff 0 1.5px, #0000 2.5px), linear-gradient(#0d0b3fe6 12%, #16134a66 42%);
-  transition: opacity 0.4s;
 }
 .win i,
 .win svg {
   z-index: 1;
 }
-.win.night::before {
-  opacity: 1;
+html:not(.night) .win .dusk,
+.night .win img:not(.dusk) {
+  display: none;
 }
-.win.night img {
-  filter: brightness(0.62) saturate(1.2);
+.sun {
+  position: absolute;
+  z-index: 2;
+  right: 7vw;
+  top: 4vw;
+  width: clamp(54px, 8vw, 120px);
+}
+.night .town4 {
+  color: #fff;
+  background:
+    radial-gradient(circle at 12% 44%, #fff 0 1.5px, #0000 2px), radial-gradient(circle at 31% 34%, #fff 0 1px, #0000 1.8px),
+    radial-gradient(circle at 47% 6%, #fff 0 1.5px, #0000 2px), radial-gradient(circle at 56% 17%, #fff 0 1px, #0000 1.8px),
+    radial-gradient(circle at 66% 5%, #fff 0 1.5px, #0000 2px), radial-gradient(circle at 73% 20%, #fff 0 1px, #0000 1.8px),
+    radial-gradient(circle at 79% 9%, #fff 0 1.5px, #0000 2px), radial-gradient(circle at 95% 22%, #fff 0 1.5px, #0000 2px),
+    radial-gradient(circle at 6% 30%, #fff 0 1px, #0000 1.8px), linear-gradient(#14123f 70%, #262468 0);
+}
+.night .town4 .lb {
+  color: var(--ink);
+}
+.night .sheet {
+  opacity: 1 !important;
+}
+.night .town4 + .street {
+  background:
+    repeating-linear-gradient(90deg, #8f93cf 0 34px, #0000 34px 74px) 0 50%/100% 5px no-repeat,
+    linear-gradient(#54529a 0 9px, #393c86 9px calc(100% - 9px), #54529a 0);
+}
+
+/* the photos at the bottom */
+.trip img[data-egg] {
+  transform-origin: 50% 100%;
+}
+.runner {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+.runner div {
+  width: 100%;
+  height: 100%;
+  background: 50% 100%/100% 100% no-repeat;
+  transform-origin: 50% 100%;
+}
+.puff {
+  position: absolute;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+}
+.shout {
+  position: absolute;
+  z-index: 4;
+  overflow: visible;
+  pointer-events: none;
 }
 
 /* lights off: the tank, the window and the trolley are what's left */
@@ -1143,15 +1195,9 @@ a.b.hot .lift {
 }
 .endlow {
   position: relative;
-  height: 210px;
-  margin: 60px calc(var(--gut) * -1) 0;
-  background: var(--wainscot);
-}
-.endlow .tr0 {
-  position: absolute;
-  left: 34vw;
-  bottom: calc(100% - 14px);
-  width: 200px;
+  height: 190px;
+  margin: 70px calc(var(--gut) * -1) 0;
+  background: linear-gradient(var(--ink) 0 5px, #fff 5px 19px, var(--ink) 19px 24px, #0000 0), var(--wainscot);
 }
 .endlow .shoes {
   left: var(--gut);
@@ -1225,8 +1271,13 @@ footer {
   }
   .switch {
     right: auto;
-    left: calc(100% + 16px);
-    width: 28px;
+    left: calc(100% + 14px);
+    width: 34px;
+  }
+  .sun {
+    right: 14px;
+    top: 34px;
+    width: 58px;
   }
   .gtr {
     left: auto;
@@ -1356,10 +1407,10 @@ footer {
     min-height: 0;
   }
   .endlow {
-    height: 250px;
+    height: 240px;
   }
   .endlow {
-    margin-top: 110px;
+    margin-top: 60px;
   }
   .endlow .shoes,
   footer span:first-child {

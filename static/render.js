@@ -55,7 +55,8 @@ const Render = (() => {
   const SHOES = `<svg class="prop shoes" viewBox="-4 -2 206 66" aria-hidden="true">${sneakers}</svg>`;
   const SHOES2 = prop('shoes', 'The shoes by the door', '-4 -2 206 66', `<g class="a">${sneakers}</g><g class="b"><g>${loafer}</g><g transform="translate(100 8)">${loafer}</g></g>`);
   const BALL = prop('ball', 'A football', '-34 -24 68 48', '<path d="M-30 0Q-16-19 0-19T30 0Q16 19 0 19T-30 0z" fill="#8e2f3c" stroke="#16134a" stroke-width="4"/><path d="M-19-11q5 11 0 22M19-11q-5 11 0 22" fill="none" stroke="#fff" stroke-width="4"/><path d="M-9 0H9M-6-4v8M0-4v8M6-4v8" stroke="#fff" stroke-width="3"/>');
-  const SWITCH = `<button type="button" class="switch" aria-label="Light switch" aria-pressed="true"><i></i></button>`;
+  const screw = y => `<g transform="translate(40 ${y})"><circle r="5.500" fill="#cfdaf8" stroke="#16134a" stroke-width="2.500"/><path d="M-3.500-2l7 4" stroke="#16134a" stroke-width="2.500"/></g>`;
+  const SWITCH = `<button type="button" class="switch" aria-label="Light switch" aria-pressed="true"><svg viewBox="0 0 80 128" aria-hidden="true"><rect x="3" y="3" width="74" height="122" rx="9" fill="#fff" ${O}/>${screw(17)}${screw(111)}<g font-family="Instrument Sans,sans-serif" font-weight="700" font-size="13" text-anchor="middle" fill="#16134a"><text x="40" y="36">ON</text><text x="40" y="101">OFF</text></g><rect x="29" y="45" width="22" height="38" rx="3" fill="#16134a"/><g class="lever"><path d="M33 64l-2-19h18l-2 19z" fill="#94abec"/><rect x="28" y="42" width="24" height="13" rx="4" fill="#ffd41e" stroke="#16134a" stroke-width="3.500"/></g></svg></button>`;
   const CARDIGAN = prop('card', 'The sweater on the hook', '0 0 150 190', `<path d="M75 6v22" ${O} fill="none"/><circle cx="75" cy="6" r="6" fill="#16134a"/><g class="a"><path d="M45 34l30-12 30 12 30 24 6 92-22 4-6-58v84H32V96l-6 58-22-4 6-92z" fill="var(--knit,#ff424e)" ${O}/><path d="M60 28l15 40 15-40" fill="#fff" ${O}/><path d="M75 68v112" ${O} stroke-dasharray="5 5" fill="none"/><path d="M44 140h22v24H44zM84 140h22v24H84z" fill="#16134a33" ${O}/><path d="M32 172h86M4 146l22 4M124 150l22-4" ${O} fill="none"/></g><g class="b"><path d="M45 34l30-12 30 12 30 24 6 92-22 4-6-58v84H32V96l-6 58-22-4 6-92z" fill="#2a2778" ${O}/><path d="M56 30l19 66 19-66-19-8z" fill="#fff" ${O}/><path d="M70 30h10l-2 10 5 40-8 13-8-13 5-40z" fill="#ff424e"/><path d="M45 34l11-4 19 66-22-16 6-10-12-6zM105 34l-11-4-19 66 22-16-6-10 12-6z" fill="#2a2778" ${O}/><path d="M75 96v84M44 146h20M86 146h20" ${O} fill="none"/><circle cx="82" cy="116" r="3.500" fill="#ffd41e"/><circle cx="82" cy="136" r="3.500" fill="#ffd41e"/></g>`);
   const LIGHT = prop('light', 'The traffic light', '0 0 80 260', `<path d="M40 150v100M16 252h48" ${O} fill="none"/><rect x="10" y="4" width="60" height="150" rx="8" fill="#16134a"/><circle class="r" cx="40" cy="30" r="17" fill="#5b2350"/><circle class="blink" cx="40" cy="78" r="17" fill="#ffd41e"/><circle class="g" cx="40" cy="126" r="17" fill="#1f3a6b"/>`);
   const GUITAR = prop('gtr', 'The guitar', '0 0 130 300', `<g transform="rotate(9 65 260)"><rect x="58" y="20" width="15" height="150" fill="#8e2f3c" ${O}/><path d="M54 2h23l-3 28H57z" fill="#16134a"/><path d="M65 138c34 0 38 26 32 44-5 14 4 22 11 36 14 34-8 72-43 72s-57-38-43-72c7-14 16-22 11-36-6-18-2-44 32-44z" fill="#ff8a1c" ${O}/><circle cx="65" cy="206" r="17" fill="#16134a"/><path d="M44 250h42" ${O}/><path class="strings" d="M61 30v216M65 30v216M69 30v216" stroke="#fff" stroke-width="1.5"/></g>`);
@@ -78,15 +79,17 @@ const Render = (() => {
     <div class="cta"><a class="btn" href="#${H.projects[0].id}">See my work</a><a class="btn out" href="#town">Take the trolley</a></div>
   </div>
   <div class="hang"><svg class="wire" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M20 60L100 6l80 54" fill="none" stroke="#16134a" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="nail"></i>${frame('red', photoSlot(H.photo.src, H.photo.alt, 880, 1056))}<button type="button" class="poke" aria-label="Shake up the picture"></button>${SWITCH}</div>
-  <a class="win" href="#town" aria-label="Out the window: the neighborhood"><img src="static/art/window.webp" alt="" width="700" height="1207"><i></i>${CURTAINS}</a>
+  <a class="win" href="#town" aria-label="Out the window: the neighborhood"><img src="static/art/window.webp" alt="" width="700" height="1207"><img class="dusk" src="static/art/window-night.webp" alt="" width="700" height="1207" loading="lazy"><i></i>${CURTAINS}</a>
   ${TANK}
   <a class="tr" href="#town" aria-label="Take the trolley to the neighborhood">${trolley()}</a>
   <div class="low"><div class="rail"></div>${CARDIGAN}${SHOES2}${BALL}${GUITAR}${LIGHT}</div>
 </header>`;
 
+  const SUN = `<button type="button" class="sun" aria-label="Day or night"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g class="day"><g class="rays" stroke="#16134a" stroke-width="3" stroke-linejoin="round" fill="#ffd41e">${[...Array(12)].map((_, i) => `<path d="M-8-38L0-57 8-38z" transform="rotate(${i * 30})"/>`).join('')}</g><circle r="34" fill="#ffd41e" ${O}/></g><g class="eve"><path d="M14-42A44 44 0 1 0 42 18 36 36 0 0 1 14-42z" fill="#fff3b0"/></g></svg></button>`;
   const town = T => `
 <section class="town4" id="town" data-f="photo:static/art/town-print.webp" data-slot=".sheet">
   <div class="tw"><h2>${T.title}</h2><p class="lead">${T.lead}</p></div>
+  ${SUN}
   <div class="pan" tabindex="-1"><div class="sheet" data-keep>
     <div id="drawing"><img src="static/art/town.webp" alt="An illustrated neighborhood" width="1600" height="1010" loading="lazy"></div>
     ${each(T.buildings, b => {
@@ -139,7 +142,7 @@ const Render = (() => {
   const experience = H => `<section class="sec" id="experience" data-f="gone"><div class="in">${heading({ icon: 'library', title: 'Experience' })}<ol class="road">${each(H.experience, e => `<li><h3>${e.role}</h3><time>${e.when}</time><p>${e.text}</p></li>`)}</ol><dl class="facts">${each(H.facts, f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`)}</dl></div></section>`;
   const panels = L => `<div class="trip" id="music" data-f="gone">${each(L, p => `<article class="t-${p.color}${p.photos?.length > 1 ? ' duo' : ''}"><h2>${p.title}</h2><p>${p.text}</p>${buttons(p.buttons)}<figure>${each(p.photos, f => `<img src="${f.src}" width="${f.w}" height="${f.h}" loading="lazy" alt="${esc(f.alt)}"${f.egg ? ` data-egg="${f.egg}"` : ''}>`)}</figure></article>`)}</div>`;
   const contact = (SITE, C) => `<section class="sec wall-yellow" id="contact" data-f="hi"><div class="in"><div class="half"><div><h2>${C.title}</h2><a class="write" href="mailto:${SITE.email}" data-track="contact: email"><b>${C.button}</b><span>${SITE.email}</span></a><p class="go"><a class="btn out" href="${SITE.resume}" target="_blank" rel="noopener" data-track="resume">Resume</a><a class="btn out" href="${SITE.linkedin}" target="_blank" rel="noopener" data-track="contact: linkedin">LinkedIn</a><a class="btn out" href="${SITE.github}" target="_blank" rel="noopener" data-track="contact: github">GitHub</a></p></div><div>${frame('blue', dotSlot('hi!', 'hi'))}</div></div></div>
-    <div class="endlow">${trolley('tr0')}${SHOES}<footer><span>${esc(SITE.name)}, Pittsburgh</span><span>Neighborhood outlines: City of Pittsburgh via <a href="https://data.wprdc.org/dataset/neighborhoods2" target="_blank" rel="noopener">WPRDC</a> (CC BY). Malawi: Natural Earth.</span></footer></div></section>`;
+    <div class="endlow">${SHOES}<footer><span>${esc(SITE.name)}, Pittsburgh</span><span>Neighborhood outlines: City of Pittsburgh via <a href="https://data.wprdc.org/dataset/neighborhoods2" target="_blank" rel="noopener">WPRDC</a> (CC BY). Malawi: Natural Earth.</span></footer></div></section>`;
 
   const home = (SITE, H) => room(SITE, H) + `<main id="main">` + town(H.town) + each(H.projects, p => (KIND[p.kind] || KIND.framed)(p) + (p.street ? street() : '')) + why(H.why) + experience(H) + panels(H.panels) + contact(SITE, H.contact) + `</main>`;
 
@@ -167,5 +170,5 @@ ${street()}<a class="pnext wall-yellow" href="projects/${encodeURIComponent(next
 
   /* a short fingerprint, so the browser can tell the saved copy is already up to date */
   const print = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
-  return { home, project, print, trolley, hangs, BUILDING };
+  return { home, project, print, trolley, hangs, SUN, BUILDING };
 })();

@@ -8,6 +8,16 @@
   const home = page === 'home', base = home ? '' : './';
   const L = HOME.line, E = HOME.eggs;
 
+  /* ---------- day and night ---------- */
+  const root = document.documentElement, hour = new Date().getHours(), evening = hour >= 19 || hour < 6;
+  const night = on => root.classList.toggle('night', on);
+  night(evening); // it gets dark when it gets dark where you are
+  addEventListener('click', e => {
+    if (!e.target.closest?.('.sun')) return;
+    night(!root.classList.contains('night'));
+    found('lamp');
+  });
+
   /* ---------- the stops ---------- */
   const project = p => [p.id, p.stop || p.title];
   const named = id => [id, L.names[id]];
@@ -17,19 +27,22 @@
   const parked = home ? 0 : Math.max(0, STOPS.findIndex(([id]) => id === (PROJECTS[page]?.stop || HOME.projects.find(p => JSON.stringify(p).includes(`projects/${page}/`))?.id)));
   let here = parked;
 
+  // the trolley, with the name of the stop on its side
+  const CAR = `<svg viewBox="0 0 136 50"><path d="M36 1h64v9H36z" fill="#184cd6"/><path d="M42 4h52v3H42z" fill="#ffd41e"/><path d="M3 17l9-9h112l9 9z" fill="#184cd6"/><rect x="5" y="16" width="126" height="25" rx="3" fill="#ff424e"/><path d="M10 19h116v18H10z" fill="#fff"/><path d="M9 40h118v5H9z" fill="#16134a"/><g fill="#16134a"><circle cx="28" cy="43" r="7"/><circle cx="48" cy="43" r="7"/><circle cx="88" cy="43" r="7"/><circle cx="108" cy="43" r="7"/></g><g fill="#ffd41e"><circle cx="28" cy="43" r="2.600"/><circle cx="48" cy="43" r="2.600"/><circle cx="88" cy="43" r="2.600"/><circle cx="108" cy="43" r="2.600"/><circle cx="131" cy="34" r="3.500"/></g></svg>`;
   const line = document.createElement('nav');
   line.id = 'line';
   line.setAttribute('aria-label', 'Trolley line');
   line.innerHTML = `
     <button type="button" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round" aria-hidden="true"><path d="M2 6l6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15M16 6v15"/></svg>${L.map}</button>
     <a href="${base}#top" aria-label="${L.names.top}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L1 12h3v10h6v-7h4v7h6V12h3z" fill="currentColor"/></svg></a>
-    <div class="track"><ol>${STOPS.map(([id, name]) => `<li><a href="${base}#${id}">${name}</a></li>`).join('')}</ol><span class="now" aria-hidden="true"></span><div class="car" aria-hidden="true">${Render.trolley()}</div></div>`;
+    <div class="track"><ol>${STOPS.map(([id, name]) => `<li><a href="${base}#${id}">${name}</a></li>`).join('')}</ol><div class="car" aria-hidden="true">${CAR}<span></span></div></div>`;
   document.body.append(line);
   document.body.classList.add('has-line');
-  const track = line.querySelector('.track'), car = line.querySelector('.car'), now = line.querySelector('.now'), links = [...track.querySelectorAll('a')];
+  const track = line.querySelector('.track'), car = line.querySelector('.car'), now = car.querySelector('span'), links = [...track.querySelectorAll('a')];
 
   /* ---------- where the trolley is ---------- */
   const sections = home ? STOPS.map(([id]) => document.getElementById(id)) : [];
+  const HALF = 68, short = () => line.classList.contains('short');
   let width = 0, tops = [], last = 0, waiting = 0, dragging = false;
   const measure = () => {
     width = track.clientWidth;
@@ -40,7 +53,7 @@
   const place = at => { // at: 2.5 is halfway between stops 2 and 3
     if (at !== last) car.classList.toggle('back', at < last);
     last = at;
-    car.style.transform = `translateX(${((at + .5) / n * width).toFixed(1)}px)`;
+    car.style.transform = `translateX(${(short() ? HALF + at / (n - 1) * (width - 2 * HALF) : (at + .5) / n * width).toFixed(1)}px)`;
     const i = dragging ? Math.round(at) : here;
     links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
     now.textContent = STOPS[i][1];
@@ -71,7 +84,10 @@
   ask();
 
   /* ---------- drag the trolley to ride it ---------- */
-  const spot = x => Math.min(n - 1, Math.max(0, (x - track.getBoundingClientRect().left) / width * n - .5));
+  const spot = x => {
+    const px = x - track.getBoundingClientRect().left;
+    return Math.min(n - 1, Math.max(0, short() ? (px - HALF) / (width - 2 * HALF) * (n - 1) : px / width * n - .5));
+  };
   const ride = at => {
     const i = Math.min(n - 2, Math.floor(at));
     scrollTo({ top: tops[i] + (tops[i + 1] - tops[i]) * (at - i), behavior: 'instant' });
@@ -80,7 +96,7 @@
   let from = 0, moved = false;
   track.addEventListener('pointerdown', e => {
     const onCar = car.contains(e.target);
-    if (e.button || (!onCar && !line.classList.contains('short'))) return; // elsewhere, the names are links
+    if (e.button || (!onCar && !short())) return; // elsewhere, the names are links
     e.preventDefault();
     from = e.clientX; moved = false; dragging = onCar ? 'car' : 'track';
     track.setPointerCapture(e.pointerId);
@@ -129,7 +145,7 @@
   let got = [];
   try { got = JSON.parse(localStorage.getItem(KEY)) || []; } catch (_) { /* private window */ }
   const touch = matchMedia('(hover: none)').matches;
-  const list = Object.keys(E.list).filter(k => !(touch && k === 'word') && !(k === 'fish' && innerWidth < 901)); // phones have no tank and no keyboard
+  const list = Object.keys(E.list).filter(k => !(touch && k === 'word') && !(['fish', 'ball'].includes(k) && innerWidth < 901)); // phones have no tank, football or keyboard
   const count = () => list.filter(k => got.includes(k)).length;
   const toast = document.createElement('div');
   toast.id = 'found';
@@ -176,7 +192,7 @@
     d.setAttribute('aria-label', L.title);
     d.innerHTML = `
       <header><h2>${L.title}</h2><button type="button" class="btn">Close</button></header>
-      <div class="mview"><div class="mtown"><img src="static/art/town.webp" width="1600" height="1010" alt="">${HOME.town.buildings.filter(b => Render.BUILDING[b.at]).map(b => {
+      <div class="mview"><div class="mtown"><img src="static/art/town.webp" width="1600" height="1010" alt=""><img class="dusk" src="static/art/town-night.webp" width="1600" height="1010" alt="">${Render.SUN}${HOME.town.buildings.filter(b => Render.BUILDING[b.at]).map(b => {
         const at = b.goes === '#' + id || (id === 'top' && b.goes === '#why');
         return `<a class="lb${at ? ' here' : ''}" style="${Render.hangs(b.at)}" href="${b.goes.startsWith('#') ? base + b.goes : b.goes}">${b.sign}${at ? `<small>${L.here}</small>` : ''}</a>`;
       }).join('')}</div></div>
@@ -193,5 +209,5 @@
   };
   line.querySelector('button').addEventListener('click', () => openMap(false));
 
-  window.Neighbor = { found, bell, sound, still };
+  window.Neighbor = { found, bell, sound, night, evening, still };
 })();
