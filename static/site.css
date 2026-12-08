@@ -1,0 +1,366 @@
+/* site.css: the look of every page.
+   Darker Grotesque for headings, Instrument Sans to read, JetBrains Mono only for code.
+   Yellow, red and blue ink on white, with indigo for text. */
+:root {
+  --yellow: #ffd41e;
+  --red: #ff424e;
+  --blue: #184cd6;
+  --ink: #16134a;
+  --orange: #ff8a1c;
+  --wall-yellow: repeating-linear-gradient(90deg, #ffe25c 0 36px, #ffdc46 36px 72px);
+  --wall-white: repeating-linear-gradient(90deg, #fff 0 36px, #f1f5fe 36px 72px);
+  --wainscot:
+    linear-gradient(#0000 0 70%, var(--ink) 70% calc(70% + 7px), var(--orange) 0), repeating-linear-gradient(90deg, #184cd6 0 76px, #123aa8 76px 80px);
+  --gut: max(4vw, 20px);
+  --display: "Darker Grotesque", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  background: #fff;
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    500 19px/1.5 "Instrument Sans",
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1,
+h2 {
+  font: 900 100px/0.8 var(--display);
+  letter-spacing: -0.04em;
+}
+h2 {
+  font-size: clamp(58px, 7.6vw, 116px);
+}
+h3 {
+  font: 800 30px/1.05 var(--display);
+  letter-spacing: -0.015em;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  z-index: 40;
+}
+.skip:focus {
+  left: 12px;
+  top: 12px;
+  background: var(--yellow);
+  padding: 10px 16px;
+}
+
+/* ---------- pieces used everywhere ---------- */
+.lead {
+  font: 700 clamp(25px, 2.2vw, 32px)/1.12 var(--display);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.meta {
+  font-weight: 600;
+  font-size: 17px;
+}
+.go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-weight: 600;
+}
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  font: 500 14px/1 var(--mono);
+}
+.tech li {
+  border: 1.5px solid;
+  padding: 7px 9px 8px;
+  border-radius: 3px;
+}
+.btn {
+  display: inline-block;
+  background: var(--ink);
+  color: #fff;
+  border: 0;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.2;
+  padding: 13px 22px;
+}
+.btn:hover {
+  background: var(--blue);
+}
+.btn.alt {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.btn.alt:hover {
+  background: #ffe25f;
+}
+.btn.out {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 0 0 3px currentColor;
+}
+.btn.out:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.t-blue .btn.out:hover,
+.game-sec .btn.out:hover {
+  background: #fff;
+  color: var(--ink);
+}
+.nav {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 28px;
+  padding: 22px var(--gut) 0;
+  font-weight: 600;
+  font-size: 17px;
+}
+.nav a {
+  text-decoration: none;
+  padding: 8px 0;
+}
+.nav a:hover {
+  text-decoration: underline;
+}
+.nav .cv {
+  margin-left: auto;
+  background: var(--ink);
+  color: #fff;
+  padding: 8px 18px;
+}
+.nav .cv:hover {
+  background: var(--blue);
+  text-decoration: none;
+}
+.nav .em,
+.nav .em:hover {
+  margin: 0 0 0 -16px;
+  background: #fff;
+  color: var(--ink);
+}
+.nav .em:hover {
+  background: #dfe8fd;
+}
+.sec {
+  position: relative;
+  padding: clamp(64px, 8vw, 128px) var(--gut);
+}
+.in {
+  max-width: 1380px;
+  margin: auto;
+}
+.wall-yellow {
+  background: var(--wall-yellow);
+}
+.wall-white {
+  background: var(--wall-white);
+}
+.stack {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.stack > p {
+  max-width: 36em;
+}
+.ttl {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  margin-bottom: 26px;
+}
+.stack .ttl {
+  margin-bottom: 10px;
+}
+.ic {
+  flex: none;
+  width: clamp(84px, 9vw, 140px);
+  height: auto;
+  overflow: visible;
+}
+
+/* a picture frame */
+.fr {
+  display: block;
+  position: relative;
+  background: #fff;
+  border: clamp(14px, 1.9vw, 28px) solid var(--red);
+  box-shadow:
+    0 0 0 4px var(--ink),
+    inset 0 0 0 4px var(--ink),
+    14px 16px 0 4px #16134a30;
+  padding: 3.5%;
+}
+.fr:has(> .slot > img) {
+  padding: 4px;
+}
+.fr-blue {
+  border-color: var(--blue);
+}
+.fr-yellow {
+  border-color: var(--yellow);
+}
+
+/* a street, with the trolley */
+.street {
+  position: relative;
+  z-index: 4;
+  height: 104px;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(90deg, #fff 0 34px, #0000 34px 74px) 0 50%/100% 5px no-repeat,
+    linear-gradient(#fff 0 9px, #94abec 9px calc(100% - 9px), #fff 0);
+}
+.street svg {
+  position: absolute;
+  left: 0;
+  bottom: 22px;
+  width: 188px;
+  will-change: transform;
+}
+
+/* videos and enlarged pictures */
+dialog.view {
+  border: 0;
+  padding: 0;
+  background: none;
+  max-width: none;
+  max-height: none;
+  width: min(94vw, 1180px);
+  margin: auto;
+  overflow: visible;
+  color: var(--ink);
+}
+dialog.view::backdrop {
+  background: #16134ae6;
+}
+dialog.view .fr {
+  padding: 0;
+  box-shadow:
+    0 0 0 4px var(--ink),
+    inset 0 0 0 4px var(--ink);
+}
+dialog.view iframe {
+  display: block;
+  width: 100%;
+  height: min(76svh, 56vw);
+  border: 0;
+  background: #000;
+}
+dialog.view.wide iframe {
+  height: 78svh;
+  background: #fff;
+}
+dialog.view img {
+  margin: auto;
+  max-height: 80svh;
+}
+dialog.view .bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+dialog.view .bar a {
+  margin-left: auto;
+}
+dialog.view .bar .btn {
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 9px 18px;
+}
+dialog.view :focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 900px) {
+  body {
+    font-size: 18px;
+  }
+  .nav {
+    gap: 0 16px;
+    font-size: 16px;
+  }
+  .nav .em,
+  .nav .gh {
+    display: none;
+  }
+  .ttl {
+    gap: 14px;
+  }
+  .street {
+    height: 84px;
+  }
+  .street svg {
+    width: 150px;
+    bottom: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
