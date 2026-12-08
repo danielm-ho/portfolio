@@ -170,6 +170,23 @@ html:not(.js) .fr:has(> .slot:not(:has(img))) {
   position: absolute;
   height: auto;
 }
+button.prop,
+.switch,
+.poke {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button.prop svg {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+.low :focus-visible,
+.tank:focus-visible {
+  outline-color: #fff;
+  box-shadow: 0 0 0 6px var(--ink);
+}
 .card {
   left: calc(var(--gut) + 10px);
   top: 50px;
@@ -179,6 +196,19 @@ html:not(.js) .fr:has(> .slot:not(:has(img))) {
   left: calc(var(--gut) + 150px);
   bottom: 5%;
   width: 150px;
+}
+button.shoes svg {
+  width: 100%;
+  height: auto;
+}
+.ball {
+  left: 31vw;
+  bottom: 5%;
+  width: 74px;
+}
+button.ball svg {
+  width: 100%;
+  height: auto;
 }
 .gtr {
   left: 44vw;
@@ -246,6 +276,170 @@ html:not(.js) .fr:has(> .slot:not(:has(img))) {
   }
 }
 
+/* ---------- Easter eggs ---------- */
+.prop .b,
+.swap .a {
+  display: none;
+}
+.swap .b {
+  display: inline;
+}
+@media (hover: hover) {
+  button.prop:hover svg {
+    animation: nudge 0.45s;
+  }
+}
+@keyframes nudge {
+  25% {
+    transform: rotate(-2.5deg);
+  }
+  75% {
+    transform: rotate(2.5deg);
+  }
+}
+.card svg {
+  transform-origin: 50% 0;
+}
+.strum .strings {
+  animation: strum 0.09s 9 alternate;
+}
+@keyframes strum {
+  from {
+    transform: translateX(-1.6px);
+  }
+  to {
+    transform: translateX(1.6px);
+  }
+}
+.note {
+  position: fixed;
+  z-index: 19;
+  pointer-events: none;
+  width: 30px;
+}
+.signal .blink {
+  animation: none;
+  fill: #7a6420;
+}
+.signal.stop .r {
+  fill: var(--red);
+}
+.signal.go .g {
+  fill: #35d07f;
+}
+.poke {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.switch {
+  position: absolute;
+  right: calc(100% + 1vw);
+  bottom: 6%;
+  width: clamp(26px, 2.2vw, 34px);
+  aspect-ratio: 34/54;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--ink);
+  border-radius: 4px;
+}
+.switch i {
+  position: absolute;
+  left: 32%;
+  right: 32%;
+  top: 22%;
+  height: 32%;
+  background: var(--ink);
+  border-radius: 2px;
+}
+.dark .switch i {
+  top: 46%;
+}
+.ballfly,
+.parade {
+  position: fixed;
+  z-index: 19;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.parade {
+  top: auto;
+  bottom: 0;
+  width: 240px;
+}
+[data-egg] {
+  cursor: pointer;
+}
+
+/* in the evening the window shows the neighborhood at night */
+.win::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 70% 13%, #fff3b0 0 20px, #0000 21px), radial-gradient(circle at 42% 7%, #fff 0 1.5px, #0000 2.5px),
+    radial-gradient(circle at 50% 17%, #fff 0 1.5px, #0000 2.5px), radial-gradient(circle at 60% 24%, #fff 0 1.5px, #0000 2.5px),
+    radial-gradient(circle at 33% 20%, #fff 0 1.5px, #0000 2.5px), linear-gradient(#0d0b3fe6 12%, #16134a66 42%);
+  transition: opacity 0.4s;
+}
+.win i,
+.win svg {
+  z-index: 1;
+}
+.win.night::before {
+  opacity: 1;
+}
+.win.night img {
+  filter: brightness(0.62) saturate(1.2);
+}
+
+/* lights off: the tank, the window and the trolley are what's left */
+.room,
+.low,
+.hang .fr {
+  transition: filter 0.35s;
+}
+.room.dark {
+  background: repeating-linear-gradient(90deg, #1a1755 0 36px, #1f1c60 36px 72px);
+  color: #fff;
+}
+.dark .low {
+  filter: brightness(0.42);
+}
+.dark .hang .fr {
+  filter: brightness(0.6);
+}
+.dark .wire path {
+  stroke: #0b0930;
+}
+.dark .curt,
+.dark .win i {
+  filter: brightness(0.6);
+}
+.dark .btn:not(.out),
+.dark .nav .cv:not(.em) {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.dark .btn.out:hover {
+  background: #fff;
+  color: var(--ink);
+}
+.dark :focus-visible {
+  outline-color: #fff;
+}
+.dark .tank svg {
+  filter: drop-shadow(0 0 34px #a9c4ff);
+}
+.dark .tr svg {
+  filter: drop-shadow(0 0 26px #ffd41e99);
+}
+.dark .tr .panes {
+  fill: #ffe98a;
+}
+
 /* ---------- the neighborhood ---------- */
 .town4 {
   position: relative;
@@ -303,36 +497,6 @@ html:not(.js) .fr:has(> .slot:not(:has(img))) {
 a.b:hover .lift,
 a.b.hot .lift {
   transform: translateY(-12px);
-}
-.lb {
-  position: absolute;
-  transform: translate(-50%, -100%);
-  background: #fff;
-  font-weight: 600;
-  font-size: 15px;
-  line-height: 1.2;
-  padding: 5px 11px 6px;
-  text-decoration: none;
-  white-space: nowrap;
-  box-shadow: 0 0 0 2px var(--ink);
-  transition:
-    transform 0.2s,
-    background 0.15s;
-}
-.lb::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  width: 2px;
-  height: 14px;
-  margin-left: -1px;
-  background: var(--ink);
-}
-.lb:hover,
-.lb.hot {
-  background: var(--yellow);
-  transform: translate(-50%, calc(-100% - 8px));
 }
 
 /* ---------- pipeline: LivePGH ---------- */
@@ -1056,6 +1220,14 @@ footer {
     left: 120px;
     width: 104px;
   }
+  .ball {
+    display: none;
+  }
+  .switch {
+    right: auto;
+    left: calc(100% + 16px);
+    width: 28px;
+  }
   .gtr {
     left: auto;
     right: 32vw;
@@ -1077,9 +1249,6 @@ footer {
   }
   .sheet {
     width: 960px;
-  }
-  .lb {
-    font-size: 14px;
   }
   .scro {
     display: flex;

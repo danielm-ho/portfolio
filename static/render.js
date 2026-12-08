@@ -30,6 +30,7 @@ const Render = (() => {
     house1: { at: [560, 48] }, house2: { at: [955, 24] }, house3: { at: [1160, 112] },
     house4: { at: [440, 222] }, house5: { at: [300, 340] }, house6: { at: [1545, 545] }
   };
+  const hangs = at => `left:${(BUILDING[at].at[0] / 16).toFixed(2)}%;top:${((BUILDING[at].at[1] + 40) / 10.1).toFixed(2)}%`;
   const icon = name => {
     const b = BUILDING[name];
     return b?.view ? `<svg class="ic" viewBox="${b.view}" aria-hidden="true"><use href="#g-${b.id}"/></svg>` : '';
@@ -44,14 +45,20 @@ const Render = (() => {
 
   /* ---------- drawings for the living room ---------- */
   const O = 'stroke="#16134a" stroke-width="4" stroke-linejoin="round"';
-  const TROLLEY = `<rect x="6" y="58" width="208" height="16" fill="#16134a"/><rect y="20" width="220" height="42" rx="4" fill="#ff424e"/><rect x="10" y="26" width="200" height="20" fill="#fff"/><g fill="#184cd6"><rect x="16" y="26" width="26" height="20"/><rect x="50" y="26" width="26" height="20"/><rect x="84" y="26" width="26" height="20"/><rect x="118" y="26" width="26" height="20"/><rect x="152" y="26" width="26" height="20"/><rect x="186" y="26" width="18" height="20"/></g><path d="M-6 20h232l-14-12H8z" fill="#184cd6"/><rect x="56" y="-4" width="108" height="13" fill="#184cd6"/><rect x="66" y="-1" width="88" height="6" fill="#ffd41e"/><g fill="#16134a"><circle cx="46" cy="76" r="13"/><circle cx="84" cy="76" r="13"/><circle cx="138" cy="76" r="13"/><circle cx="176" cy="76" r="13"/></g><g fill="#ffd41e"><circle cx="46" cy="76" r="5"/><circle cx="84" cy="76" r="5"/><circle cx="138" cy="76" r="5"/><circle cx="176" cy="76" r="5"/><circle cx="220" cy="54" r="6"/></g>`;
+  const TROLLEY = `<rect x="6" y="58" width="208" height="16" fill="#16134a"/><rect y="20" width="220" height="42" rx="4" fill="#ff424e"/><rect x="10" y="26" width="200" height="20" fill="#fff"/><g class="panes" fill="#184cd6"><rect x="16" y="26" width="26" height="20"/><rect x="50" y="26" width="26" height="20"/><rect x="84" y="26" width="26" height="20"/><rect x="118" y="26" width="26" height="20"/><rect x="152" y="26" width="26" height="20"/><rect x="186" y="26" width="18" height="20"/></g><path d="M-6 20h232l-14-12H8z" fill="#184cd6"/><rect x="56" y="-4" width="108" height="13" fill="#184cd6"/><rect x="66" y="-1" width="88" height="6" fill="#ffd41e"/><g fill="#16134a"><circle cx="46" cy="76" r="13"/><circle cx="84" cy="76" r="13"/><circle cx="138" cy="76" r="13"/><circle cx="176" cy="76" r="13"/></g><g fill="#ffd41e"><circle cx="46" cy="76" r="5"/><circle cx="84" cy="76" r="5"/><circle cx="138" cy="76" r="5"/><circle cx="176" cy="76" r="5"/><circle cx="220" cy="54" r="6"/></g>`;
   const trolley = (cls = '') => `<svg class="${cls}" viewBox="-8 -8 244 100" aria-hidden="true">${TROLLEY}</svg>`;
   const street = () => `<div class="street" aria-hidden="true">${trolley('tram')}</div>`;
+  const prop = (cls, label, view, inside) => `<button type="button" class="prop ${cls}" aria-label="${label}"><svg viewBox="${view}" aria-hidden="true">${inside}</svg></button>`;
   const shoe = `<path d="M4 40V6q12 9 28 0 9 15 34 21 24 5 24 13z" fill="#184cd6" ${O}/><path d="M0 40h94v8q0 5-6 5H6q-6 0-6-5z" fill="#fff" ${O}/><path d="M34 13l9 8M42 19l9 7M50 24l9 6" stroke="#fff" stroke-width="4"/>`;
-  const SHOES = `<svg class="prop shoes" viewBox="-4 -2 206 66" aria-hidden="true"><g>${shoe}</g><g transform="translate(100 8)">${shoe}</g></svg>`;
-  const CARDIGAN = `<svg class="prop card" viewBox="0 0 150 190" aria-hidden="true"><path d="M75 6v22" ${O} fill="none"/><circle cx="75" cy="6" r="6" fill="#16134a"/><path d="M45 34l30-12 30 12 30 24 6 92-22 4-6-58v84H32V96l-6 58-22-4 6-92z" fill="#ff424e" ${O}/><path d="M60 28l15 40 15-40" fill="#fff" ${O}/><path d="M75 68v112" ${O} stroke-dasharray="5 5" fill="none"/><path d="M44 140h22v24H44zM84 140h22v24H84z" fill="#c9243f" ${O}/><path d="M32 172h86M4 146l22 4M124 150l22-4" ${O} fill="none"/></svg>`;
-  const LIGHT = `<svg class="prop light" viewBox="0 0 80 260" aria-hidden="true"><path d="M40 150v100M16 252h48" ${O} fill="none"/><rect x="10" y="4" width="60" height="150" rx="8" fill="#16134a"/><circle cx="40" cy="30" r="17" fill="#5b2350"/><circle class="blink" cx="40" cy="78" r="17" fill="#ffd41e"/><circle cx="40" cy="126" r="17" fill="#1f3a6b"/></svg>`;
-  const GUITAR = `<svg class="prop gtr" viewBox="0 0 130 300" aria-hidden="true"><g transform="rotate(9 65 260)"><rect x="58" y="20" width="15" height="150" fill="#8e2f3c" ${O}/><path d="M54 2h23l-3 28H57z" fill="#16134a"/><path d="M65 138c34 0 38 26 32 44-5 14 4 22 11 36 14 34-8 72-43 72s-57-38-43-72c7-14 16-22 11-36-6-18-2-44 32-44z" fill="#ff8a1c" ${O}/><circle cx="65" cy="206" r="17" fill="#16134a"/><path d="M44 250h42" ${O}/><path d="M61 30v216M65 30v216M69 30v216" stroke="#fff" stroke-width="1.5"/></g></svg>`;
+  const sneakers = `<g>${shoe}</g><g transform="translate(100 8)">${shoe}</g>`;
+  const loafer = `<path d="M4 42V12q16 8 34 0 8 14 32 18 24 4 24 12z" fill="#8e2f3c" ${O}/><path d="M26 14q10 10 24 8" fill="none" stroke="#16134a" stroke-width="4"/><path d="M0 42h97v7H36l-3 4H2z" fill="#16134a"/>`;
+  const SHOES = `<svg class="prop shoes" viewBox="-4 -2 206 66" aria-hidden="true">${sneakers}</svg>`;
+  const SHOES2 = prop('shoes', 'The shoes by the door', '-4 -2 206 66', `<g class="a">${sneakers}</g><g class="b"><g>${loafer}</g><g transform="translate(100 8)">${loafer}</g></g>`);
+  const BALL = prop('ball', 'A football', '-34 -24 68 48', '<path d="M-30 0Q-16-19 0-19T30 0Q16 19 0 19T-30 0z" fill="#8e2f3c" stroke="#16134a" stroke-width="4"/><path d="M-19-11q5 11 0 22M19-11q-5 11 0 22" fill="none" stroke="#fff" stroke-width="4"/><path d="M-9 0H9M-6-4v8M0-4v8M6-4v8" stroke="#fff" stroke-width="3"/>');
+  const SWITCH = `<button type="button" class="switch" aria-label="Light switch" aria-pressed="true"><i></i></button>`;
+  const CARDIGAN = prop('card', 'The sweater on the hook', '0 0 150 190', `<path d="M75 6v22" ${O} fill="none"/><circle cx="75" cy="6" r="6" fill="#16134a"/><g class="a"><path d="M45 34l30-12 30 12 30 24 6 92-22 4-6-58v84H32V96l-6 58-22-4 6-92z" fill="var(--knit,#ff424e)" ${O}/><path d="M60 28l15 40 15-40" fill="#fff" ${O}/><path d="M75 68v112" ${O} stroke-dasharray="5 5" fill="none"/><path d="M44 140h22v24H44zM84 140h22v24H84z" fill="#16134a33" ${O}/><path d="M32 172h86M4 146l22 4M124 150l22-4" ${O} fill="none"/></g><g class="b"><path d="M45 34l30-12 30 12 30 24 6 92-22 4-6-58v84H32V96l-6 58-22-4 6-92z" fill="#2a2778" ${O}/><path d="M56 30l19 66 19-66-19-8z" fill="#fff" ${O}/><path d="M70 30h10l-2 10 5 40-8 13-8-13 5-40z" fill="#ff424e"/><path d="M45 34l11-4 19 66-22-16 6-10-12-6zM105 34l-11-4-19 66 22-16-6-10 12-6z" fill="#2a2778" ${O}/><path d="M75 96v84M44 146h20M86 146h20" ${O} fill="none"/><circle cx="82" cy="116" r="3.500" fill="#ffd41e"/><circle cx="82" cy="136" r="3.500" fill="#ffd41e"/></g>`);
+  const LIGHT = prop('light', 'The traffic light', '0 0 80 260', `<path d="M40 150v100M16 252h48" ${O} fill="none"/><rect x="10" y="4" width="60" height="150" rx="8" fill="#16134a"/><circle class="r" cx="40" cy="30" r="17" fill="#5b2350"/><circle class="blink" cx="40" cy="78" r="17" fill="#ffd41e"/><circle class="g" cx="40" cy="126" r="17" fill="#1f3a6b"/>`);
+  const GUITAR = prop('gtr', 'The guitar', '0 0 130 300', `<g transform="rotate(9 65 260)"><rect x="58" y="20" width="15" height="150" fill="#8e2f3c" ${O}/><path d="M54 2h23l-3 28H57z" fill="#16134a"/><path d="M65 138c34 0 38 26 32 44-5 14 4 22 11 36 14 34-8 72-43 72s-57-38-43-72c7-14 16-22 11-36-6-18-2-44 32-44z" fill="#ff8a1c" ${O}/><circle cx="65" cy="206" r="17" fill="#16134a"/><path d="M44 250h42" ${O}/><path class="strings" d="M61 30v216M65 30v216M69 30v216" stroke="#fff" stroke-width="1.5"/></g>`);
   const fish = (c, x, y, d) => `<g class="fish" style="--d:${d}s"><path transform="translate(${x} ${y})" d="M0 0q14-13 30 0l12-9v18L30 0Q14 13 0 0z" fill="${c}" stroke="#16134a" stroke-width="3"/><circle cx="${x + 8}" cy="${y - 1}" r="2.2" fill="#16134a"/></g>`;
   const TANK = `<button type="button" class="prop tank" aria-label="Feed the fish"><svg viewBox="0 0 220 120" aria-hidden="true"><rect x="4" y="6" width="212" height="110" rx="5" fill="#dfe8fd" ${O}/><rect x="6" y="24" width="208" height="90" fill="#8fb0f2"/><path d="M6 114q30-18 60-6t70-4 78 2v8H6z" fill="#ffd41e"/><path d="M32 112q-8-26 2-44M44 112q10-20 0-38M188 112q-8-22 4-40" stroke="#163fb4" stroke-width="6" fill="none" stroke-linecap="round"/>${fish('#ff424e', 60, 56, 0)}${fish('#ffd41e', 120, 82, -2.4)}${fish('#fff', 140, 46, -4.2)}<g class="feed"></g><rect x="4" y="6" width="212" height="110" rx="5" fill="none" ${O}/></svg></button>`;
   const CURTAINS = `<svg class="curt" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h400v14H0z" fill="#16134a"/><path d="M10 14h98q4 240-92 340-14-130-6-340zM390 14h-98q-4 240 92 340 14-130 6-340z" fill="#ff424e" stroke="#16134a" stroke-width="4"/><path d="M34 14q4 190-12 320M68 14q2 150-30 280M366 14q-4 190 12 320M332 14q-2 150 30 280" stroke="#c9243f" stroke-width="5" fill="none"/></svg>`;
@@ -70,11 +77,11 @@ const Render = (() => {
     <p class="lead">${H.statement}</p><p class="sub">${H.sub}</p>
     <div class="cta"><a class="btn" href="#${H.projects[0].id}">See my work</a><a class="btn out" href="#town">Take the trolley</a></div>
   </div>
-  <div class="hang"><svg class="wire" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M20 60L100 6l80 54" fill="none" stroke="#16134a" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="nail"></i>${frame('red', photoSlot(H.photo.src, H.photo.alt, 880, 1056))}</div>
+  <div class="hang"><svg class="wire" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M20 60L100 6l80 54" fill="none" stroke="#16134a" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i class="nail"></i>${frame('red', photoSlot(H.photo.src, H.photo.alt, 880, 1056))}<button type="button" class="poke" aria-label="Shake up the picture"></button>${SWITCH}</div>
   <a class="win" href="#town" aria-label="Out the window: the neighborhood"><img src="static/art/window.webp" alt="" width="700" height="1207"><i></i>${CURTAINS}</a>
   ${TANK}
   <a class="tr" href="#town" aria-label="Take the trolley to the neighborhood">${trolley()}</a>
-  <div class="low"><div class="rail"></div>${CARDIGAN}${SHOES}${GUITAR}${LIGHT}</div>
+  <div class="low"><div class="rail"></div>${CARDIGAN}${SHOES2}${BALL}${GUITAR}${LIGHT}</div>
 </header>`;
 
   const town = T => `
@@ -84,7 +91,7 @@ const Render = (() => {
     <div id="drawing"><img src="static/art/town.webp" alt="An illustrated neighborhood" width="1600" height="1010" loading="lazy"></div>
     ${each(T.buildings, b => {
       const q = BUILDING[b.at];
-      return q ? `<a class="lb" href="${esc(b.goes)}" data-b="${q.id || b.at}" aria-label="${esc(b.about || b.sign)}" style="left:${(q.at[0] / 16).toFixed(2)}%;top:${((q.at[1] + 40) / 10.1).toFixed(2)}%">${b.sign}</a>` : '';
+      return q ? `<a class="lb" href="${esc(b.goes)}" data-b="${q.id || b.at}" aria-label="${esc(b.about || b.sign)}" style="${hangs(b.at)}">${b.sign}</a>` : '';
     })}
   </div></div>
 </section>${street()}`;
@@ -130,7 +137,7 @@ const Render = (() => {
   /* ---------- homepage: the rest ---------- */
   const why = W => `<section class="sec wall-white" id="why" data-f="malawi"><div class="in half"><div>${frame('red', dotSlot('Malawi, with its lake in blue', 'tall'))}</div><div class="stack"><h2>${W.title}</h2><p class="lead">${W.lead}</p>${paras(W.text)}</div></div></section>`;
   const experience = H => `<section class="sec" id="experience" data-f="gone"><div class="in">${heading({ icon: 'library', title: 'Experience' })}<ol class="road">${each(H.experience, e => `<li><h3>${e.role}</h3><time>${e.when}</time><p>${e.text}</p></li>`)}</ol><dl class="facts">${each(H.facts, f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`)}</dl></div></section>`;
-  const panels = L => `<div class="trip" id="music" data-f="gone">${each(L, p => `<article class="t-${p.color}${p.photos?.length > 1 ? ' duo' : ''}"><h2>${p.title}</h2><p>${p.text}</p>${buttons(p.buttons)}<figure>${each(p.photos, f => `<img src="${f.src}" width="${f.w}" height="${f.h}" loading="lazy" alt="${esc(f.alt)}">`)}</figure></article>`)}</div>`;
+  const panels = L => `<div class="trip" id="music" data-f="gone">${each(L, p => `<article class="t-${p.color}${p.photos?.length > 1 ? ' duo' : ''}"><h2>${p.title}</h2><p>${p.text}</p>${buttons(p.buttons)}<figure>${each(p.photos, f => `<img src="${f.src}" width="${f.w}" height="${f.h}" loading="lazy" alt="${esc(f.alt)}"${f.egg ? ` data-egg="${f.egg}"` : ''}>`)}</figure></article>`)}</div>`;
   const contact = (SITE, C) => `<section class="sec wall-yellow" id="contact" data-f="hi"><div class="in"><div class="half"><div><h2>${C.title}</h2><a class="write" href="mailto:${SITE.email}" data-track="contact: email"><b>${C.button}</b><span>${SITE.email}</span></a><p class="go"><a class="btn out" href="${SITE.resume}" target="_blank" rel="noopener" data-track="resume">Resume</a><a class="btn out" href="${SITE.linkedin}" target="_blank" rel="noopener" data-track="contact: linkedin">LinkedIn</a><a class="btn out" href="${SITE.github}" target="_blank" rel="noopener" data-track="contact: github">GitHub</a></p></div><div>${frame('blue', dotSlot('hi!', 'hi'))}</div></div></div>
     <div class="endlow">${trolley('tr0')}${SHOES}<footer><span>${esc(SITE.name)}, Pittsburgh</span><span>Neighborhood outlines: City of Pittsburgh via <a href="https://data.wprdc.org/dataset/neighborhoods2" target="_blank" rel="noopener">WPRDC</a> (CC BY). Malawi: Natural Earth.</span></footer></div></section>`;
 
@@ -160,5 +167,5 @@ ${street()}<a class="pnext wall-yellow" href="projects/${encodeURIComponent(next
 
   /* a short fingerprint, so the browser can tell the saved copy is already up to date */
   const print = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
-  return { home, project, print, BUILDING };
+  return { home, project, print, trolley, hangs, BUILDING };
 })();
