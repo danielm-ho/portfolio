@@ -518,6 +518,11 @@ html:not(.night) .win .dusk,
     opacity: 0.7;
   }
 }
+/* a missed click shouldn't send anyone out the window */
+.ablaze .win,
+.ablaze .tr {
+  pointer-events: none;
+}
 .ember {
   position: absolute;
   z-index: 8;
