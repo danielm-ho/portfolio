@@ -61,6 +61,8 @@ const HOME = {
     all:   'You found them all!',
     see:   'See the list',
     again: 'Start over',
+    // what the room says if somebody flips the light switch too many times
+    fire:  { help: 'Put it out! Click the flames, or use the fish tank.', touch: 'Put it out! Tap the flames.', out: 'That was close.' },
     done:  `That's all of them. Tell me which one you liked.`,
     list: {
       bell:    { hint: 'Something red has a bell',             found: 'Rang the trolley' },
@@ -71,6 +73,7 @@ const HOME = {
       run:     { hint: 'Take it to the house',                 found: 'Scored a touchdown' },
       signal:  { hint: 'Give the trolley a green light',       found: 'Turned the light green' },
       lamp:    { hint: 'Is it bedtime?',                       found: 'Made it night' },
+      fire:    { hint: `Don't play with the light switch`,     found: 'Started a fire' },
       dots:    { hint: 'Shake up my picture',                  found: 'Shook up the picture' },
       fish:    { hint: 'Somebody is hungry',                   found: 'Fed the fish' },
       word:    { hint: 'Type what I called you at the door',   found: 'Said it back' }

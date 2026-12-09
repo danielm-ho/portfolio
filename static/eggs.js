@@ -140,12 +140,150 @@
 
   /* the light switch: lights out in here, night out there */
   const lamp = $('.switch');
+  let flips = 0, flipped = 0;
   on(lamp, () => {
+    if (fire.burning()) return; // it's broken
+    const t = performance.now();
+    flips = t - flipped < 900 ? flips + 1 : 1;
+    flipped = t;
+    if (flips >= 8) { flips = 0; return fire.start(); }
+    if (flips >= 4) fire.spark();
     const dark = room.classList.toggle('dark');
     lamp.setAttribute('aria-pressed', !dark);
     night(dark || evening);
     found('lamp');
   });
+
+  /* flip it too many times and it starts a fire */
+  const fire = (() => {
+    const FLAME = `<svg viewBox="0 0 100 132" aria-hidden="true"><path d="M50 3C58 30 92 48 88 88c-2 26-18 41-38 41S12 114 12 88c0-24 18-32 18-54 10 8 14 16 14 24C52 44 54 24 50 3z" fill="#ff424e" stroke="#16134a" stroke-width="5" stroke-linejoin="round"/><path d="M52 46c6 18 24 28 22 50-2 18-12 27-24 27-14 0-24-11-23-27 1-14 11-20 11-32 6 6 8 10 9 16 5-10 7-22 5-34z" fill="#ff8a1c"/><path d="M51 82c4 10 12 14 11 25-1 9-6 14-12 14s-13-5-12-14c0-8 6-12 6-18 3 3 4 5 4 8 2-5 4-10 3-15z" fill="#ffd41e"/></svg>`;
+    const W = HOME.eggs.fire;
+    let flames = [], timers = [], lit = false, said;
+
+    const noise = (a, at, long, pitch, loud) => {
+      const b = a.createBuffer(1, Math.ceil(a.sampleRate * long), a.sampleRate), d = b.getChannelData(0), s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2);
+      f.type = 'bandpass';
+      f.frequency.value = pitch;
+      g.gain.value = loud;
+      s.buffer = b;
+      s.connect(f).connect(g).connect(a.destination);
+      s.start(at);
+    };
+    const crackle = () => sound(a => { for (let i = 0; i < 4; i++) noise(a, a.currentTime + Math.random() * .5, .015 + Math.random() * .03, 900 + Math.random() * 2600, .12); });
+    const hiss = () => sound(a => noise(a, a.currentTime, .5, 4200, .16));
+
+    const say = text => {
+      said ||= document.createElement('p');
+      said.className = 'alarm';
+      said.setAttribute('role', 'status');
+      room.append(said);
+      said.textContent = text;
+    };
+    // a dot that flies off and fades: sparks, smoke and steam
+    const dot = (x, y, dx, dy, size, color, ms) => {
+      const i = document.createElement('i');
+      i.className = 'ember';
+      i.style.cssText = `left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px;background:${color}`;
+      room.append(i);
+      i.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(${size > 12 ? 2 : .5})`, opacity: 0 }], { duration: ms, easing: 'ease-out' }).onfinish = () => i.remove();
+    };
+    const box = el => {
+      const r = el?.getBoundingClientRect(), o = room.getBoundingClientRect();
+      return r?.width ? { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height } : null;
+    };
+    const spark = () => {
+      if (still) return;
+      const b = box(lamp);
+      sound(a => noise(a, a.currentTime, .06, 5200, .1));
+      for (let i = 0; i < 10; i++) {
+        const a = Math.random() * 6.28, d = 30 + Math.random() * 60;
+        dot(b.x + b.w / 2, b.y + b.h / 2, Math.cos(a) * d, Math.sin(a) * d, 4 + Math.random() * 6, i % 2 ? '#fff' : '#ff8a1c', 420);
+      }
+    };
+
+    // where it catches, in order: the switch, the picture frame, along the train shelf, then the curtains
+    const places = () => {
+      const s = box(lamp), f = box($('.hang .fr')), w = box(win), low = box($('.low')), big = room.clientWidth > 900, size = big ? 1 : .72, shelf = low.y + 6, R = room.clientWidth;
+      const on = x => [R * x, shelf, 76 + Math.random() * 18];
+      return [
+        [s.x + s.w / 2, s.y + s.h * .62, 92 * size], [f.x + f.w * .1, f.y + f.h + 4, 124 * size], on(big ? .36 : .3), [f.x + f.w * .9, f.y + f.h + 4, 138 * size], on(big ? .29 : .62),
+        ...(w ? [[w.x + w.w * .08, w.y + w.h * .62, 150]] : []), on(big ? .19 : .1), on(big ? .62 : .85), [f.x + f.w * .78, f.y + 10, 104 * size], on(big ? .09 : .47),
+        ...(w ? [[w.x + w.w * .95, w.y + w.h * .66, 160], on(.965)] : [])
+      ];
+    };
+    const ignite = ([x, y, size]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'flame';
+      b.setAttribute('aria-label', 'Put out this fire');
+      b.style.cssText = `left:${x - size / 2}px;top:${y - size * 1.32}px;width:${size}px;--d:${-Math.random().toFixed(2)}s`;
+      b.innerHTML = FLAME;
+      b.onclick = () => quench(b);
+      room.append(b);
+      flames.push(b);
+      if (!still) b.animate([{ scale: 0 }, { scale: 1.15 }, { scale: 1 }], { duration: 420 });
+    };
+    const quench = b => {
+      if (!flames.includes(b)) return;
+      flames = flames.filter(f => f !== b);
+      hiss();
+      const r = box(b);
+      if (still) b.remove();
+      else {
+        b.disabled = true;
+        b.animate([{ scale: 1, opacity: 1 }, { scale: .1, opacity: 0 }], { duration: 220, fill: 'forwards' }).onfinish = () => b.remove();
+        for (let i = 0; i < 7; i++) dot(r.x + r.w / 2, r.y + r.h * .7, (Math.random() - .5) * 90, -60 - Math.random() * 90, 16 + Math.random() * 18, '#ffffffcc', 800 + Math.random() * 400);
+      }
+      if (!flames.length) end();
+    };
+    const start = () => {
+      if (lit) return;
+      lit = true;
+      spark();
+      lamp.classList.add('burnt');
+      room.classList.add('dark', 'ablaze');
+      lamp.setAttribute('aria-pressed', 'false');
+      night(true);
+      say(win.offsetWidth ? W.help : W.touch);
+      const spots = places();
+      ignite(spots[0]);
+      spots.slice(1).forEach((p, i) => timers.push(setTimeout(() => ignite(p), 700 + i * 620)));
+      timers.push(setInterval(crackle, 520), setTimeout(douse, 22000)); // if nobody helps, the sprinklers do
+      if (!still) timers.push(setInterval(() => {
+        const r = box(flames[Math.floor(Math.random() * flames.length)]);
+        if (r) dot(r.x + r.w / 2, r.y, (Math.random() - .3) * 60, -120 - Math.random() * 80, 14 + Math.random() * 14, '#6b6a94aa', 1500);
+      }, 240));
+      found('fire');
+    };
+    const end = () => {
+      if (!lit) return;
+      lit = false;
+      timers.forEach(t => { clearTimeout(t); clearInterval(t); });
+      timers = [];
+      setTimeout(() => {
+        room.classList.remove('dark', 'ablaze');
+        lamp.setAttribute('aria-pressed', 'true');
+        night(evening);
+        say(W.out);
+        setTimeout(() => !lit && said.remove(), 3500);
+      }, still ? 0 : 500);
+    };
+    // everything at once: the fish tank, or the sprinklers
+    const douse = () => {
+      timers.forEach(t => { clearTimeout(t); clearInterval(t); });
+      timers = [];
+      if (!still) for (let i = 0; i < 150; i++) {
+        const d = document.createElement('i'), size = 6 + Math.random() * 12, H = room.clientHeight;
+        d.className = 'ember';
+        d.style.cssText = `left:${Math.random() * 100}%;top:-20px;width:${size}px;height:${size}px;background:${['#8fb0f2', '#dfe8fd', '#5b86ee'][i % 3]}`;
+        room.append(d);
+        d.animate([{ transform: 'none' }, { transform: `translateY(${H + 40}px)` }], { duration: 750 + Math.random() * 350, delay: Math.random() * 1100, easing: 'ease-in', fill: 'both' }).onfinish = () => d.remove();
+      }
+      [...flames].forEach((b, i) => setTimeout(() => quench(b), still ? 0 : 500 + i * 90));
+    };
+    return { start, spark, douse, burning: () => lit };
+  })();
 
   /* the portrait */
   on($('.poke'), () => { window.shakeDots?.(); found('dots'); });
@@ -154,6 +292,7 @@
   const tank = $('.tank'), feed = tank?.querySelector('.feed'), big = tank?.querySelector('.fish path');
   let meals = 0;
   on(tank, () => {
+    if (fire.burning()) return fire.douse();
     found('fish');
     meals++;
     const size = Math.min(1.9, 1 + meals * .09), at = big.dataset.at || (big.dataset.at = big.getAttribute('transform'));

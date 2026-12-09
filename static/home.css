@@ -479,6 +479,74 @@ html:not(.night) .win .dusk,
   fill: #ffe98a;
 }
 
+/* the light switch had enough */
+.flame {
+  position: absolute;
+  z-index: 7;
+  background: none;
+  border: 0;
+  padding: 0;
+  transform-origin: 50% 100%;
+  animation: flicker 0.9s var(--d) infinite alternate ease-in-out;
+}
+.flame svg {
+  display: block;
+  width: 100%;
+}
+@keyframes flicker {
+  0% {
+    transform: scale(1, 0.94) skewX(-3deg);
+  }
+  50% {
+    transform: scale(0.96, 1.07) skewX(2deg);
+  }
+  100% {
+    transform: scale(1.04, 0.98) skewX(4deg);
+  }
+}
+.room.ablaze::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 70% at 46% 78%, #ff8a1c99, #ff424e44 50%, #0000 78%);
+  animation: glow 1.6s infinite alternate ease-in-out;
+}
+@keyframes glow {
+  to {
+    opacity: 0.7;
+  }
+}
+.ember {
+  position: absolute;
+  z-index: 8;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.burnt::after {
+  content: "";
+  position: absolute;
+  inset: -42% -40% 20%;
+  background:
+    radial-gradient(closest-side, #16134a99, #16134a55 55%, #0000) 40% 100%/80% 90% no-repeat,
+    radial-gradient(closest-side, #16134a77, #0000) 80% 30%/60% 60% no-repeat;
+  pointer-events: none;
+}
+.alarm {
+  position: absolute;
+  z-index: 9;
+  left: calc(var(--gut) + 130px);
+  bottom: 11.5%;
+  max-width: 420px;
+  padding: 9px 18px 12px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 0 0 4px var(--ink);
+  font: 800 25px/1.05 var(--display);
+  letter-spacing: -0.015em;
+}
+
 /* ---------- the neighborhood ---------- */
 .town4 {
   position: relative;
@@ -1260,6 +1328,13 @@ footer {
     right: auto;
     left: calc(100% + 14px);
     width: 34px;
+  }
+  .alarm {
+    left: 20px;
+    right: 20px;
+    bottom: 10px;
+    width: fit-content;
+    margin: auto;
   }
   .sun {
     right: 14px;
