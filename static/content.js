@@ -95,7 +95,8 @@ const HOME = {
       { at: 'myhouse',    sign: 'Why I do this',   goes: '#why',        about: 'My house: why I do this' },
       { at: 'museum',     sign: 'Coursework',      goes: '#coursework', about: 'Museum: projects from class' },
       { at: 'maphall',    sign: 'LivePGH',         goes: '#livepgh',    about: 'LivePGH, a neighborhood-matching map' },
-      { at: 'bandshell',  sign: 'Ottoman Empire',  goes: '#music',      about: 'Ottoman Empire, my band' }
+      { at: 'bandshell',  sign: 'Ottoman Empire',  goes: '#music',      about: 'Ottoman Empire, my band' },
+      { at: 'house1',     sign: 'Study Lab',       goes: '#study-lab',  about: 'Study Lab, a study tool I built' }
     ]
   },
 
@@ -156,6 +157,25 @@ const HOME = {
         { label: 'Read the code',       url: 'https://github.com/danielm-ho/Zab-Barber', look: 'outline' }
       ]
     },
+    /* Study Lab: drafted overnight (Dec 16 2026) from what you've said about it and
+       from the repo. TODO(Daniel): read the lead and text out loud; change any
+       phrase that doesn't sound like you. */
+    {
+      id: 'study-lab', kind: 'framed', frame: 'yellow', wall: 'yellow', street: true,
+      title: 'Study Lab',
+      lead:  'A Claude skill that turns my course materials into an interactive study page for a quiz.',
+      meta:  'Designer and builder. Fall 2026 to now.',
+      tech:  ['Claude skills', 'JavaScript', 'Python', 'Playwright'],
+      text:  [`Before a page reaches me, a checker clicks through every step on a phone and a laptop, in light and dark mode, and fails it on a wrong answer key or a question that gives itself away.`,
+              `After a semester of using it, I found it worked as practice after I understood the material, not as the first thing I read. So version 2.0 puts the explanation beside the questions.`],
+      image: 'static/files/study-lab.webp', width: 1500, height: 900,
+      alt:   'A Study Lab practice question on a laptop, with the reading for the topic open beside it',
+      buttons: [
+        { label: 'Try the example lab', url: 'static/demo/study-lab/', look: 'yellow' },
+        { label: 'Read the case study', url: 'projects/study-lab/', look: 'outline' },
+        { label: 'Read the code',       url: 'https://github.com/danielm-ho/study-lab', look: 'outline' }
+      ]
+    },
     {
       id: 'swe', kind: 'game',
       title: 'SWE Life',
@@ -195,6 +215,24 @@ FROM (
           table: [['Pages visited, all sessions', '10.09'], ['Sessions that reached tickets', '10.17'], ['Sessions that reached checkout', '10.07']],
           outro: 'No. People who reached checkout looked at about as many pages as everyone else.',
           buttons: [{ label: 'See the redesign', url: 'projects/monomuse/', look: 'outline' }]
+        },
+        {
+          /* Drafted overnight. The query is from first-user-story.py, and the numbers are
+             real: it was run on PostgreSQL 16 with your team's own initialize.sql and CSVs.
+             TODO(Daniel): check you're happy showing it, and that Geo is credited the way you want. */
+          title: 'Can a trail\'s rating go out of date?',
+          intro: 'For 67-262, Geo Li and I designed the database behind AllTrails. We never store a trail\'s rating; this query works it out from the reviews.',
+          lang:  'sql',
+          code: `SELECT t.trail_id, t.name,
+       COUNT(r.review_id) AS review_count,
+       ROUND(AVG(r.stars), 2) AS average_rating
+FROM Trails t
+LEFT JOIN Reviews r ON t.trail_id = r.trail_id
+WHERE t.trail_id = 1
+GROUP BY t.trail_id, t.name;`,
+          table: [['Pine Loop, before', '2 reviews, 3.00'], ['After one 5-star review', '3 reviews, 3.67'], ['A 6-star review', 'rejected by the database']],
+          outro: 'No. The average changes the moment a review is added, and the table itself refuses a rating outside 1 to 5.',
+          buttons: [{ label: 'See the design', url: 'projects/alltrails/', look: 'outline' }]
         },
         {
           title: 'Who survived the Titanic?',
@@ -381,6 +419,127 @@ so the screenshots on this page are from the handed-off build.`,
       ]
     },
     links: [] // ← handed off, not public yet; add { label: 'Live site', url: '...' } at launch
+  },
+
+  /* ────────────────────────────────────────────────────────────────────
+     Study Lab
+
+     STATUS (Dec 16 2026): drafted overnight, not checked by you.
+     Every fact comes from you (your study notes and the fall review doc,
+     "Study Lab: what the fall semester showed") or from the repo.
+     TODO(Daniel): read it for your voice. The 18 of 18 is from your mock
+     final; make sure you're OK putting it on the site. The 2.0 work is on
+     the study-lab branch v2-read-and-practice until you merge it.
+  ──────────────────────────────────────────────────────────────────── */
+  'study-lab': {
+    title:    'Study Lab',
+    sub:      'A Claude skill that builds interactive study pages',
+    labels:   { challenge: 'The problem' },
+    year:     '2026',
+    role:     'Designer and builder',
+    stack:    ['Claude skills', 'JavaScript', 'Python', 'Playwright', 'Prompt design'],
+    pipeline: {
+      label: 'How a lab gets made',
+      steps: [
+        { t: 'Gather',  d: 'The slides, the homework and the quiz format.' },
+        { t: 'Map',     d: 'Every idea the quiz can test, tied to a course item.' },
+        { t: 'Build',   d: 'Content written into one tested page engine.' },
+        { t: 'Check',   d: 'Every step clicked through on four screen setups.' },
+        { t: 'Audit',   d: 'The answer key checked line by line against the course.' }
+      ]
+    },
+    summary:  `A Claude skill that turns my course materials into an interactive study page for
+               a quiz, with a checker that clicks through every page before I see it.`,
+    challenge: `Fall 2026 meant quizzes every week across databases, data structures, research
+methods and diplomacy. Interactive study pages built from my own course helped me most, but a good
+one took hours to make by hand, and generic study guides drifted into things my quizzes never
+asked.`,
+    approach: `Study Lab is a Claude skill: written instructions plus a tested page engine. It
+gathers the slides, the homework and the quiz format, ties every question to a course item, and
+writes the content into one self-contained HTML page with short lessons, practice with explained
+feedback and a graded quiz. A quick check at the top of each level lets me skip what I already
+know. Before a page reaches me, a checker written in Python with Playwright clicks through every
+step at phone and laptop size, in light and dark mode. It fails the page on a wrong verdict,
+unreadable text, a right answer that gives itself away by always being the longest option, or a
+question that depends on another screen, and it exports the answer key so every answer can be
+checked against the course.`,
+    decision: `At the end of the semester I reviewed all fourteen units I had studied with labs
+or reference sheets. The labs helped when I already had a foundation and failed when they were the
+first thing I saw: before one exam, a 24-page reference sheet taught me more in a night than three
+labs had. Instead of building a second tool for reading, version 2.0 puts the explanation and the
+practice on one page, so the full picture is one tap away from every question.`,
+    result: `It's public on GitHub under the MIT license, with a release anyone can upload to Claude.
+The clearest win was MongoDB: it went from my biggest gap to 18 out of 18 on my mock final, after a
+lab built on top of my own homework.`,
+    resultStat: { value: '18/18', label: 'MongoDB on my mock final' },
+    media: {
+      frame: 'browser',
+      live:  { url: 'static/demo/study-lab/', label: 'Try the example lab here' },
+      main:  embedImage('./static/files/study-lab.webp',
+                        'A Study Lab practice question on a laptop: pick where a foreign key goes, with the topic\'s reading open beside it'),
+      secondary: [
+        { src: './static/files/study-lab-phone.webp', frame: 'phone' },
+        './static/files/study-lab-write.webp',
+        './static/files/study-lab-plan.webp'
+      ],
+      captions: [
+        'A step-through on a phone: one change per press, and a prediction before each change that decides the answer',
+        'Write it on paper, then grade yourself: the model answer, a checklist, and my own usual mistakes',
+        'Every lab opens on a plan: what to do, in what order, for how long'
+      ]
+    },
+    links: [
+      { label: 'Source on GitHub', url: 'https://github.com/danielm-ho/study-lab' },
+      { label: 'Download the skill', url: 'https://github.com/danielm-ho/study-lab/releases' }
+    ]
+  },
+
+  /* ────────────────────────────────────────────────────────────────────
+     AllTrails (67-262 team project, with Geo Li)
+
+     STATUS (Dec 16 2026): drafted overnight from your Phase 1 and Phase 2
+     reports and SQL. Not checked by you.
+     TODO(Daniel): (1) say which parts were yours and which were Geo's, or
+     keep the "we"; (2) if Phase 3 changed the model, update the numbers;
+     (3) add the grade if you want it here.
+  ──────────────────────────────────────────────────────────────────── */
+  'alltrails': {
+    title:    'AllTrails Closure Alerts',
+    sub:      'A database design for 67-262, with Geo Li',
+    labels:   { challenge: 'The assignment' },
+    year:     '2026',
+    role:     'Co-designer',
+    stack:    ['PostgreSQL', 'SQL', 'Python (psycopg2)', 'Conceptual and relational modeling', 'Normalization (BCNF)', 'Redgate Data Modeler'],
+    summary:  `A PostgreSQL database for AllTrails that Geo Li and I designed for 67-262, built
+               around one feature we added: telling hikers when a trail they saved closes.`,
+    challenge: `In 67-262 (Database Design and Development), each team modeled a real app's
+database in phases: user stories, a conceptual model, a relational model normalized to BCNF, and
+a working PostgreSQL schema with programs that act out the stories. We picked AllTrails because we
+both use it to pick hikes, read reviews and record our routes.`,
+    approach: `We wrote ten user stories for three kinds of users: hikers, land managers at park
+agencies, and AllTrails analysts. Ratings, closure status and outing length are calculated from
+reviews, alerts and activity times instead of stored, so they can't fall out of date. The schema
+enforces the rules itself: stars from 1 to 5, an outing that ends after it starts, a closure that
+ends after it begins, and unique emails and usernames. After TA feedback we split one shared User
+table into separate Hiker and LandManager tables, each with its own key.`,
+    decision: `We added a feature we couldn't find in AllTrails' public documentation: when a land
+manager posts a closure on a trail, every hiker who saved that trail gets one notification, even if
+it's in several of their lists. Normalizing that table turned up a problem. Every notification for
+an alert is created at the same moment, so its creation time depended on the alert alone, not on
+the notification. We moved it into the alert, where it was the same as the publish time, and every
+table ended up in BCNF.`,
+    result: `The final model has twelve tables, all in BCNF. For the first user story, a Python
+program shows the tables before and after a hiker writes a review: Pine Loop goes from 2 reviews
+averaging 3.00 to 3 averaging 3.67, and the database rejects a 6-star review.`,
+    resultStat: { value: '12', label: 'Tables, all in BCNF' },
+    media: {
+      main: embedImage('./static/files/alltrails-schema.webp',
+                       'The AllTrails relational model: twelve tables in four groups, with ClosureNotifications in red'),
+      callouts: [
+        { x: 95.5, y: 44, text: `ClosureNotifications: one row per hiker per alert. Its creation time moved into ClosureAlerts during normalization.` }
+      ]
+    },
+    links: []
   },
 
   'zab-hair-studio': {
