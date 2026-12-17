@@ -450,10 +450,11 @@ so the screenshots on this page are from the handed-off build.`,
     },
     summary:  `A Claude skill that turns my course materials into an interactive study page for
                a quiz, with a checker that clicks through every page before I see it.`,
-    challenge: `Fall 2026 meant quizzes every week across databases, data structures, research
-methods and diplomacy. Interactive study pages built from my own course helped me most, but a good
-one took hours to make by hand, and generic study guides drifted into things my quizzes never
-asked.`,
+    /* TODO(Daniel): reworded Dec 17; the old line claimed weekly quizzes in four courses and
+       "hours" per page, which I couldn't back up. Add a real number here if you have one. */
+    challenge: `Fall 2026 brought a steady run of quizzes in databases, data structures and
+diplomacy. Interactive study pages built from my own course materials helped me most, but each
+one started from scratch, and generic study guides drifted into things my quizzes never asked.`,
     approach: `Study Lab is a Claude skill: written instructions plus a tested page engine. It
 gathers the slides, the homework and the quiz format, ties every question to a course item, and
 writes the content into one self-contained HTML page with short lessons, practice with explained
