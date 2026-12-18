@@ -39,7 +39,7 @@ const HOME = {
   // ── THE LIVING ROOM ──────────────────────────────────────────────────
   hello:     `Hi, neighbor. I'm`,
   statement: `I find places where a system falls short of its mission and build solutions to close the gaps.`,
-  sub:       `Information Systems at Carnegie Mellon, Class of 2029. I work in Python, JavaScript, SQL, Java and R.`,
+  sub:       `Information Systems at Carnegie Mellon, Class of 2029. I work in Python, MongoDB, SQL, Java and R.`,
   photo:     { src: 'static/files/portrait.webp', alt: 'Daniel smiling in a Carnegie Mellon hoodie' },
 
   // ── THE TROLLEY LINE ─────────────────────────────────────────────────
@@ -269,7 +269,7 @@ GROUP BY t.trail_id, t.name;`,
     { role: 'Media Operations Intern, Pamoza International', when: '2023 to 2024',               text: 'Trained 15+ staff on video software and equipment in Malawi.' }
   ],
   facts: [
-    ['Languages', 'Python, JavaScript, SQL, Java, R, HTML and CSS'],
+    ['Languages', 'Python, MongoDB, SQL, Java, R, HTML and CSS'],
     ['Tools',     'Git, Leaflet.js, Figma, RStudio, Excel, Claude Code'],
     ['Honors',    '4.0 GPA, Chadd S.J. Ciccarelli Student Award, Charpie Scholar, National Merit Finalist, Presidential Service Award (Gold)']
   ],
