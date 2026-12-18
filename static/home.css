@@ -673,7 +673,7 @@ a.b.hot .lift {
   white-space: nowrap;
 }
 .step {
-  min-height: 78svh;
+  min-height: 54svh;
   display: grid;
   align-content: center;
   justify-items: start;
@@ -1275,6 +1275,255 @@ footer {
   font-size: 15px;
 }
 
+/* ---------- bake-offs: a design class, and one of them to play ---------- */
+.bk-top {
+  margin-bottom: clamp(30px, 4vw, 56px);
+}
+.bk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: 'board intro' 'board ctl' 'board res';
+  column-gap: clamp(30px, 4.5vw, 72px);
+  row-gap: 24px;
+  align-items: start;
+}
+.bk-board { grid-area: board; }
+.bk-intro { grid-area: intro; }
+.bk-ctl { grid-area: ctl; }
+.bk-res { grid-area: res; }
+.bk-board .fr {
+  padding: 4px;
+}
+#bk-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000/800;
+  touch-action: none;
+}
+.bk-intro h3,
+.bk-rounds h3,
+.ct-after h3,
+.bk-after h3,
+.shelf h3 {
+  font: 900 clamp(32px, 3vw, 44px)/0.92 var(--display);
+  letter-spacing: -0.02em;
+}
+.bk-how {
+  font-size: 17px;
+}
+.bk-lights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+  font-size: 16px;
+}
+.bk-lights li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 9px;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.bk-lights li::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.bk-lights li[data-on] {
+  background: var(--ink);
+  color: #fff;
+}
+.bk-lights li[data-on]::before {
+  background: var(--yellow);
+  box-shadow: none;
+}
+.bk-status {
+  font-weight: 600;
+  min-height: 2.8em;
+}
+.bk-res th {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0 0 6px;
+}
+.bk-res th + th,
+.bk-res td + td {
+  text-align: right;
+  padding-left: 14px;
+}
+.bk-res td + td + td {
+  font: 500 15px var(--mono);
+}
+#bk-you td {
+  background: #fff3b0;
+}
+#bk-you td:first-child {
+  font-weight: 700;
+  padding-left: 6px;
+}
+.bk-rounds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3.5vw, 56px);
+  margin: clamp(48px, 6vw, 88px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bk-rounds li {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  border-top: 4px solid var(--ink);
+  padding-top: 16px;
+}
+.bk-job {
+  font-weight: 600;
+  font-size: 19px;
+}
+.bk-num {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.bk-num b {
+  font: 900 clamp(48px, 4.6vw, 68px)/0.85 var(--display);
+  letter-spacing: -0.03em;
+}
+.bk-num b:last-child {
+  color: var(--blue);
+}
+.bk-num span {
+  font-weight: 600;
+}
+.bk-team {
+  font-size: 16px;
+}
+.bk-after,
+.ct-after {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.bk-after > p,
+.ct-after > p {
+  max-width: 40em;
+}
+
+/* ---------- AllTrails: publish a closure, watch the tables ---------- */
+.ct-top {
+  align-items: end;
+}
+.ct {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr) minmax(0, 0.85fr);
+  gap: clamp(20px, 2.4vw, 36px);
+  align-items: start;
+  margin-top: clamp(36px, 4.5vw, 64px);
+}
+.ct-t {
+  margin: 0;
+  background: #fff;
+  padding: 16px 18px 12px;
+  box-shadow:
+    0 0 0 4px var(--ink),
+    10px 12px 0 4px #16134a30;
+  overflow-x: auto;
+}
+.ct-t figcaption {
+  font: 700 15px var(--mono);
+  margin-bottom: 10px;
+}
+.ct-t table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 500 14px/1.3 var(--mono);
+}
+.ct-t th {
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 8px 6px 0;
+  border-bottom: 2px solid var(--ink);
+  white-space: nowrap;
+}
+.ct-t td {
+  padding: 5px 8px 5px 0;
+  border-bottom: 1px solid #cfdaf8;
+  white-space: nowrap;
+}
+.ct-t tr.new td {
+  background: var(--yellow);
+}
+.ct-q pre {
+  margin: 0 0 12px;
+  background: #eef2fd;
+  font: 500 13.5px/1.55 var(--mono);
+  padding: 12px 14px;
+  white-space: pre-wrap;
+  box-shadow: 0 0 0 2px #cfdaf8;
+}
+.ct-q pre b {
+  color: var(--blue);
+}
+.ct-status {
+  font-weight: 600;
+  min-height: 4.2em;
+  max-width: 34em;
+}
+.ct-try > p:first-child {
+  font-size: 19px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ct-t td {
+    transition: background 0.5s;
+  }
+}
+
+/* ---------- in class: a short shelf ---------- */
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 64px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shelf li {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  justify-items: start;
+  border-top: 4px solid var(--ink);
+  padding-top: 16px;
+}
+.shelf p {
+  max-width: 30em;
+}
+
+@media (max-width: 900px) {
+  .bk-rounds,
+  .ct,
+  .shelf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bk { /* on a phone the controls sit right under the square, so Submit is in reach */
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: 'intro' 'board' 'ctl' 'res';
+    row-gap: 18px;
+  }
+  .bk-rounds {
+    gap: 32px;
+  }
+}
+
 @media (max-width: 900px) {
   .room {
     height: auto;
@@ -1377,7 +1626,7 @@ footer {
   }
   .step {
     order: 3;
-    min-height: 74svh;
+    min-height: 60svh;
     align-content: end;
     padding-bottom: 7svh;
   }
