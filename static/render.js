@@ -151,14 +151,26 @@ const Render = (() => {
     },
 
     closure: p => {
-      const D = p.demo, td = r => `<tr>${each(r, c => `<td>${esc(c)}</td>`)}</tr>`;
+      const D = p.demo, tName = id => D.trails.find(t => t.id === id)?.name || '';
+      const trail = (t, i) => `<label class="ct-trail" data-t="${t.id}"><input type="radio" name="ct-trail" value="${t.id}"${t.closed ? ' disabled' : i === 0 ? ' checked' : ''}><span class="ct-tn">${esc(t.name)}</span><span class="ct-to">${esc(t.org)}</span><span class="ct-pill${t.closed ? ' shut' : ''}">${t.closed ? esc(t.closed) : 'Open'}</span></label>`;
+      const phone = ([id, name]) => `<li class="ct-phone" data-h="${id}"><p class="ct-pn">${esc(name)}</p><div class="ct-inbox" aria-live="off"></div><p class="ct-quiet" hidden></p><p class="ct-sl">Saved lists</p><ul class="ct-lists">${each(D.lists.filter(l => l[2] === id), l => `<li><b>${esc(l[1])}</b> ${each(l[3], t => `<span data-t="${t}">${esc(tName(t))}</span>`)}</li>`)}</ul></li>`;
+      const step = (n, title) => `<li class="ct-step" data-s="${n}"><h4>${title}</h4><p class="ct-res">Waiting for a closure.</p><pre class="ct-sql"></pre></li>`;
       return `${open(p, 'data-f="gone"')}">
-      <div class="half ct-top"><div class="stack">${heading(p)}<p class="lead">${p.lead}</p>${p.meta ? `<p class="meta">${p.meta}</p>` : ''}${tech(p.tech)}</div>
-        <div class="stack ct-try"><p>${D.text}</p><p class="go"><button type="button" class="btn" id="ct-go">${D.button}</button><button type="button" class="btn out" id="ct-reset" hidden>${D.reset}</button></p><p class="ct-status" id="ct-status" aria-live="polite"></p></div></div>
-      <div class="ct">
-        <figure class="ct-t"><figcaption>ClosureAlerts</figcaption><table id="ct-alerts"><thead><tr><th>alert_id</th><th>title</th><th>trail_id</th><th>published_at</th></tr></thead><tbody>${each(D.alerts, td)}</tbody></table></figure>
-        <figure class="ct-t ct-q"><figcaption>Who saved ${esc(D.trail.name)}</figcaption><pre>${highlight(D.query, 'sql')}</pre><table id="ct-saved"><thead><tr><th>hiker_id</th><th>name</th><th>saved it in</th></tr></thead><tbody>${each(D.saved, td)}</tbody></table></figure>
-        <figure class="ct-t"><figcaption>ClosureNotifications</figcaption><table id="ct-notes"><thead><tr><th>notification_id</th><th>hiker_id</th><th>alert_id</th></tr></thead><tbody>${each(D.notes, td)}</tbody></table></figure>
+      <div class="stack ct-top">${heading(p)}<p class="lead">${p.lead}</p>${p.meta ? `<p class="meta">${p.meta}</p>` : ''}${tech(p.tech)}</div>
+      <div class="ct" role="group" aria-labelledby="ct-title">
+        <div class="ct-head"><h3 id="ct-title">${D.title}</h3><p>${D.text}</p></div>
+        <div class="ct-stage">
+          <form class="ct-mgr" id="ct-form">
+            <p class="ct-app">Trail manager</p>
+            <fieldset><legend>Pick a trail</legend>${each(D.trails, trail)}</fieldset>
+            <p class="ct-who" id="ct-who"></p>
+            <p class="go"><button type="submit" class="btn" id="ct-go">${D.publish}</button><button type="button" class="btn out" id="ct-reset" hidden>${D.reset}</button></p>
+          </form>
+          <ul class="ct-phones" aria-label="The hikers' phones">${each(D.hikers, phone)}</ul>
+        </div>
+        <p class="ct-status" id="ct-status" aria-live="polite"></p>
+        <h4 class="ct-did">What the database did</h4>
+        <ol class="ct-steps">${step(1, 'Add the closure')}${step(2, 'Find who saved the trail')}${step(3, 'Notify each of them once')}</ol>
       </div>
       <div class="stack ct-after"><h3>${p.after.title}</h3>${paras(p.after.text)}${buttons(p.buttons)}</div>
     </div></section>`;

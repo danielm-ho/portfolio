@@ -191,19 +191,22 @@ const HOME = {
       meta:  'Co-designer with Geo Li, 67-262 Database Design and Development. Fall 2026.',
       tech:  ['PostgreSQL', 'SQL', 'normalization (BCNF)', 'Python'],
       demo: {
-        text:   'Try it on our sample data. Dana Whitfield manages trails for the Cascade Trails Alliance, Ridge View among them.',
-        button: 'Close Ridge View',
+        title: 'Try it: close a trail',
+        text:  'You are the trail manager. Close a trail, and see which hikers hear about it. The trails, hikers and lists are our sample data.',
+        publish: 'Publish closure',
         reset:  'Start over',
-        // the team's sample rows (csv files phase 2). Only alert 6 and notifications 11 and 12 are new.
-        trail:  { id: 2, name: 'Ridge View' },
-        alerts: [[1, 'Bridge repair', 2, '2026-10-10'], [2, 'Storm damage', 4, '2026-11-15'], [3, 'Trail maintenance', 1, '2026-09-05'], [4, 'Wildfire smoke', 5, '2026-08-20'], [5, 'Seasonal closure', 1, '2026-11-20']],
-        newAlert: [6, 'Trail closed', 2],
-        saved:  [[2, 'Jordan Smith', 'Bucket List'], [4, 'Taylor Kim', 'Fall Colors']],
-        notes:  [[1, 2, 1], [2, 4, 1], [3, 1, 2], [4, 3, 2], [5, 1, 3], [6, 2, 3], [7, 1, 4], [8, 4, 4], [9, 1, 5], [10, 2, 5]],
-        query:  `SELECT DISTINCT sl.hiker_id
-FROM SavedLists sl
-JOIN ListEntries le ON le.list_id = sl.list_id
-WHERE le.trail_id = 2;`
+        reason: ['Trail closed', 'Closed while crews repair the trail.'], // title and message of the new alert
+        // From the team's sample data (csv files, phase 2). Granite Peak has no organization, so no manager can close it.
+        trails: [
+          { id: 2, name: 'Ridge View',    org: 'Cascade Trails Alliance', manager: [1, 'Dana Whitfield'] },
+          { id: 5, name: 'Cedar Falls',   org: 'Oregon Forest Trust',     manager: [3, 'Priya Raman'] },
+          { id: 4, name: 'Lakeside Path', org: 'Oregon Forest Trust',     manager: [3, 'Priya Raman'] },
+          { id: 1, name: 'Pine Loop',     org: 'Cascade Trails Alliance', manager: [1, 'Dana Whitfield'], closed: 'Closed for the season until April 30' }
+        ],
+        hikers: [[1, 'Alex Chen'], [2, 'Jordan Smith'], [3, 'Sam Patel'], [4, 'Taylor Kim']],
+        // [list_id, name, hiker_id, the trail_ids on it]
+        lists: [[1, 'Weekend Hikes', 1, [1, 5]], [2, 'Waterfalls', 1, [4, 5]], [3, 'Bucket List', 2, [1, 2]], [4, 'Easy Walks', 3, [4]], [5, 'Fall Colors', 4, [2, 5]]],
+        nextAlert: 6, nextNote: 11 // the sample data has alerts 1 to 5 and notifications 1 to 10
       },
       after: {
         title: 'What we decided',
