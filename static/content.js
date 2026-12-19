@@ -39,7 +39,7 @@ const HOME = {
   // ── THE LIVING ROOM ──────────────────────────────────────────────────
   hello:     `Hi, neighbor. I'm`,
   statement: `I find places where a system falls short of its mission and build solutions to close the gaps.`,
-  sub:       `Information Systems at Carnegie Mellon, Class of 2029. I work in Python, JavaScript, SQL, Java and R.`,
+  sub:       `Information Systems at Carnegie Mellon, Class of 2029. I work in Python, MongoDB, SQL, Java and R.`,
   photo:     { src: 'static/files/portrait.webp', alt: 'Daniel smiling in a Carnegie Mellon hoodie' },
 
   // ── THE TROLLEY LINE ─────────────────────────────────────────────────
@@ -82,20 +82,22 @@ const HOME = {
 
   // ── THE NEIGHBORHOOD ─────────────────────────────────────────────────
   // Each line puts a sign on a building and says where a click goes.
-  // Buildings in use: library, lab, barbershop, tower, myhouse, museum, maphall, bandshell
-  // Empty houses waiting for a project: house1, house2, house3, house4, house5, house6
+  // Buildings in use: library, lab, barbershop, tower, myhouse, museum, maphall, bandshell, house1, house3
+  // Empty houses waiting for a project: house2, house4, house5, house6
   town: {
     title: 'Welcome to the neighborhood',
     lead:  'Every building is something I worked on. Pick one to visit.',
     buildings: [
       { at: 'library',    sign: 'Library',         goes: '#experience', about: 'Library: my experience' },
-      { at: 'lab',        sign: 'Research lab',    goes: '#research',   about: 'Research lab: how cybercriminal teams form' },
+      { at: 'lab',        sign: 'Bake-offs',       goes: '#bakeoffs',   about: 'Usability lab: three bake-offs from a design class' },
       { at: 'barbershop', sign: 'Zab Hair Studio', goes: '#zab',        about: 'Zab Hair Studio, a website for a barber' },
       { at: 'tower',      sign: 'SWE Life',        goes: '#swe',        about: 'SWE Life, a game I built' },
       { at: 'myhouse',    sign: 'Why I do this',   goes: '#why',        about: 'My house: why I do this' },
       { at: 'museum',     sign: 'Coursework',      goes: '#coursework', about: 'Museum: projects from class' },
       { at: 'maphall',    sign: 'LivePGH',         goes: '#livepgh',    about: 'LivePGH, a neighborhood-matching map' },
-      { at: 'bandshell',  sign: 'Ottoman Empire',  goes: '#music',      about: 'Ottoman Empire, my band' }
+      { at: 'bandshell',  sign: 'Ottoman Empire',  goes: '#music',      about: 'Ottoman Empire, my band' },
+      { at: 'house1',     sign: 'Study Lab',       goes: '#study-lab',  about: 'Study Lab, a study tool I built' },
+      { at: 'house3',     sign: 'AllTrails',       goes: '#alltrails',  about: 'AllTrails, a database Geo Li and I designed' }
     ]
   },
 
@@ -120,7 +122,7 @@ const HOME = {
   //     buttons: [{ label: 'Try it', url: 'https://...' }]
   //   },
   //
-  // The other kinds (pipeline, editor, game, sketch, notebook) are one-off
+  // The other kinds (pipeline, bakeoff, closure, editor, game, shelf) are one-off
   // interactive pieces. Their words are here; how they work is in static/.
   projects: [
     {
@@ -145,6 +147,86 @@ const HOME = {
         buttons: [{ label: 'Read the case study', url: 'projects/livepgh/' }]
       }
     },
+    /* Bake-offs: written Dec 18 2026 from the three teams' final slide decks in your
+       Drive. Every number is from those decks. TODO(Daniel): read it out loud and change
+       anything that doesn't sound like you, and check the teammates' names are how they'd want them. */
+    {
+      id: 'bakeoffs', kind: 'bakeoff', icon: 'lab', frame: 'blue', wall: 'white',
+      title: 'Bake-offs',
+      lead:  'Three design sprints in 05-391, Designing Human Centered Software. Each of us built a prototype, we tested them on people, and then we kept improving the best one.',
+      meta:  'Teams of three. Fall 2026.',
+      tech:  ['Processing (Java)', 'prototyping', 'usability testing'],
+      play: {
+        title: 'Try Bake-off 2',
+        text:  'The job: move, turn and resize the blue square onto the red outline as fast as you can. This is the main tool from our final design, rebuilt for this page.',
+        how:   'Drag the square or an arrow to move it, the ring to turn it, a corner to resize it. Submit when all three lights are on. A mouse helps.',
+        trials: 5,
+        // [who, seconds per target, accuracy], from the Bake-off 2 final deck
+        compare: [['Class starter code', 21.62, '75% on target'], ['Our final design', 7.21, '100% on target']]
+      },
+      rounds: [
+        { title: 'Bake-off 1', job: 'Click the highlighted box, fast', team: 'with Sophia and Jamari',
+          text: 'My prototype outlined the target, let you click with the space bar, and clicked whichever box was nearest.' },
+        { title: 'Bake-off 2', job: 'Move, turn and resize a square', team: 'with Sara and Yulissa',
+          from: '21.62', to: '7.21', unit: 'seconds per target' },
+        { title: 'Bake-off 3', job: 'Type on a one-inch smartwatch', team: 'with Johnson and Sanjit',
+          from: '2.95', to: '14.51', unit: 'words per minute' }
+      ],
+      after: {
+        title: 'What I did',
+        text: [`In both later bake-offs, we built on the prototype that tested best: Yulissa's in Bake-off 2 and Johnson's in Bake-off 3. The refinements after that were shared work, and I did most of the designing.`,
+               `In Bake-off 2, the changes were corner handles in place of a center scale box, handles that hide while you turn or resize, and a center mark that turns with the square, so lining up the marks checks the angle too. In Bake-off 3, they were swipe typing, word guesses, a magnified letter under your finger and one-tap word delete.`]
+      }
+    },
+    /* AllTrails: moved up from the notebook (Dec 18 2026). The rows in the demo are the
+       team's real sample data from csv files phase 2; the new closure is the only made-up row,
+       and the query was run on PostgreSQL 16 against initialize.sql. */
+    {
+      id: 'alltrails', kind: 'closure', wall: 'yellow', street: true,
+      title: 'AllTrails',
+      lead:  'A PostgreSQL database for AllTrails that Geo Li and I designed for 67-262, built around one feature we added: telling hikers when a trail they saved closes.',
+      meta:  'Co-designer with Geo Li, 67-262 Database Design and Development. Fall 2026.',
+      tech:  ['PostgreSQL', 'SQL', 'normalization (BCNF)', 'Python'],
+      demo: {
+        text:   'Try it on our sample data. Dana Whitfield manages trails for the Cascade Trails Alliance, Ridge View among them.',
+        button: 'Close Ridge View',
+        reset:  'Start over',
+        // the team's sample rows (csv files phase 2). Only alert 6 and notifications 11 and 12 are new.
+        trail:  { id: 2, name: 'Ridge View' },
+        alerts: [[1, 'Bridge repair', 2, '2026-10-10'], [2, 'Storm damage', 4, '2026-11-15'], [3, 'Trail maintenance', 1, '2026-09-05'], [4, 'Wildfire smoke', 5, '2026-08-20'], [5, 'Seasonal closure', 1, '2026-11-20']],
+        newAlert: [6, 'Trail closed', 2],
+        saved:  [[2, 'Jordan Smith', 'Bucket List'], [4, 'Taylor Kim', 'Fall Colors']],
+        notes:  [[1, 2, 1], [2, 4, 1], [3, 1, 2], [4, 3, 2], [5, 1, 3], [6, 2, 3], [7, 1, 4], [8, 4, 4], [9, 1, 5], [10, 2, 5]],
+        query:  `SELECT DISTINCT sl.hiker_id
+FROM SavedLists sl
+JOIN ListEntries le ON le.list_id = sl.list_id
+WHERE le.trail_id = 2;`
+      },
+      after: {
+        title: 'What we decided',
+        text: [`Each notification used to store the time it was created. But every hiker's notification for a closure is created the moment the closure is published, so that time already belonged to the closure. We took it off the notification. Normalizing to BCNF is what caught it.`]
+      },
+      buttons: [{ label: 'Read the case study', url: 'projects/alltrails/' }]
+    },
+    /* Study Lab: drafted overnight (Dec 16 2026) from what you've said about it and
+       from the repo. TODO(Daniel): read the lead and text out loud; change any
+       phrase that doesn't sound like you. */
+    {
+      id: 'study-lab', kind: 'framed', frame: 'yellow', wall: 'yellow', street: true,
+      title: 'Study Lab',
+      lead:  'A Claude skill that turns my course materials into an interactive study page for a quiz.',
+      meta:  'Designer and builder. Fall 2026 to now.',
+      tech:  ['Claude skills', 'JavaScript', 'Python', 'Playwright'],
+      text:  [`Before a page reaches me, a checker clicks through every step on a phone and a laptop, in light and dark mode, and fails it on a wrong answer key or a question that gives itself away.`,
+              `After a semester of using it, I found it worked as practice after I understood the material, not as the first thing I read. So version 2.0 puts the explanation beside the questions.`],
+      image: 'static/files/study-lab.webp', width: 1500, height: 900,
+      alt:   'A Study Lab practice question on a laptop, with the reading for the topic open beside it',
+      buttons: [
+        { label: 'Try the example lab', url: 'static/demo/study-lab/', look: 'yellow' },
+        { label: 'Read the case study', url: 'projects/study-lab/', look: 'outline' },
+        { label: 'Read the code',       url: 'https://github.com/danielm-ho/study-lab', look: 'outline' }
+      ]
+    },
     {
       id: 'zab', kind: 'editor', icon: 'barbershop', frame: 'blue', wall: 'white',
       title: 'Zab Hair Studio',
@@ -168,46 +250,13 @@ const HOME = {
       ]
     },
     {
-      id: 'research', kind: 'sketch', icon: 'lab', picture: 'agents', frame: 'yellow', wall: 'white',
-      title: 'In the lab',
-      lead:  `I'm analyzing a simulation of how cybercriminal teams form, using game theory.`,
-      meta:  'Undergraduate Research Assistant, CMU Security Economics. June 2026 to now.',
-      text:  ['In an agent-based simulation, every dot makes its own choice about who to work with. This one is only a sketch of the idea, not the real model.'],
-      alt:   'Dots gathering into teams'
-    },
-    {
-      id: 'coursework', kind: 'notebook', icon: 'museum', wall: 'white', street: true,
+      id: 'coursework', kind: 'shelf', icon: 'museum', wall: 'white', street: true,
       title: 'In class',
       items: [
-        {
-          title: 'Does browsing more lead to buying?',
-          intro: 'For MonoMuse, a museum site I redesigned in class, I wrote the SQL to check.',
-          lang:  'sql',
-          code: `SELECT AVG(steps),
-  AVG(CASE WHEN reached_overview = 1 THEN steps END),
-  AVG(CASE WHEN reached_checkout = 1 THEN steps END)
-FROM (
-  SELECT pv.session_id, COUNT(pv.page_id) AS steps,
-    MAX(CASE WHEN p.name = 'tickets_overview' THEN 1 ELSE 0 END) AS reached_overview,
-    MAX(CASE WHEN p.name = 'tickets_checkout' THEN 1 ELSE 0 END) AS reached_checkout
-  FROM PAGEVISIT pv JOIN PAGE p ON pv.page_id = p.page_id
-  GROUP BY pv.session_id ) AS session_steps`,
-          table: [['Pages visited, all sessions', '10.09'], ['Sessions that reached tickets', '10.17'], ['Sessions that reached checkout', '10.07']],
-          outro: 'No. People who reached checkout looked at about as many pages as everyone else.',
-          buttons: [{ label: 'See the redesign', url: 'projects/monomuse/', look: 'outline' }]
-        },
-        {
-          title: 'Who survived the Titanic?',
-          intro: 'For 36-202, I predicted it four ways in R and compared them on accuracy, precision and how easy each one is to explain.',
-          lang:  'r',
-          code: `titanic_tree <- rpart(
-  factor(Survived) ~ Pclass + SibSp + Parch
-    + Fare + Gender + Embarked,
-  data = titanic_train)`,
-          tree:  ['Gender = male', 'Pclass >= 3', 'Fare >= 25', 'Embarked = S'],
-          outro: 'The tree splits on gender first, then class, fare and port. The other three models were LDA, QDA and logistic regression.',
-          buttons: [{ label: 'See the analysis', url: 'projects/titanic-classifier/', look: 'outline' }]
-        }
+        { title: 'MonoMuse', text: `A museum site I redesigned, with the SQL to check whether browsing more led to buying. It didn't.`,
+          button: { label: 'See the redesign', url: 'projects/monomuse/' } },
+        { title: 'Who survived the Titanic?', text: 'For 36-202, I predicted it four ways in R and compared them.',
+          button: { label: 'See the analysis', url: 'projects/titanic-classifier/' } }
       ]
     }
   ],
@@ -221,9 +270,9 @@ FROM (
 
   // ── EXPERIENCE, newest first ─────────────────────────────────────────
   experience: [
-    { role: 'Undergraduate Research Assistant',              when: 'June 2026 to now',           text: 'CMU Security Economics. An agent-based simulation of cybercriminal team formation.' },
     { role: 'Scholar, Charpie Leadership Institute',         when: 'August 2026 to now',         text: 'A two-semester civic leadership cohort at Carnegie Mellon, with a funded project.' },
     { role: 'Freelance Web Developer, Zab Hair Studio',      when: 'June 2026 to now',           text: `Designed and built the studio's site after interviewing the owner.` },
+    { role: 'Undergraduate Research Assistant',              when: 'June to December 2026',      text: 'CMU Security Economics. An agent-based simulation of cybercriminal team formation.' },
     { role: 'Product Manager Intern, Pittsburgh Tomorrow',   when: 'June to August 2026',        text: 'Built LivePGH.' },
     { role: 'Project Team Member, Design for America',       when: 'September 2025 to May 2026', text: `Made critique cards, an art yearbook template and a new mailing system to get more students to MCG Youth's afterschool arts programs.` },
     { role: 'Literacy Instructor, AmeriCorps LitCorps',      when: 'Summers 2024 and 2025',      text: 'Taught 20 elementary and middle school students one on one. They grew 13% on average.' },
@@ -231,7 +280,7 @@ FROM (
     { role: 'Media Operations Intern, Pamoza International', when: '2023 to 2024',               text: 'Trained 15+ staff on video software and equipment in Malawi.' }
   ],
   facts: [
-    ['Languages', 'Python, JavaScript, SQL, Java, R, HTML and CSS'],
+    ['Languages', 'Python, MongoDB, SQL, Java, R, HTML and CSS'],
     ['Tools',     'Git, Leaflet.js, Figma, RStudio, Excel, Claude Code'],
     ['Honors',    '4.0 GPA, Chadd S.J. Ciccarelli Student Award, Charpie Scholar, National Merit Finalist, Presidential Service Award (Gold)']
   ],
@@ -381,6 +430,128 @@ so the screenshots on this page are from the handed-off build.`,
       ]
     },
     links: [] // ← handed off, not public yet; add { label: 'Live site', url: '...' } at launch
+  },
+
+  /* ────────────────────────────────────────────────────────────────────
+     Study Lab
+
+     STATUS (Dec 16 2026): drafted overnight, not checked by you.
+     Every fact comes from you (your study notes and the fall review doc,
+     "Study Lab: what the fall semester showed") or from the repo.
+     TODO(Daniel): read it for your voice. The 18 of 18 is from your mock
+     final; make sure you're OK putting it on the site. The 2.0 work is on
+     the study-lab branch v2-read-and-practice until you merge it.
+  ──────────────────────────────────────────────────────────────────── */
+  'study-lab': {
+    title:    'Study Lab',
+    sub:      'A Claude skill that builds interactive study pages',
+    labels:   { challenge: 'The problem' },
+    year:     '2026',
+    role:     'Designer and builder',
+    stack:    ['Claude skills', 'JavaScript', 'Python', 'Playwright', 'Prompt design'],
+    pipeline: {
+      label: 'How a lab gets made',
+      steps: [
+        { t: 'Gather',  d: 'The slides, the homework and the quiz format.' },
+        { t: 'Map',     d: 'Every idea the quiz can test, tied to a course item.' },
+        { t: 'Build',   d: 'Content written into one tested page engine.' },
+        { t: 'Check',   d: 'Every step clicked through on four screen setups.' },
+        { t: 'Audit',   d: 'The answer key checked line by line against the course.' }
+      ]
+    },
+    summary:  `A Claude skill that turns my course materials into an interactive study page for
+               a quiz, with a checker that clicks through every page before I see it.`,
+    /* TODO(Daniel): reworded Dec 17; the old line claimed weekly quizzes in four courses and
+       "hours" per page, which I couldn't back up. Add a real number here if you have one. */
+    challenge: `Fall 2026 brought a steady run of quizzes in databases, data structures and
+diplomacy. Interactive study pages built from my own course materials helped me most, but each
+one started from scratch, and generic study guides drifted into things my quizzes never asked.`,
+    approach: `Study Lab is a Claude skill: written instructions plus a tested page engine. It
+gathers the slides, the homework and the quiz format, ties every question to a course item, and
+writes the content into one self-contained HTML page with short lessons, practice with explained
+feedback and a graded quiz. A quick check at the top of each level lets me skip what I already
+know. Before a page reaches me, a checker written in Python with Playwright clicks through every
+step at phone and laptop size, in light and dark mode. It fails the page on a wrong verdict,
+unreadable text, a right answer that gives itself away by always being the longest option, or a
+question that depends on another screen, and it exports the answer key so every answer can be
+checked against the course.`,
+    decision: `At the end of the semester I reviewed all fourteen units I had studied with labs
+or reference sheets. The labs helped when I already had a foundation and failed when they were the
+first thing I saw: before one exam, a 24-page reference sheet taught me more in a night than three
+labs had. Instead of building a second tool for reading, version 2.0 puts the explanation and the
+practice on one page, so the full picture is one tap away from every question.`,
+    result: `It's public on GitHub under the MIT license, with a release anyone can upload to Claude.
+The clearest win was MongoDB: it went from my biggest gap to 18 out of 18 on my mock final, after a
+lab built on top of my own homework.`,
+    resultStat: { value: '18/18', label: 'MongoDB on my mock final' },
+    media: {
+      frame: 'browser',
+      live:  { url: 'static/demo/study-lab/', label: 'Try the example lab here' },
+      main:  embedImage('./static/files/study-lab.webp',
+                        'A Study Lab practice question on a laptop: pick where a foreign key goes, with the topic\'s reading open beside it'),
+      secondary: [
+        { src: './static/files/study-lab-phone.webp', frame: 'phone' },
+        './static/files/study-lab-write.webp',
+        './static/files/study-lab-plan.webp'
+      ],
+      captions: [
+        'A step-through on a phone: one change per press, and a prediction before each change that decides the answer',
+        'Write it on paper, then grade yourself: the model answer, a checklist, and my own usual mistakes',
+        'Every lab opens on a plan: what to do, in what order, for how long'
+      ]
+    },
+    links: [
+      { label: 'Source on GitHub', url: 'https://github.com/danielm-ho/study-lab' },
+      { label: 'Download the skill', url: 'https://github.com/danielm-ho/study-lab/releases' }
+    ]
+  },
+
+  /* ────────────────────────────────────────────────────────────────────
+     AllTrails (67-262 team project, with Geo Li)
+
+     STATUS (Dec 16 2026): drafted overnight from your Phase 1 and Phase 2
+     reports and SQL. Not checked by you.
+     TODO(Daniel): (1) say which parts were yours and which were Geo's, or
+     keep the "we"; (2) if Phase 3 changed the model, update the numbers;
+     (3) add the grade if you want it here.
+  ──────────────────────────────────────────────────────────────────── */
+  'alltrails': {
+    title:    'AllTrails Closure Alerts',
+    sub:      'A database design for 67-262, with Geo Li',
+    labels:   { challenge: 'The assignment' },
+    year:     '2026',
+    role:     'Co-designer',
+    stack:    ['PostgreSQL', 'SQL', 'Python (psycopg2)', 'Conceptual and relational modeling', 'Normalization (BCNF)', 'Redgate Data Modeler'],
+    summary:  `A PostgreSQL database for AllTrails that Geo Li and I designed for 67-262, built
+               around one feature we added: telling hikers when a trail they saved closes.`,
+    challenge: `In 67-262 (Database Design and Development), each team modeled a real app's
+database in phases: user stories, a conceptual model, a relational model normalized to BCNF, and
+a working PostgreSQL schema with programs that act out the stories. We picked AllTrails because we
+both use it to pick hikes, read reviews and record our routes.`,
+    approach: `We wrote ten user stories for three kinds of users: hikers, land managers at park
+agencies, and AllTrails analysts. Ratings, closure status and outing length are calculated from
+reviews, alerts and activity times instead of stored, so they can't fall out of date. The schema
+enforces the rules itself: stars from 1 to 5, an outing that ends after it starts, a closure that
+ends after it begins, and unique emails and usernames. After TA feedback we split one shared User
+table into separate Hiker and LandManager tables, each with its own key.`,
+    decision: `We added a feature we couldn't find in AllTrails' public documentation: when a land
+manager posts a closure on a trail, every hiker who saved that trail gets one notification, even if
+it's in several of their lists. Normalizing that table turned up a problem. Every notification for
+an alert is created at the same moment, so its creation time depended on the alert alone, not on
+the notification. We moved it into the alert, where it was the same as the publish time, and every
+table ended up in BCNF.`,
+    result: `The final model has twelve tables, all in BCNF. For the first user story, a Python
+program shows the tables before and after a hiker writes a review: Pine Loop goes from 2 reviews
+averaging 3.00 to 3 averaging 3.67, and the database rejects a 6-star review.`,
+    resultStat: { value: '12', label: 'Tables, all in BCNF' },
+    media: {
+      main: embedImage('./static/files/alltrails-schema.webp',
+                       'The AllTrails relational model: twelve tables in four groups, with ClosureNotifications in red'),
+      callouts: [
+        { x: 95.5, y: 44, text: `ClosureNotifications: one row per hiker per alert. Its creation time moved into ClosureAlerts during normalization.` }
+      ]
+    },
+    links: []
   },
 
   'zab-hair-studio': {

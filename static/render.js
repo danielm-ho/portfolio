@@ -130,10 +130,45 @@ const Render = (() => {
         <div class="gamebox"><div class="game"><canvas id="climb" tabindex="0" aria-label="The Climb, a playable level. Arrow keys to move and jump."></canvas><div id="climbmsg"><p id="climbt">The Climb</p><p id="climbs">Arrow keys to move, up to jump.</p><button type="button" class="btn" id="climbgo">Play</button></div></div><div class="pad" aria-label="Game controls"><button type="button" data-k="l">Left</button><button type="button" data-k="u">Jump</button><button type="button" data-k="r">Right</button></div></div>
       </div></div></section>`,
 
+    bakeoff: p => {
+      const P = p.play, row = (who, sec, acc, id = '') => `<tr${id ? ` id="${id}"` : ''}><td>${who}</td><td>${sec}</td><td>${acc}</td></tr>`;
+      return `${open(p, 'data-f="gone"')}">
+      <div class="stack bk-top">${heading(p)}<p class="lead">${p.lead}</p>${p.meta ? `<p class="meta">${p.meta}</p>` : ''}${tech(p.tech)}</div>
+      <div class="bk" data-trials="${P.trials}">
+        <div class="bk-board">${frame(p.frame, `<canvas id="bk-canvas" width="1000" height="800" role="img" aria-label="Bake-off 2: a blue square to drag onto a red outline. It needs a mouse or a touchscreen."></canvas>`)}</div>
+        <div class="stack bk-intro"><h3>${P.title}</h3><p>${P.text}</p><p class="bk-how">${P.how}</p></div>
+        <div class="stack bk-ctl">
+          <ul class="bk-lights" aria-label="What lines up"><li data-l="pos">Position</li><li data-l="rot">Angle</li><li data-l="size">Size</li></ul>
+          <p class="go"><button type="button" class="btn" id="bk-submit" disabled>Submit</button><button type="button" class="btn out" id="bk-fine" aria-pressed="false">Fine control</button></p>
+          <p class="bk-status" id="bk-status" aria-live="polite">${P.trials} targets. The clock starts when you first grab the square.</p>
+        </div>
+        <table class="res bk-res"><thead><tr><th scope="col">Who</th><th scope="col">Seconds per target</th><th scope="col">Accuracy</th></tr></thead><tbody>${each(P.compare, c => row(c[0], c[1].toFixed(2), c[2]))}${row('You', '–', '–', 'bk-you')}</tbody></table>
+      </div>
+      <ol class="bk-rounds">${each(p.rounds, r => `<li><h3>${r.title}</h3><p class="bk-job">${r.job}</p>${r.from ? `<p class="bk-num"><b>${r.from}</b><span>to</span><b>${r.to}</b></p><p>${r.unit}, starter code to final design</p>` : `<p>${r.text}</p>`}<p class="bk-team">${r.team}</p></li>`)}</ol>
+      <div class="stack bk-after"><h3>${p.after.title}</h3>${paras(p.after.text)}${buttons(p.buttons)}</div>
+    </div></section>`;
+    },
+
+    closure: p => {
+      const D = p.demo, td = r => `<tr>${each(r, c => `<td>${esc(c)}</td>`)}</tr>`;
+      return `${open(p, 'data-f="gone"')}">
+      <div class="half ct-top"><div class="stack">${heading(p)}<p class="lead">${p.lead}</p>${p.meta ? `<p class="meta">${p.meta}</p>` : ''}${tech(p.tech)}</div>
+        <div class="stack ct-try"><p>${D.text}</p><p class="go"><button type="button" class="btn" id="ct-go">${D.button}</button><button type="button" class="btn out" id="ct-reset" hidden>${D.reset}</button></p><p class="ct-status" id="ct-status" aria-live="polite"></p></div></div>
+      <div class="ct">
+        <figure class="ct-t"><figcaption>ClosureAlerts</figcaption><table id="ct-alerts"><thead><tr><th>alert_id</th><th>title</th><th>trail_id</th><th>published_at</th></tr></thead><tbody>${each(D.alerts, td)}</tbody></table></figure>
+        <figure class="ct-t ct-q"><figcaption>Who saved ${esc(D.trail.name)}</figcaption><pre>${highlight(D.query, 'sql')}</pre><table id="ct-saved"><thead><tr><th>hiker_id</th><th>name</th><th>saved it in</th></tr></thead><tbody>${each(D.saved, td)}</tbody></table></figure>
+        <figure class="ct-t"><figcaption>ClosureNotifications</figcaption><table id="ct-notes"><thead><tr><th>notification_id</th><th>hiker_id</th><th>alert_id</th></tr></thead><tbody>${each(D.notes, td)}</tbody></table></figure>
+      </div>
+      <div class="stack ct-after"><h3>${p.after.title}</h3>${paras(p.after.text)}${buttons(p.buttons)}</div>
+    </div></section>`;
+    },
+
+    shelf: p => `${open(p, 'data-f="gone"')}">${heading(p)}<ul class="shelf">${each(p.items, it => `<li><h3>${it.title}</h3><p>${it.text}</p>${buttons([{ ...it.button, look: 'outline' }])}</li>`)}</ul></div></section>`,
+
     notebook: p => `${open(p, 'data-f="gone"')}">${heading(p)}<div class="cw">${each(p.items, n => `<article><h3>${n.title}</h3><p>${n.intro}</p>${n.code ? `<pre>${highlight(n.code, n.lang)}</pre>` : ''}${n.table ? `<table class="res">${each(n.table, r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`)}</table>` : ''}${n.tree ? tree(n.tree) : ''}<p>${n.outro}</p>${buttons(n.buttons)}</article>`)}</div></div></section>`
   };
 
-  const WORDS = { sql: /\b(SELECT|AVG|CASE WHEN|THEN|ELSE|END|FROM|COUNT|AS|MAX|JOIN|ON|GROUP BY|WHERE|ORDER BY)\b/g, r: /\b(rpart|factor|lm|glm|library)\b/g };
+  const WORDS = { sql: /\b(SELECT|DISTINCT|AVG|CASE WHEN|THEN|ELSE|END|FROM|COUNT|AS|MAX|JOIN|ON|GROUP BY|WHERE|ORDER BY)\b/g, r: /\b(rpart|factor|lm|glm|library)\b/g };
   const highlight = (code, lang) => (WORDS[lang] ? esc(code).replace(WORDS[lang], '<b>$1</b>') : esc(code));
   const tree = t => `<svg class="tree" viewBox="0 0 460 250" role="img" aria-label="The top of the classification tree, which splits on: ${esc(t.join(', then '))}"><path d="M140 34L40 110M140 34L262 84M262 84L176 152M262 84L392 160M176 152L110 226M176 152L262 206" fill="none" stroke="#16134a" stroke-width="3"/>${[[64, 14, 152], [202, 66, 120], [118, 134, 116], [186, 190, 152]].map(([x, y, w], i) => (t[i] ? `<rect x="${x}" y="${y}" width="${w}" height="38" fill="#ffd41e"/><text x="${x + w / 2}" y="${y + 25}">${esc(t[i])}</text>` : '')).join('')}</svg>`;
 
