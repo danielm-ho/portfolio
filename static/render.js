@@ -135,7 +135,7 @@ const Render = (() => {
       return `${open(p, 'data-f="gone"')}">
       <div class="stack bk-top">${heading(p)}<p class="lead">${p.lead}</p>${p.meta ? `<p class="meta">${p.meta}</p>` : ''}${tech(p.tech)}</div>
       <div class="bk" data-trials="${P.trials}">
-        <div class="bk-board">${frame(p.frame, `<canvas id="bk-canvas" width="430" height="430" role="img" aria-label="Bake-off 1: a grid of sixteen boxes. Point at the teal one and press a key, or tap it. It needs a mouse or a touchscreen."></canvas>`)}</div>
+        <div class="bk-board">${frame(p.frame, `<canvas id="bk-canvas" width="430" height="510" role="img" aria-label="Bake-off 1: a grid of sixteen boxes. Point at the teal one and press a key, or tap it. It needs a mouse or a touchscreen."></canvas>`)}</div>
         <div class="stack bk-intro"><h3>${P.title}</h3><p>${P.text}</p><p class="bk-how">${P.how}</p></div>
         <div class="stack bk-ctl">
           <p class="go"><button type="button" class="btn out" id="bk-again">Start over</button></p>

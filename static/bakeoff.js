@@ -11,8 +11,9 @@
   const g = cv.getContext('2d');
 
   /* The sketch's numbers: a 700 x 700 window, 40px boxes 90px apart starting at 200.
-     The page shows only the part around the grid: 140 to 570 both ways. */
-  const SIZE = 40, STEP = 90, MARGIN = 200, VIEW0 = 140, VIEW = 430;
+     The page shows only the part around the grid and the instructions above it:
+     x from 140 to 570, y from 60 to 570. */
+  const SIZE = 40, STEP = 90, MARGIN = 200, X0 = 140, Y0 = 60, W = 430, H = 510;
   const box = i => [(i % 4) * STEP + MARGIN, Math.floor(i / 4) * STEP + MARGIN];
   const nearest = (x, y) => {
     let best = 0, bd = Infinity;
@@ -61,14 +62,14 @@
   const size = () => {
     const dpr = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth;
     if (!w) return;
-    cv.width = cv.height = Math.round(w * dpr);
-    k = cv.width / VIEW;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(w * dpr * H / W);
+    k = cv.width / W;
     draw();
   };
   function draw() {
-    g.setTransform(k, 0, 0, k, -VIEW0 * k, -VIEW0 * k);
+    g.setTransform(k, 0, 0, k, -X0 * k, -Y0 * k);
     g.fillStyle = '#000';
-    g.fillRect(VIEW0, VIEW0, VIEW, VIEW);
+    g.fillRect(X0, Y0, W, H);
     g.font = '16px Arial, sans-serif';
     g.textAlign = 'center';
     g.fillStyle = '#fff';
@@ -79,8 +80,13 @@
       g.fillText(`Accuracy: ${Math.round(hits * 100 / n)}%`, 355, 382);
       return;
     }
+    if (at === 0) { // the instructions we added after testing, shown until the first click
+      g.fillText('Goal: Press within the teal square quickly,', 355, 80);
+      g.fillText('with as few mistakes as possible', 355, 99);
+      g.fillText('Clicks are registered through key presses', 355, 140);
+    }
     g.textAlign = 'left';
-    g.fillText(`${at + 1} of ${TRIALS}`, VIEW0 + 12, VIEW0 + 24);
+    g.fillText(`${at + 1} of ${TRIALS}`, X0 + 12, Y0 + H - 14);
     const target = order[at], next = at < TRIALS - 1 ? order[at + 1] : -1, near = ptr ? nearest(...ptr) : -1;
     for (let i = 0; i < 16; i++) {
       const [x, y] = box(i), hover = ptr && inside(i, ...ptr);
@@ -98,7 +104,7 @@
 
   /* ---------- input ---------- */
   let tap = null;
-  const where = e => { const r = cv.getBoundingClientRect(); return [VIEW0 + (e.clientX - r.left) / r.width * VIEW, VIEW0 + (e.clientY - r.top) / r.height * VIEW]; };
+  const where = e => { const r = cv.getBoundingClientRect(); return [X0 + (e.clientX - r.left) / r.width * W, Y0 + (e.clientY - r.top) / r.height * H]; };
   // A mouse points and a key clicks, as in our sketch. A finger or pen taps instead.
   cv.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; ptr = where(e); over = true; draw(); });
   cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') over = false; });

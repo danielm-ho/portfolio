@@ -147,8 +147,8 @@ const HOME = {
         buttons: [{ label: 'Read the case study', url: 'projects/livepgh/' }]
       }
     },
-    /* Bake-offs: written Dec 18 2026 from the teams' final slide decks, the Bake-off 1 video and
-       code (Team15_Bakeoff1.zip) and the class's Bake-off 1 results slide. Every number is from
+    /* Bake-offs: written Dec 18 2026 from the teams' final slide decks, the Bake-off 1 video, its
+       transcript and code (Team15_Bakeoff1.zip) and the class's Bake-off 1 results slide. Every number is from
        those. TODO(Daniel): read it out loud and change anything that doesn't sound like you, and
        check the teammates' names are how they'd want them. */
     {
@@ -176,7 +176,7 @@ const HOME = {
       ],
       after: {
         title: 'What I did',
-        text: [`In Bake-off 1, we built the final design from the features that tested well in our three prototypes. The red line from your cursor to the target was Jamari's. Clicking with a key was in all three. The outline on the box a press will hit came from Sophia's and mine, and counting a near miss as the nearest box came from mine. Coloring the next target was in Jamari's and mine. When the next target was a light color, testers sometimes clicked it instead of the target, so we made it orange.`,
+        text: [`In Bake-off 1, we built the final design from the features that tested well in our three prototypes. The red line from your cursor to the target was Jamari's. Clicking with a key was in all three. The outline on the box a press will hit came from Sophia's and mine, and counting a near miss as the nearest box came from mine. Coloring the next target was Jamari's. In testing, people found that one misleading: the next target was a darker blue, close enough to the teal target to mistake for it. So we made it orange and added instructions above the grid.`,
                `In Bake-off 2 and Bake-off 3, we built on the prototype that tested best: Yulissa's and Johnson's. The refinements after that were shared work, and I did most of the designing. In Bake-off 2, the changes were corner handles in place of a center scale box, handles that hide while you turn or resize, and a center mark that turns with the square, so lining up the marks checks the angle too. In Bake-off 3, they were swipe typing, word guesses, a magnified letter under your finger and one-tap word delete.`]
       }
     },

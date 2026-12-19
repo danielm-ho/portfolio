@@ -1299,7 +1299,7 @@ footer {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1;
+  aspect-ratio: 430/510;
   touch-action: manipulation;
   cursor: crosshair;
 }
