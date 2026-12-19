@@ -164,7 +164,17 @@ const HOME = {
         trials: 16, // each box once (the class ran each box twice)
         head:  ['Who', 'Seconds per click'],
         // from the class's Bake-off 1 results slide: 1st place, 19 testers
-        compare: [['Our team at the class bake-off, 19 testers', '0.560']]
+        compare: [['Our team at the class bake-off, 19 testers', '0.560']],
+        // what a phone or tablet shows instead (no mouse, no keys)
+        touch: {
+          how:   'Tap the teal box. A tap anywhere counts as the nearest box, and the orange box is the one after.',
+          note:  'We built this for a mouse and keyboard, so a phone plays it differently. On a computer, a red line leads from your cursor to the target, an outline shows the box you are about to hit, and any key clicks. Here it is on a laptop, from our team video.',
+          board: 'On a phone, tap to click',
+          you:   'You, tapping',
+          apart: 'Tapping is a different task from the class runs, so the times are not a fair match.',
+          clip:  'static/files/bakeoff1-clip.mp4', poster: 'static/files/bakeoff1-clip.webp',
+          alt:   'Our final design on a laptop: a red line runs from the cursor to the teal target, and each key press jumps to the next one.'
+        }
       },
       rounds: [
         // each card: the final design's number, what it measures, one line of context
