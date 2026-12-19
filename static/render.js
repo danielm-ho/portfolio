@@ -135,7 +135,7 @@ const Render = (() => {
       return `${open(p, 'data-f="gone"')}">
       <div class="stack bk-top">${heading(p)}<p class="lead">${p.lead}</p>${p.meta ? `<p class="meta">${p.meta}</p>` : ''}${tech(p.tech)}</div>
       <div class="bk" data-trials="${P.trials}">
-        <div class="bk-board">${frame(p.frame, `<canvas id="bk-canvas" width="430" height="510" role="img" aria-label="Bake-off 1: a grid of sixteen boxes. Point at the teal one and press a key, or tap it. It needs a mouse or a touchscreen."></canvas>`)}</div>
+        <div class="bk-board">${frame(p.frame, `<canvas id="bk-canvas" width="430" height="510" role="img" aria-label="Bake-off 1: a grid of sixteen boxes. Point at the teal one and press a key, click it or tap it. It needs a mouse or a touchscreen."></canvas>`)}</div>
         <div class="stack bk-intro"><h3>${P.title}</h3><p>${P.text}</p><p class="bk-how">${P.how}</p></div>
         <div class="stack bk-ctl">
           <p class="go"><button type="button" class="btn out" id="bk-again">Start over</button></p>
@@ -143,7 +143,7 @@ const Render = (() => {
         </div>
         <table class="res bk-res"><thead><tr>${each(P.head, h => `<th scope="col">${h}</th>`)}</tr></thead><tbody>${each(P.compare, c => row(c))}${row(['You', '–'], 'bk-you')}</tbody></table>
       </div>
-      <ol class="bk-rounds">${each(p.rounds, r => `<li><h3>${r.title}</h3><p class="bk-job">${r.job}</p>${r.from ? `<p class="bk-num"><b>${r.from}</b><span>to</span><b>${r.to}</b></p><p>${r.unit}, starter code to final design</p>` : r.big ? `<p class="bk-num"><b>${r.big}</b></p><p>${r.unit}</p>` : `<p>${r.text}</p>`}<p class="bk-team">${r.team}</p></li>`)}</ol>
+      <ol class="bk-rounds">${each(p.rounds, r => `<li><h3>${r.title}</h3><p class="bk-job">${r.job}</p><p class="bk-num"><b>${r.big}</b></p><p>${r.unit}<br><span class="bk-note">${r.note}</span></p><p class="bk-team">${r.team}</p></li>`)}</ol>
       <div class="stack bk-after"><h3>${p.after.title}</h3>${paras(p.after.text)}${buttons(p.buttons)}</div>
     </div></section>`;
     },

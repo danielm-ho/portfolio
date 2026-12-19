@@ -1359,19 +1359,12 @@ footer {
   font-weight: 600;
   font-size: 19px;
 }
-.bk-num {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
 .bk-num b {
   font: 900 clamp(48px, 4.6vw, 68px)/0.85 var(--display);
   letter-spacing: -0.03em;
-}
-.bk-num b:last-child {
   color: var(--blue);
 }
-.bk-num span {
+.bk-note {
   font-weight: 600;
 }
 .bk-team {

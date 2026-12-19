@@ -160,24 +160,25 @@ const HOME = {
       play: {
         title: 'Try Bake-off 1',
         text:  'The job: click the teal box as fast as you can, 16 times. This is our final design, rebuilt for this page. It was the fastest in the class.',
-        how:   'Point with the mouse and press any key to click. The white outline shows which box a press will hit, and the orange box is the one after. On a phone, tap.',
+        how:   'Point and press any key to click, the way our design worked. A mouse click or a tap counts too. The white outline shows which box you will hit, and the orange box is the one after.',
         trials: 16, // each box once (the class ran each box twice)
         head:  ['Who', 'Seconds per click'],
         // from the class's Bake-off 1 results slide: 1st place, 19 testers
         compare: [['Our team at the class bake-off, 19 testers', '0.560']]
       },
       rounds: [
+        // each card: the final design's number, what it measures, one line of context
         { title: 'Bake-off 1', job: 'Click the highlighted box, fast', team: 'with Sophia and Jamari',
-          big: '0.560', unit: 'seconds per click at the class bake-off, 1st in the class' },
+          big: '0.560', unit: 'seconds per click', note: '1st in the class' },
         { title: 'Bake-off 2', job: 'Move, turn and resize a square', team: 'with Sara and Yulissa',
-          from: '21.62', to: '7.21', unit: 'seconds per target' },
+          big: '7.21', unit: 'seconds per target', note: 'Starter code: 21.62' },
         { title: 'Bake-off 3', job: 'Type on a one-inch smartwatch', team: 'with Johnson and Sanjit',
-          from: '2.95', to: '14.51', unit: 'words per minute' }
+          big: '14.51', unit: 'words per minute', note: 'Starter code: 2.95' }
       ],
       after: {
         title: 'What I did',
-        text: [`In Bake-off 1, we merged the strongest features from our three prototypes. From mine, the final design kept clicking with a key, the outline on the box a press will hit, and counting a near miss as the nearest box. Then we tested each feature by switching it off and timing people without it. When testers mistook the next-target highlight for the target, we made it orange and added instructions instead of cutting it.`,
-               `In Bake-off 2 and Bake-off 3, we started from the prototype that tested best, a teammate's both times. The refinements were shared work, and I did most of the designing: in Bake-off 2, corner handles in place of a center scale box, handles that hide while you turn or resize, and a center mark that turns with the square, so lining up the marks checks the angle too; in Bake-off 3, swipe typing, word guesses, a magnified letter under your finger and one-tap word delete.`]
+        text: [`In Bake-off 1, my prototype built our snapping idea: a press anywhere counts as the nearest box. It also clicked with a key and outlined the box a press would hit, and all three made it into the final design. To decide what else stayed, we removed the feature testers found least helpful and timed them again. That was the next-target highlight, which some mistook for the target. Rather than cut it, we turned it orange and added instructions. The final design took 1st in the class.`,
+               `In Bake-off 2 and Bake-off 3, we built on the prototype that tested best, a teammate's both times, and refined it together, with most of the designing mine. Bake-off 2 got corner handles instead of a center scale box, handles that hide while you turn or resize, and a center mark that turns with the square, so lining up the marks also checks the angle. Bake-off 3 got swipe typing, word guesses, a magnified letter under your finger and one-tap word delete.`]
       }
     },
     /* AllTrails: moved up from the notebook (Dec 18 2026). The rows in the demo are the
