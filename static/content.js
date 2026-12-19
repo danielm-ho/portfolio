@@ -82,13 +82,14 @@ const HOME = {
 
   // ── THE NEIGHBORHOOD ─────────────────────────────────────────────────
   // Each line puts a sign on a building and says where a click goes.
-  // Buildings in use: library, lab, barbershop, tower, myhouse, museum, maphall, bandshell, house1, house3
+  // Buildings in use: library, office, lab, ranger (station), barbershop, tower, myhouse, museum, maphall, bandshell
   // Empty houses waiting for a project: house2, house4, house5, house6
   town: {
     title: 'Welcome to the neighborhood',
     lead:  'Every building is something I worked on. Pick one to visit.',
     buildings: [
-      { at: 'library',    sign: 'Library',         goes: '#experience', about: 'Library: my experience' },
+      { at: 'library',    sign: 'Study Lab',       goes: '#study-lab',  about: 'Library: Study Lab, a study tool I built' },
+      { at: 'office',     sign: 'Experience',      goes: '#experience', about: 'Office: my experience' },
       { at: 'lab',        sign: 'Bake-offs',       goes: '#bakeoffs',   about: 'Usability lab: three bake-offs from a design class' },
       { at: 'barbershop', sign: 'Zab Hair Studio', goes: '#zab',        about: 'Zab Hair Studio, a website for a barber' },
       { at: 'tower',      sign: 'SWE Life',        goes: '#swe',        about: 'SWE Life, a game I built' },
@@ -96,8 +97,7 @@ const HOME = {
       { at: 'museum',     sign: 'Coursework',      goes: '#coursework', about: 'Museum: projects from class' },
       { at: 'maphall',    sign: 'LivePGH',         goes: '#livepgh',    about: 'LivePGH, a neighborhood-matching map' },
       { at: 'bandshell',  sign: 'Ottoman Empire',  goes: '#music',      about: 'Ottoman Empire, my band' },
-      { at: 'house1',     sign: 'Study Lab',       goes: '#study-lab',  about: 'Study Lab, a study tool I built' },
-      { at: 'house3',     sign: 'AllTrails',       goes: '#alltrails',  about: 'AllTrails, a database Geo Li and I designed' }
+      { at: 'ranger',     sign: 'AllTrails',       goes: '#alltrails',  about: 'Ranger station: AllTrails, a database Geo Li and I designed' }
     ]
   },
 
@@ -185,7 +185,7 @@ const HOME = {
        team's real sample data from csv files phase 2; the new closure is the only made-up row,
        and the query was run on PostgreSQL 16 against initialize.sql. */
     {
-      id: 'alltrails', kind: 'closure', wall: 'yellow', street: true,
+      id: 'alltrails', kind: 'closure', icon: 'ranger', wall: 'yellow', street: true,
       title: 'AllTrails',
       lead:  'A PostgreSQL database for AllTrails that Geo Li and I designed for 67-262, built around one feature we added: telling hikers when a trail they saved closes.',
       meta:  'Co-designer with Geo Li, 67-262 Database Design and Development. Fall 2026.',
@@ -215,7 +215,7 @@ WHERE le.trail_id = 2;`
        from the repo. TODO(Daniel): read the lead and text out loud; change any
        phrase that doesn't sound like you. */
     {
-      id: 'study-lab', kind: 'framed', frame: 'yellow', wall: 'yellow', street: true,
+      id: 'study-lab', kind: 'framed', icon: 'library', frame: 'yellow', wall: 'yellow', street: true,
       title: 'Study Lab',
       lead:  'A Claude skill that turns my course materials into an interactive study page for a quiz.',
       meta:  'Designer and builder. Fall 2026 to now.',

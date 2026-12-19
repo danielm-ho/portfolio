@@ -19,7 +19,9 @@ const Render = (() => {
   /* ---------- the town ---------- */
   // where each sign hangs on the drawing (which is 1600 wide), and the building's name inside it
   const BUILDING = {
-    library:    { at: [742, 26],   id: 'experience', view: '560 5 360 255' },
+    library:    { at: [742, 26],   id: 'study-lab',  view: '560 5 360 255' },
+    office:     { at: [585, 30],   id: 'experience', view: '441 -32 290 210' },
+    ranger:     { at: [1150, 120], id: 'alltrails',  view: '1040 85 230 195' },
     lab:        { at: [974, 112],  id: 'research',   view: '780 95 390 300' },
     barbershop: { at: [1185, 300], id: 'zab',        view: '1010 290 390 330' },
     tower:      { at: [1405, 178], id: 'swe',        view: '1240 170 450 500' },
@@ -27,7 +29,7 @@ const Render = (() => {
     museum:     { at: [483, 436],  id: 'coursework', view: '310 420 350 250' },
     maphall:    { at: [985, 470],  id: 'livepgh',    view: '730 420 520 380' },
     bandshell:  { at: [1320, 650], id: 'music',      view: '1060 635 510 345' },
-    house1: { at: [560, 48] }, house2: { at: [955, 24] }, house3: { at: [1160, 112] },
+    house2: { at: [955, 24] },
     house4: { at: [440, 222] }, house5: { at: [300, 340] }, house6: { at: [1545, 545] }
   };
   const hangs = at => `left:${(BUILDING[at].at[0] / 16).toFixed(2)}%;top:${((BUILDING[at].at[1] + 40) / 10.1).toFixed(2)}%`;
@@ -173,7 +175,7 @@ const Render = (() => {
 
   /* ---------- homepage: the rest ---------- */
   const why = W => `<section class="sec wall-white" id="why" data-f="malawi"><div class="in half"><div>${frame('red', dotSlot('Malawi, with its lake in blue', 'tall'))}</div><div class="stack"><h2>${W.title}</h2><p class="lead">${W.lead}</p>${paras(W.text)}</div></div></section>`;
-  const experience = H => `<section class="sec" id="experience" data-f="gone"><div class="in">${heading({ icon: 'library', title: 'Experience' })}<ol class="road">${each(H.experience, e => `<li><h3>${e.role}</h3><time>${e.when}</time><p>${e.text}</p></li>`)}</ol><dl class="facts">${each(H.facts, f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`)}</dl></div></section>`;
+  const experience = H => `<section class="sec" id="experience" data-f="gone"><div class="in">${heading({ icon: 'office', title: 'Experience' })}<ol class="road">${each(H.experience, e => `<li><h3>${e.role}</h3><time>${e.when}</time><p>${e.text}</p></li>`)}</ol><dl class="facts">${each(H.facts, f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`)}</dl></div></section>`;
   const panels = L => `<div class="trip" id="music" data-f="gone">${each(L, p => `<article class="t-${p.color}${p.photos?.length > 1 ? ' duo' : ''}"><h2>${p.title}</h2><p>${p.text}</p>${buttons(p.buttons)}<figure>${each(p.photos, f => `<img src="${f.src}" width="${f.w}" height="${f.h}" loading="lazy" alt="${esc(f.alt)}"${f.egg ? ` data-egg="${f.egg}"` : ''}>`)}</figure></article>`)}</div>`;
   const contact = (SITE, C) => `<section class="sec wall-yellow" id="contact" data-f="hi"><div class="in"><div class="half"><div><h2>${C.title}</h2><a class="write" href="mailto:${SITE.email}" data-track="contact: email"><b>${C.button}</b><span>${SITE.email}</span></a><p class="go"><a class="btn out" href="${SITE.resume}" target="_blank" rel="noopener" data-track="resume">Resume</a><a class="btn out" href="${SITE.linkedin}" target="_blank" rel="noopener" data-track="contact: linkedin">LinkedIn</a><a class="btn out" href="${SITE.github}" target="_blank" rel="noopener" data-track="contact: github">GitHub</a></p></div><div>${frame('blue', dotSlot('hi!', 'hi'))}</div></div></div>
     <div class="endlow">${SHOES}<footer><span>${esc(SITE.name)}, Pittsburgh</span><span>Neighborhood outlines: City of Pittsburgh via <a href="https://data.wprdc.org/dataset/neighborhoods2" target="_blank" rel="noopener">WPRDC</a> (CC BY). Malawi: Natural Earth.</span></footer></div></section>`;
