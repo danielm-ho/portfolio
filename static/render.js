@@ -131,20 +131,19 @@ const Render = (() => {
       </div></div></section>`,
 
     bakeoff: p => {
-      const P = p.play, row = (who, sec, acc, id = '') => `<tr${id ? ` id="${id}"` : ''}><td>${who}</td><td>${sec}</td><td>${acc}</td></tr>`;
+      const P = p.play, row = (cells, id = '') => `<tr${id ? ` id="${id}"` : ''}>${each(cells, c => `<td>${c}</td>`)}</tr>`;
       return `${open(p, 'data-f="gone"')}">
       <div class="stack bk-top">${heading(p)}<p class="lead">${p.lead}</p>${p.meta ? `<p class="meta">${p.meta}</p>` : ''}${tech(p.tech)}</div>
       <div class="bk" data-trials="${P.trials}">
-        <div class="bk-board">${frame(p.frame, `<canvas id="bk-canvas" width="1000" height="800" role="img" aria-label="Bake-off 2: a blue square to drag onto a red outline. It needs a mouse or a touchscreen."></canvas>`)}</div>
+        <div class="bk-board">${frame(p.frame, `<canvas id="bk-canvas" width="430" height="430" role="img" aria-label="Bake-off 1: a grid of sixteen boxes. Point at the teal one and press a key, or tap it. It needs a mouse or a touchscreen."></canvas>`)}</div>
         <div class="stack bk-intro"><h3>${P.title}</h3><p>${P.text}</p><p class="bk-how">${P.how}</p></div>
         <div class="stack bk-ctl">
-          <ul class="bk-lights" aria-label="What lines up"><li data-l="pos">Position</li><li data-l="rot">Angle</li><li data-l="size">Size</li></ul>
-          <p class="go"><button type="button" class="btn" id="bk-submit" disabled>Submit</button><button type="button" class="btn out" id="bk-fine" aria-pressed="false">Fine control</button></p>
-          <p class="bk-status" id="bk-status" aria-live="polite">${P.trials} targets. The clock starts when you first grab the square.</p>
+          <p class="go"><button type="button" class="btn out" id="bk-again">Start over</button></p>
+          <p class="bk-status" id="bk-status" aria-live="polite">${P.trials} clicks. The clock starts at your first one.</p>
         </div>
-        <table class="res bk-res"><thead><tr><th scope="col">Who</th><th scope="col">Seconds per target</th><th scope="col">Accuracy</th></tr></thead><tbody>${each(P.compare, c => row(c[0], c[1].toFixed(2), c[2]))}${row('You', '–', '–', 'bk-you')}</tbody></table>
+        <table class="res bk-res"><thead><tr>${each(P.head, h => `<th scope="col">${h}</th>`)}</tr></thead><tbody>${each(P.compare, c => row(c))}${row(['You', '–'], 'bk-you')}</tbody></table>
       </div>
-      <ol class="bk-rounds">${each(p.rounds, r => `<li><h3>${r.title}</h3><p class="bk-job">${r.job}</p>${r.from ? `<p class="bk-num"><b>${r.from}</b><span>to</span><b>${r.to}</b></p><p>${r.unit}, starter code to final design</p>` : `<p>${r.text}</p>`}<p class="bk-team">${r.team}</p></li>`)}</ol>
+      <ol class="bk-rounds">${each(p.rounds, r => `<li><h3>${r.title}</h3><p class="bk-job">${r.job}</p>${r.from ? `<p class="bk-num"><b>${r.from}</b><span>to</span><b>${r.to}</b></p><p>${r.unit}, starter code to final design</p>` : r.big ? `<p class="bk-num"><b>${r.big}</b></p><p>${r.unit}</p>` : `<p>${r.text}</p>`}<p class="bk-team">${r.team}</p></li>`)}</ol>
       <div class="stack bk-after"><h3>${p.after.title}</h3>${paras(p.after.text)}${buttons(p.buttons)}</div>
     </div></section>`;
     },

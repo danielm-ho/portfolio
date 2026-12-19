@@ -147,26 +147,28 @@ const HOME = {
         buttons: [{ label: 'Read the case study', url: 'projects/livepgh/' }]
       }
     },
-    /* Bake-offs: written Dec 18 2026 from the three teams' final slide decks in your
-       Drive. Every number is from those decks. TODO(Daniel): read it out loud and change
-       anything that doesn't sound like you, and check the teammates' names are how they'd want them. */
+    /* Bake-offs: written Dec 18 2026 from the teams' final slide decks, the Bake-off 1 video and
+       code (Team15_Bakeoff1.zip) and the class's Bake-off 1 results slide. Every number is from
+       those. TODO(Daniel): read it out loud and change anything that doesn't sound like you, and
+       check the teammates' names are how they'd want them. */
     {
       id: 'bakeoffs', kind: 'bakeoff', icon: 'lab', frame: 'blue', wall: 'white',
       title: 'Bake-offs',
-      lead:  'Three design sprints in 05-391, Designing Human Centered Software. Each of us built a prototype, we tested them on people, and then we kept improving the best one.',
+      lead:  'Three design sprints in 05-391, Designing Human Centered Software. Each of us built a prototype, we tested them on people, and then we built the final design from what worked.',
       meta:  'Teams of three. Fall 2026.',
       tech:  ['Processing (Java)', 'prototyping', 'usability testing'],
       play: {
-        title: 'Try Bake-off 2',
-        text:  'The job: move, turn and resize the blue square onto the red outline as fast as you can. This is the main tool from our final design, rebuilt for this page.',
-        how:   'Drag the square or an arrow to move it, the ring to turn it, a corner to resize it. Submit when all three lights are on. A mouse helps.',
-        trials: 5,
-        // [who, seconds per target, accuracy], from the Bake-off 2 final deck
-        compare: [['Class starter code', 21.62, '75% on target'], ['Our final design', 7.21, '100% on target']]
+        title: 'Try Bake-off 1',
+        text:  'The job: click the teal box as fast as you can, 16 times. This is our final design, rebuilt for this page. It was the fastest in the class.',
+        how:   'Point with the mouse and press any key to click. The white outline shows which box a press will hit, and the orange box is the one after. On a phone, tap.',
+        trials: 16, // each box once (the class ran each box twice)
+        head:  ['Who', 'Seconds per click'],
+        // from the class's Bake-off 1 results slide: 1st place, 19 testers
+        compare: [['Our team at the class bake-off, 19 testers', '0.560']]
       },
       rounds: [
         { title: 'Bake-off 1', job: 'Click the highlighted box, fast', team: 'with Sophia and Jamari',
-          text: 'My prototype outlined the target, let you click with the space bar, and clicked whichever box was nearest.' },
+          big: '0.560', unit: 'seconds per click at the class bake-off, 1st in the class' },
         { title: 'Bake-off 2', job: 'Move, turn and resize a square', team: 'with Sara and Yulissa',
           from: '21.62', to: '7.21', unit: 'seconds per target' },
         { title: 'Bake-off 3', job: 'Type on a one-inch smartwatch', team: 'with Johnson and Sanjit',
@@ -174,8 +176,8 @@ const HOME = {
       ],
       after: {
         title: 'What I did',
-        text: [`In both later bake-offs, we built on the prototype that tested best: Yulissa's in Bake-off 2 and Johnson's in Bake-off 3. The refinements after that were shared work, and I did most of the designing.`,
-               `In Bake-off 2, the changes were corner handles in place of a center scale box, handles that hide while you turn or resize, and a center mark that turns with the square, so lining up the marks checks the angle too. In Bake-off 3, they were swipe typing, word guesses, a magnified letter under your finger and one-tap word delete.`]
+        text: [`In Bake-off 1, we built the final design from the features that tested well in our three prototypes. The red line from your cursor to the target was Jamari's. Clicking with a key was in all three. The outline on the box a press will hit came from Sophia's and mine, and counting a near miss as the nearest box came from mine. Coloring the next target was in Jamari's and mine. When the next target was a light color, testers sometimes clicked it instead of the target, so we made it orange.`,
+               `In Bake-off 2 and Bake-off 3, we built on the prototype that tested best: Yulissa's and Johnson's. The refinements after that were shared work, and I did most of the designing. In Bake-off 2, the changes were corner handles in place of a center scale box, handles that hide while you turn or resize, and a center mark that turns with the square, so lining up the marks checks the angle too. In Bake-off 3, they were swipe typing, word guesses, a magnified letter under your finger and one-tap word delete.`]
       }
     },
     /* AllTrails: moved up from the notebook (Dec 18 2026). The rows in the demo are the
