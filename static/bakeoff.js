@@ -105,12 +105,16 @@
   /* ---------- input ---------- */
   let tap = null;
   const where = e => { const r = cv.getBoundingClientRect(); return [X0 + (e.clientX - r.left) / r.width * W, Y0 + (e.clientY - r.top) / r.height * H]; };
-  // A mouse points and a key clicks, as in our sketch. A finger or pen taps instead.
+  // A mouse points and a key clicks, as in our sketch. A mouse click counts too, since
+  // visitors expect it, and a finger or pen taps.
   cv.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; ptr = where(e); over = true; draw(); });
   cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') over = false; });
   cv.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse') {
-      if (at < TRIALS) tell('In our design a key clicks, not the mouse button: point at the box and press any key.');
+      if (e.button !== 0) return;
+      e.preventDefault(); // no text selection on fast double clicks
+      ptr = where(e); over = true;
+      press();
       return;
     }
     tap = { id: e.pointerId, x: e.clientX, y: e.clientY };

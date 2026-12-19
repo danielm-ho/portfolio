@@ -82,13 +82,14 @@ const HOME = {
 
   // ── THE NEIGHBORHOOD ─────────────────────────────────────────────────
   // Each line puts a sign on a building and says where a click goes.
-  // Buildings in use: library, lab, barbershop, tower, myhouse, museum, maphall, bandshell, house1, house3
+  // Buildings in use: library, office, lab, ranger (station), barbershop, tower, myhouse, museum, maphall, bandshell
   // Empty houses waiting for a project: house2, house4, house5, house6
   town: {
     title: 'Welcome to the neighborhood',
     lead:  'Every building is something I worked on. Pick one to visit.',
     buildings: [
-      { at: 'library',    sign: 'Library',         goes: '#experience', about: 'Library: my experience' },
+      { at: 'library',    sign: 'Study Lab',       goes: '#study-lab',  about: 'Library: Study Lab, a study tool I built' },
+      { at: 'office',     sign: 'Experience',      goes: '#experience', about: 'Office: my experience' },
       { at: 'lab',        sign: 'Bake-offs',       goes: '#bakeoffs',   about: 'Usability lab: three bake-offs from a design class' },
       { at: 'barbershop', sign: 'Zab Hair Studio', goes: '#zab',        about: 'Zab Hair Studio, a website for a barber' },
       { at: 'tower',      sign: 'SWE Life',        goes: '#swe',        about: 'SWE Life, a game I built' },
@@ -96,8 +97,7 @@ const HOME = {
       { at: 'museum',     sign: 'Coursework',      goes: '#coursework', about: 'Museum: projects from class' },
       { at: 'maphall',    sign: 'LivePGH',         goes: '#livepgh',    about: 'LivePGH, a neighborhood-matching map' },
       { at: 'bandshell',  sign: 'Ottoman Empire',  goes: '#music',      about: 'Ottoman Empire, my band' },
-      { at: 'house1',     sign: 'Study Lab',       goes: '#study-lab',  about: 'Study Lab, a study tool I built' },
-      { at: 'house3',     sign: 'AllTrails',       goes: '#alltrails',  about: 'AllTrails, a database Geo Li and I designed' }
+      { at: 'ranger',     sign: 'AllTrails',       goes: '#alltrails',  about: 'Ranger station: AllTrails, a database Geo Li and I designed' }
     ]
   },
 
@@ -160,49 +160,53 @@ const HOME = {
       play: {
         title: 'Try Bake-off 1',
         text:  'The job: click the teal box as fast as you can, 16 times. This is our final design, rebuilt for this page. It was the fastest in the class.',
-        how:   'Point with the mouse and press any key to click. The white outline shows which box a press will hit, and the orange box is the one after. On a phone, tap.',
+        how:   'Point and press any key to click, the way our design worked. A mouse click or a tap counts too. The white outline shows which box you will hit, and the orange box is the one after.',
         trials: 16, // each box once (the class ran each box twice)
         head:  ['Who', 'Seconds per click'],
         // from the class's Bake-off 1 results slide: 1st place, 19 testers
         compare: [['Our team at the class bake-off, 19 testers', '0.560']]
       },
       rounds: [
+        // each card: the final design's number, what it measures, one line of context
         { title: 'Bake-off 1', job: 'Click the highlighted box, fast', team: 'with Sophia and Jamari',
-          big: '0.560', unit: 'seconds per click at the class bake-off, 1st in the class' },
+          big: '0.560', unit: 'seconds per click', note: '1st in the class' },
         { title: 'Bake-off 2', job: 'Move, turn and resize a square', team: 'with Sara and Yulissa',
-          from: '21.62', to: '7.21', unit: 'seconds per target' },
+          big: '7.21', unit: 'seconds per target', note: 'Starter code: 21.62' },
         { title: 'Bake-off 3', job: 'Type on a one-inch smartwatch', team: 'with Johnson and Sanjit',
-          from: '2.95', to: '14.51', unit: 'words per minute' }
+          big: '14.51', unit: 'words per minute', note: 'Starter code: 2.95' }
       ],
       after: {
         title: 'What I did',
-        text: [`In Bake-off 1, we merged the strongest features from our three prototypes. From mine, the final design kept clicking with a key, the outline on the box a press will hit, and counting a near miss as the nearest box. Then we tested each feature by switching it off and timing people without it. When testers mistook the next-target highlight for the target, we made it orange and added instructions instead of cutting it.`,
-               `In Bake-off 2 and Bake-off 3, we started from the prototype that tested best, a teammate's both times. The refinements were shared work, and I did most of the designing: in Bake-off 2, corner handles in place of a center scale box, handles that hide while you turn or resize, and a center mark that turns with the square, so lining up the marks checks the angle too; in Bake-off 3, swipe typing, word guesses, a magnified letter under your finger and one-tap word delete.`]
+        text: [`In Bake-off 1, my prototype built our snapping idea: a press anywhere counts as the nearest box. It also clicked with a key and outlined the box a press would hit, and all three made it into the final design. To decide what else stayed, we removed the feature testers found least helpful and timed them again. That was the next-target highlight, which some mistook for the target. Rather than cut it, we turned it orange and added instructions. The final design took 1st in the class.`,
+               `In Bake-off 2 and Bake-off 3, we built on the prototype that tested best, a teammate's both times, and refined it together, with most of the designing mine. Bake-off 2 got corner handles instead of a center scale box, handles that hide while you turn or resize, and a center mark that turns with the square, so lining up the marks also checks the angle. Bake-off 3 got swipe typing, word guesses, a magnified letter under your finger and one-tap word delete.`]
       }
     },
     /* AllTrails: moved up from the notebook (Dec 18 2026). The rows in the demo are the
        team's real sample data from csv files phase 2; the new closure is the only made-up row,
        and the query was run on PostgreSQL 16 against initialize.sql. */
     {
-      id: 'alltrails', kind: 'closure', wall: 'yellow', street: true,
+      id: 'alltrails', kind: 'closure', icon: 'ranger', wall: 'yellow', street: true,
       title: 'AllTrails',
       lead:  'A PostgreSQL database for AllTrails that Geo Li and I designed for 67-262, built around one feature we added: telling hikers when a trail they saved closes.',
       meta:  'Co-designer with Geo Li, 67-262 Database Design and Development. Fall 2026.',
       tech:  ['PostgreSQL', 'SQL', 'normalization (BCNF)', 'Python'],
       demo: {
-        text:   'Try it on our sample data. Dana Whitfield manages trails for the Cascade Trails Alliance, Ridge View among them.',
-        button: 'Close Ridge View',
+        title: 'Try it: close a trail',
+        text:  'You are the trail manager. Close a trail, and see which hikers hear about it. The trails, hikers and lists are our sample data.',
+        publish: 'Publish closure',
         reset:  'Start over',
-        // the team's sample rows (csv files phase 2). Only alert 6 and notifications 11 and 12 are new.
-        trail:  { id: 2, name: 'Ridge View' },
-        alerts: [[1, 'Bridge repair', 2, '2026-10-10'], [2, 'Storm damage', 4, '2026-11-15'], [3, 'Trail maintenance', 1, '2026-09-05'], [4, 'Wildfire smoke', 5, '2026-08-20'], [5, 'Seasonal closure', 1, '2026-11-20']],
-        newAlert: [6, 'Trail closed', 2],
-        saved:  [[2, 'Jordan Smith', 'Bucket List'], [4, 'Taylor Kim', 'Fall Colors']],
-        notes:  [[1, 2, 1], [2, 4, 1], [3, 1, 2], [4, 3, 2], [5, 1, 3], [6, 2, 3], [7, 1, 4], [8, 4, 4], [9, 1, 5], [10, 2, 5]],
-        query:  `SELECT DISTINCT sl.hiker_id
-FROM SavedLists sl
-JOIN ListEntries le ON le.list_id = sl.list_id
-WHERE le.trail_id = 2;`
+        reason: ['Trail closed', 'Closed while crews repair the trail.'], // title and message of the new alert
+        // From the team's sample data (csv files, phase 2). Granite Peak has no organization, so no manager can close it.
+        trails: [
+          { id: 2, name: 'Ridge View',    org: 'Cascade Trails Alliance', manager: [1, 'Dana Whitfield'] },
+          { id: 5, name: 'Cedar Falls',   org: 'Oregon Forest Trust',     manager: [3, 'Priya Raman'] },
+          { id: 4, name: 'Lakeside Path', org: 'Oregon Forest Trust',     manager: [3, 'Priya Raman'] },
+          { id: 1, name: 'Pine Loop',     org: 'Cascade Trails Alliance', manager: [1, 'Dana Whitfield'], closed: 'Closed for the season until April 30' }
+        ],
+        hikers: [[1, 'Alex Chen'], [2, 'Jordan Smith'], [3, 'Sam Patel'], [4, 'Taylor Kim']],
+        // [list_id, name, hiker_id, the trail_ids on it]
+        lists: [[1, 'Weekend Hikes', 1, [1, 5]], [2, 'Waterfalls', 1, [4, 5]], [3, 'Bucket List', 2, [1, 2]], [4, 'Easy Walks', 3, [4]], [5, 'Fall Colors', 4, [2, 5]]],
+        nextAlert: 6, nextNote: 11 // the sample data has alerts 1 to 5 and notifications 1 to 10
       },
       after: {
         title: 'What we decided',
@@ -214,7 +218,7 @@ WHERE le.trail_id = 2;`
        from the repo. TODO(Daniel): read the lead and text out loud; change any
        phrase that doesn't sound like you. */
     {
-      id: 'study-lab', kind: 'framed', frame: 'yellow', wall: 'yellow', street: true,
+      id: 'study-lab', kind: 'framed', icon: 'library', frame: 'yellow', wall: 'yellow', street: true,
       title: 'Study Lab',
       lead:  'A Claude skill that turns my course materials into an interactive study page for a quiz.',
       meta:  'Designer and builder. Fall 2026 to now.',

@@ -1359,19 +1359,12 @@ footer {
   font-weight: 600;
   font-size: 19px;
 }
-.bk-num {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
 .bk-num b {
   font: 900 clamp(48px, 4.6vw, 68px)/0.85 var(--display);
   letter-spacing: -0.03em;
-}
-.bk-num b:last-child {
   color: var(--blue);
 }
-.bk-num span {
+.bk-note {
   font-weight: 600;
 }
 .bk-team {
@@ -1386,74 +1379,316 @@ footer {
   max-width: 40em;
 }
 
-/* ---------- AllTrails: publish a closure, watch the tables ---------- */
-.ct-top {
-  align-items: end;
-}
+/* ---------- AllTrails: close a trail, see who hears about it ---------- */
 .ct {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr) minmax(0, 0.85fr);
-  gap: clamp(20px, 2.4vw, 36px);
-  align-items: start;
   margin-top: clamp(36px, 4.5vw, 64px);
-}
-.ct-t {
-  margin: 0;
   background: #fff;
-  padding: 16px 18px 12px;
   box-shadow:
     0 0 0 4px var(--ink),
-    10px 12px 0 4px #16134a30;
-  overflow-x: auto;
+    12px 14px 0 4px #16134a30;
+  padding: clamp(20px, 3vw, 44px);
 }
-.ct-t figcaption {
+.ct-head {
+  display: grid;
+  gap: 8px;
+  max-width: 44em;
+}
+.ct-head h3,
+.ct-did {
+  font: 900 clamp(30px, 2.8vw, 42px)/0.95 var(--display);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.ct-head p {
+  margin: 0;
+}
+.ct-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr);
+  gap: clamp(22px, 3vw, 48px);
+  align-items: start;
+  margin-top: clamp(22px, 2.6vw, 36px);
+}
+
+/* the manager's screen */
+.ct-mgr {
+  margin: 0;
+  background: var(--ink);
+  color: #fff;
+  padding: 18px 18px 20px;
+  border-radius: 14px;
+  display: grid;
+  gap: 14px;
+}
+.ct-app {
+  margin: 0;
   font: 700 15px var(--mono);
-  margin-bottom: 10px;
+  color: var(--yellow);
 }
-.ct-t table {
-  width: 100%;
-  border-collapse: collapse;
-  font: 500 14px/1.3 var(--mono);
+.ct-mgr fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 8px;
 }
-.ct-t th {
-  text-align: left;
-  font-size: 12.5px;
+.ct-mgr legend {
   font-weight: 700;
-  padding: 4px 8px 6px 0;
-  border-bottom: 2px solid var(--ink);
-  white-space: nowrap;
+  margin-bottom: 8px;
 }
-.ct-t td {
-  padding: 5px 8px 5px 0;
-  border-bottom: 1px solid #cfdaf8;
-  white-space: nowrap;
+.ct-trail {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+  background: #2a2778;
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
 }
-.ct-t tr.new td {
+.ct-trail:has(input:checked) {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 0 0 3px var(--yellow);
+}
+.ct-trail:has(input:disabled) {
+  cursor: default;
+  opacity: 0.75;
+}
+.ct-trail input {
+  grid-row: span 3;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+.ct-tn {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.ct-to {
+  font-size: 14px;
+  opacity: 0.8;
+}
+.ct-pill {
+  justify-self: start;
+  margin-top: 4px;
+  font: 600 12.5px/1 var(--mono);
+  padding: 5px 8px;
+  border-radius: 99px;
+  background: #3fb37f;
+  color: var(--ink);
+}
+.ct-pill.shut {
+  background: var(--red);
+  color: #fff;
+}
+.ct-who {
+  margin: 0;
+  font-size: 15px;
+}
+.ct-mgr .go {
+  margin: 0;
+}
+.ct-mgr .btn {
   background: var(--yellow);
+  color: var(--ink);
 }
-.ct-q pre {
-  margin: 0 0 12px;
-  background: #eef2fd;
-  font: 500 13.5px/1.55 var(--mono);
-  padding: 12px 14px;
-  white-space: pre-wrap;
-  box-shadow: 0 0 0 2px #cfdaf8;
+.ct-mgr .btn.out {
+  background: none;
+  color: #fff;
+  box-shadow: inset 0 0 0 3px #fff;
 }
-.ct-q pre b {
-  color: var(--blue);
+.ct-mgr .btn:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
+.ct-mgr :focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+/* the hikers' phones */
+.ct-phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ct-phone {
+  position: relative;
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  padding: 26px 14px 16px;
+  background: #f1f5fe;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ct-phone::before { /* the speaker slot */
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 46px;
+  height: 6px;
+  margin-left: -23px;
+  border-radius: 6px;
+  background: var(--ink);
+}
+.ct-phone.got {
+  background: #fff7d1;
+}
+.ct-pn {
+  margin: 0;
+  font-weight: 700;
+  font-size: 17px;
+}
+.ct-inbox {
+  display: grid;
+  gap: 8px;
+}
+.ct-inbox:empty {
+  display: none;
+}
+.ct-note {
+  display: grid;
+  gap: 2px;
+  background: #fff;
+  border-left: 6px solid var(--red);
+  border-radius: 10px;
+  padding: 9px 11px;
+  box-shadow: 0 3px 0 #16134a26, 0 0 0 2px var(--ink);
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+.ct-note b {
+  font-size: 15.5px;
+}
+.ct-note small {
+  font: 500 12px var(--mono);
+  opacity: 0.75;
+}
+.ct-quiet {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: #4a4790;
+}
+.ct-sl {
+  margin: auto 0 0;
+  padding-top: 6px;
+  font: 700 12.5px var(--mono);
+  opacity: 0.75;
+}
+.ct-lists {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+.ct-lists span {
+  display: inline-block;
+  margin: 2px 4px 0 0;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #dfe8fd;
+  font-size: 13.5px;
+}
+.ct-lists span.shut {
+  background: var(--red);
+  color: #fff;
+  text-decoration: line-through;
+}
+.ct-lists b {
+  display: block;
+}
+
+/* what the database did */
 .ct-status {
   font-weight: 600;
-  min-height: 4.2em;
-  max-width: 34em;
+  min-height: 3em;
+  margin: clamp(18px, 2vw, 28px) 0 0;
+  max-width: 50em;
 }
-.ct-try > p:first-child {
-  font-size: 19px;
+.ct-did {
+  margin-top: clamp(18px, 2vw, 28px);
+}
+.ct-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 26px);
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.ct-step {
+  counter-increment: step;
+  border-top: 4px solid #cfdaf8;
+  padding-top: 12px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  color: #6b6aa0;
+}
+.ct-step.on {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.ct-step h4 {
+  margin: 0;
+  font-size: 18px;
+}
+.ct-step h4::before {
+  content: counter(step) ". ";
+}
+.ct-res {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.ct-step.on .ct-res {
+  font-weight: 600;
+}
+.ct-sql {
+  margin: 0;
+  background: #eef2fd;
+  font: 500 12px/1.55 var(--mono);
+  padding: 10px 12px;
+  white-space: pre;
+  overflow-x: auto;
+}
+.ct-sql:empty {
+  display: none;
+}
+.ct-sql b {
+  color: var(--blue);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ct-t td {
-    transition: background 0.5s;
+  .ct-phone.got .ct-note:first-child {
+    animation: ct-in 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
   }
+  .ct-phone.got {
+    animation: ct-buzz 0.4s ease-in-out;
+  }
+  .ct-step {
+    transition: color 0.3s, border-color 0.3s;
+  }
+}
+@keyframes ct-in {
+  from { transform: translateY(-14px); opacity: 0; }
+}
+@keyframes ct-buzz {
+  25% { transform: rotate(-1.2deg); }
+  75% { transform: rotate(1.2deg); }
 }
 
 /* ---------- in class: a short shelf ---------- */
@@ -1479,9 +1714,18 @@ footer {
 
 @media (max-width: 900px) {
   .bk-rounds,
-  .ct,
+  .ct-stage,
+  .ct-steps,
   .shelf {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .ct {
+    margin-left: calc(var(--gut) * -0.5);
+    margin-right: calc(var(--gut) * -0.5);
+  }
+  .ct-phone {
+    min-height: 0;
+    border-radius: 20px;
   }
   .bk { /* on a phone the controls sit right under the square, so Submit is in reach */
     grid-template-columns: minmax(0, 1fr);

@@ -19,7 +19,9 @@ const Render = (() => {
   /* ---------- the town ---------- */
   // where each sign hangs on the drawing (which is 1600 wide), and the building's name inside it
   const BUILDING = {
-    library:    { at: [742, 26],   id: 'experience', view: '560 5 360 255' },
+    library:    { at: [742, 26],   id: 'study-lab',  view: '560 5 360 255' },
+    office:     { at: [585, 30],   id: 'experience', view: '441 -32 290 210' },
+    ranger:     { at: [1150, 120], id: 'alltrails',  view: '1040 85 230 195' },
     lab:        { at: [974, 112],  id: 'research',   view: '780 95 390 300' },
     barbershop: { at: [1185, 300], id: 'zab',        view: '1010 290 390 330' },
     tower:      { at: [1405, 178], id: 'swe',        view: '1240 170 450 500' },
@@ -27,7 +29,7 @@ const Render = (() => {
     museum:     { at: [483, 436],  id: 'coursework', view: '310 420 350 250' },
     maphall:    { at: [985, 470],  id: 'livepgh',    view: '730 420 520 380' },
     bandshell:  { at: [1320, 650], id: 'music',      view: '1060 635 510 345' },
-    house1: { at: [560, 48] }, house2: { at: [955, 24] }, house3: { at: [1160, 112] },
+    house2: { at: [955, 24] },
     house4: { at: [440, 222] }, house5: { at: [300, 340] }, house6: { at: [1545, 545] }
   };
   const hangs = at => `left:${(BUILDING[at].at[0] / 16).toFixed(2)}%;top:${((BUILDING[at].at[1] + 40) / 10.1).toFixed(2)}%`;
@@ -135,7 +137,7 @@ const Render = (() => {
       return `${open(p, 'data-f="gone"')}">
       <div class="stack bk-top">${heading(p)}<p class="lead">${p.lead}</p>${p.meta ? `<p class="meta">${p.meta}</p>` : ''}${tech(p.tech)}</div>
       <div class="bk" data-trials="${P.trials}">
-        <div class="bk-board">${frame(p.frame, `<canvas id="bk-canvas" width="430" height="510" role="img" aria-label="Bake-off 1: a grid of sixteen boxes. Point at the teal one and press a key, or tap it. It needs a mouse or a touchscreen."></canvas>`)}</div>
+        <div class="bk-board">${frame(p.frame, `<canvas id="bk-canvas" width="430" height="510" role="img" aria-label="Bake-off 1: a grid of sixteen boxes. Point at the teal one and press a key, click it or tap it. It needs a mouse or a touchscreen."></canvas>`)}</div>
         <div class="stack bk-intro"><h3>${P.title}</h3><p>${P.text}</p><p class="bk-how">${P.how}</p></div>
         <div class="stack bk-ctl">
           <p class="go"><button type="button" class="btn out" id="bk-again">Start over</button></p>
@@ -143,20 +145,32 @@ const Render = (() => {
         </div>
         <table class="res bk-res"><thead><tr>${each(P.head, h => `<th scope="col">${h}</th>`)}</tr></thead><tbody>${each(P.compare, c => row(c))}${row(['You', '–'], 'bk-you')}</tbody></table>
       </div>
-      <ol class="bk-rounds">${each(p.rounds, r => `<li><h3>${r.title}</h3><p class="bk-job">${r.job}</p>${r.from ? `<p class="bk-num"><b>${r.from}</b><span>to</span><b>${r.to}</b></p><p>${r.unit}, starter code to final design</p>` : r.big ? `<p class="bk-num"><b>${r.big}</b></p><p>${r.unit}</p>` : `<p>${r.text}</p>`}<p class="bk-team">${r.team}</p></li>`)}</ol>
+      <ol class="bk-rounds">${each(p.rounds, r => `<li><h3>${r.title}</h3><p class="bk-job">${r.job}</p><p class="bk-num"><b>${r.big}</b></p><p>${r.unit}<br><span class="bk-note">${r.note}</span></p><p class="bk-team">${r.team}</p></li>`)}</ol>
       <div class="stack bk-after"><h3>${p.after.title}</h3>${paras(p.after.text)}${buttons(p.buttons)}</div>
     </div></section>`;
     },
 
     closure: p => {
-      const D = p.demo, td = r => `<tr>${each(r, c => `<td>${esc(c)}</td>`)}</tr>`;
+      const D = p.demo, tName = id => D.trails.find(t => t.id === id)?.name || '';
+      const trail = (t, i) => `<label class="ct-trail" data-t="${t.id}"><input type="radio" name="ct-trail" value="${t.id}"${t.closed ? ' disabled' : i === 0 ? ' checked' : ''}><span class="ct-tn">${esc(t.name)}</span><span class="ct-to">${esc(t.org)}</span><span class="ct-pill${t.closed ? ' shut' : ''}">${t.closed ? esc(t.closed) : 'Open'}</span></label>`;
+      const phone = ([id, name]) => `<li class="ct-phone" data-h="${id}"><p class="ct-pn">${esc(name)}</p><div class="ct-inbox" aria-live="off"></div><p class="ct-quiet" hidden></p><p class="ct-sl">Saved lists</p><ul class="ct-lists">${each(D.lists.filter(l => l[2] === id), l => `<li><b>${esc(l[1])}</b> ${each(l[3], t => `<span data-t="${t}">${esc(tName(t))}</span>`)}</li>`)}</ul></li>`;
+      const step = (n, title) => `<li class="ct-step" data-s="${n}"><h4>${title}</h4><p class="ct-res">Waiting for a closure.</p><pre class="ct-sql"></pre></li>`;
       return `${open(p, 'data-f="gone"')}">
-      <div class="half ct-top"><div class="stack">${heading(p)}<p class="lead">${p.lead}</p>${p.meta ? `<p class="meta">${p.meta}</p>` : ''}${tech(p.tech)}</div>
-        <div class="stack ct-try"><p>${D.text}</p><p class="go"><button type="button" class="btn" id="ct-go">${D.button}</button><button type="button" class="btn out" id="ct-reset" hidden>${D.reset}</button></p><p class="ct-status" id="ct-status" aria-live="polite"></p></div></div>
-      <div class="ct">
-        <figure class="ct-t"><figcaption>ClosureAlerts</figcaption><table id="ct-alerts"><thead><tr><th>alert_id</th><th>title</th><th>trail_id</th><th>published_at</th></tr></thead><tbody>${each(D.alerts, td)}</tbody></table></figure>
-        <figure class="ct-t ct-q"><figcaption>Who saved ${esc(D.trail.name)}</figcaption><pre>${highlight(D.query, 'sql')}</pre><table id="ct-saved"><thead><tr><th>hiker_id</th><th>name</th><th>saved it in</th></tr></thead><tbody>${each(D.saved, td)}</tbody></table></figure>
-        <figure class="ct-t"><figcaption>ClosureNotifications</figcaption><table id="ct-notes"><thead><tr><th>notification_id</th><th>hiker_id</th><th>alert_id</th></tr></thead><tbody>${each(D.notes, td)}</tbody></table></figure>
+      <div class="stack ct-top">${heading(p)}<p class="lead">${p.lead}</p>${p.meta ? `<p class="meta">${p.meta}</p>` : ''}${tech(p.tech)}</div>
+      <div class="ct" role="group" aria-labelledby="ct-title">
+        <div class="ct-head"><h3 id="ct-title">${D.title}</h3><p>${D.text}</p></div>
+        <div class="ct-stage">
+          <form class="ct-mgr" id="ct-form">
+            <p class="ct-app">Trail manager</p>
+            <fieldset><legend>Pick a trail</legend>${each(D.trails, trail)}</fieldset>
+            <p class="ct-who" id="ct-who"></p>
+            <p class="go"><button type="submit" class="btn" id="ct-go">${D.publish}</button><button type="button" class="btn out" id="ct-reset" hidden>${D.reset}</button></p>
+          </form>
+          <ul class="ct-phones" aria-label="The hikers' phones">${each(D.hikers, phone)}</ul>
+        </div>
+        <p class="ct-status" id="ct-status" aria-live="polite"></p>
+        <h4 class="ct-did">What the database did</h4>
+        <ol class="ct-steps">${step(1, 'Add the closure')}${step(2, 'Find who saved the trail')}${step(3, 'Notify each of them once')}</ol>
       </div>
       <div class="stack ct-after"><h3>${p.after.title}</h3>${paras(p.after.text)}${buttons(p.buttons)}</div>
     </div></section>`;
@@ -173,7 +187,7 @@ const Render = (() => {
 
   /* ---------- homepage: the rest ---------- */
   const why = W => `<section class="sec wall-white" id="why" data-f="malawi"><div class="in half"><div>${frame('red', dotSlot('Malawi, with its lake in blue', 'tall'))}</div><div class="stack"><h2>${W.title}</h2><p class="lead">${W.lead}</p>${paras(W.text)}</div></div></section>`;
-  const experience = H => `<section class="sec" id="experience" data-f="gone"><div class="in">${heading({ icon: 'library', title: 'Experience' })}<ol class="road">${each(H.experience, e => `<li><h3>${e.role}</h3><time>${e.when}</time><p>${e.text}</p></li>`)}</ol><dl class="facts">${each(H.facts, f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`)}</dl></div></section>`;
+  const experience = H => `<section class="sec" id="experience" data-f="gone"><div class="in">${heading({ icon: 'office', title: 'Experience' })}<ol class="road">${each(H.experience, e => `<li><h3>${e.role}</h3><time>${e.when}</time><p>${e.text}</p></li>`)}</ol><dl class="facts">${each(H.facts, f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`)}</dl></div></section>`;
   const panels = L => `<div class="trip" id="music" data-f="gone">${each(L, p => `<article class="t-${p.color}${p.photos?.length > 1 ? ' duo' : ''}"><h2>${p.title}</h2><p>${p.text}</p>${buttons(p.buttons)}<figure>${each(p.photos, f => `<img src="${f.src}" width="${f.w}" height="${f.h}" loading="lazy" alt="${esc(f.alt)}"${f.egg ? ` data-egg="${f.egg}"` : ''}>`)}</figure></article>`)}</div>`;
   const contact = (SITE, C) => `<section class="sec wall-yellow" id="contact" data-f="hi"><div class="in"><div class="half"><div><h2>${C.title}</h2><a class="write" href="mailto:${SITE.email}" data-track="contact: email"><b>${C.button}</b><span>${SITE.email}</span></a><p class="go"><a class="btn out" href="${SITE.resume}" target="_blank" rel="noopener" data-track="resume">Resume</a><a class="btn out" href="${SITE.linkedin}" target="_blank" rel="noopener" data-track="contact: linkedin">LinkedIn</a><a class="btn out" href="${SITE.github}" target="_blank" rel="noopener" data-track="contact: github">GitHub</a></p></div><div>${frame('blue', dotSlot('hi!', 'hi'))}</div></div></div>
     <div class="endlow">${SHOES}<footer><span>${esc(SITE.name)}, Pittsburgh</span><span>Neighborhood outlines: City of Pittsburgh via <a href="https://data.wprdc.org/dataset/neighborhoods2" target="_blank" rel="noopener">WPRDC</a> (CC BY). Malawi: Natural Earth.</span></footer></div></section>`;
