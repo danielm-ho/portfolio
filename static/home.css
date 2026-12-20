@@ -1282,8 +1282,8 @@ footer {
 .bk {
   display: grid;
   grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
-  grid-template-areas: 'board intro' 'board ctl' 'board res';
+  grid-template-rows: auto auto auto 1fr;
+  grid-template-areas: 'board intro' 'board ctl' 'board res' 'board clip';
   column-gap: clamp(30px, 4.5vw, 72px);
   row-gap: 24px;
   align-items: start;
@@ -1292,6 +1292,30 @@ footer {
 .bk-intro { grid-area: intro; }
 .bk-ctl { grid-area: ctl; }
 .bk-res { grid-area: res; }
+.bk-clip { grid-area: clip; }
+/* A phone or tablet: no mouse, no keys. Show the tap words and the clip instead. */
+.bk-tap { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .bk-mouse { display: none; }
+  .bk-tap { display: block; }
+  .bk-clip { display: grid; }
+}
+.bk-clip figure {
+  margin: 4px 0 0;
+  max-width: 440px;
+}
+.bk-clip video,
+.bk-clip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 440/500;
+  background: #000;
+  box-shadow: 0 0 0 4px var(--ink);
+}
+.bk-apart {
+  font-weight: 600;
+}
 .bk-board .fr {
   padding: 4px;
 }
@@ -1730,7 +1754,7 @@ footer {
   .bk { /* on a phone the controls sit right under the square, so Submit is in reach */
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    grid-template-areas: 'intro' 'board' 'ctl' 'res';
+    grid-template-areas: 'intro' 'board' 'ctl' 'res' 'clip';
     row-gap: 18px;
   }
   .bk-rounds {

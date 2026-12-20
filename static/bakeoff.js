@@ -8,6 +8,9 @@
   const $ = id => document.getElementById(id);
   const again = $('bk-again'), status = $('bk-status'), you = $('bk-you');
   const TRIALS = +cv.closest('.bk').dataset.trials || 16;
+  // A phone or tablet has no mouse to point with and no keys: it gets the tap words and the clip.
+  const TOUCH = (typeof HOME !== 'undefined' && HOME.projects.find(p => p.kind === 'bakeoff')?.play?.touch) || null;
+  const onTouch = TOUCH && matchMedia('(hover: none) and (pointer: coarse)').matches;
   const g = cv.getContext('2d');
 
   /* The sketch's numbers: a 700 x 700 window, 40px boxes 90px apart starting at 200.
@@ -83,7 +86,7 @@
     if (at === 0) { // the instructions we added after testing, shown until the first click
       g.fillText('Goal: Press within the teal square quickly,', 355, 80);
       g.fillText('with as few mistakes as possible', 355, 99);
-      g.fillText('Clicks are registered through key presses', 355, 140);
+      g.fillText(onTouch ? TOUCH.board : 'Clicks are registered through key presses', 355, 140);
     }
     g.textAlign = 'left';
     g.fillText(`${at + 1} of ${TRIALS}`, X0 + 12, Y0 + H - 14);
@@ -136,6 +139,19 @@
     press();
   });
 
+  if (onTouch) {
+    you.cells[0].textContent = TOUCH.you;
+    const fig = document.querySelector('.bk-clip figure');
+    if (fig && !fig.firstChild) { // only phones load the clip
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const v = document.createElement('video');
+      Object.assign(v, { src: fig.dataset.src, poster: fig.dataset.poster, muted: true, loop: true, playsInline: true, autoplay: !still, controls: still, preload: still ? 'none' : 'auto' });
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.setAttribute('aria-label', fig.dataset.alt);
+      v.width = 440; v.height = 500;
+      fig.append(v);
+    }
+  }
   again.addEventListener('click', reset);
   new ResizeObserver(size).observe(cv);
   reset();
